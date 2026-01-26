@@ -867,14 +867,14 @@ html {
 	padding: var(--padding-yellow) 0;
 	scale: 1.2;
 	overflow: hidden;
-	/* background: var(--black-d2);
+	background: var(--black-d2);
 	background: repeating-linear-gradient(
 		-45deg,
 		#ffd400,
 		#ffd400 var(--slit),
 		#000 var(--slit),
 		#000 calc(var(--slit) * 2)
-	); */
+	);
 }
 
 .tape {
