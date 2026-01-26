@@ -52,6 +52,7 @@ html {
 	--neo-green: #00d722;
 
 	--w-m: 800px;
+	--tape-width: 80px;
 }
 ::-webkit-scrollbar {
 	width: 0px;
@@ -105,6 +106,9 @@ html {
 	background: var(--sec);
 }
 
+.d-none {
+	display: none !important;
+}
 /* shutter */
 .shutter {
 	height: 100vh;
@@ -361,6 +365,7 @@ html {
 	justify-content: center;
 	height: 100%;
 	pointer-events: none;
+	z-index: -1;
 }
 
 .back-name {
@@ -765,6 +770,12 @@ html {
 		font-size: 15px;
 		font-weight: 500;
 	}
+	.skill-tape-1 {
+		top: 30%;
+	}
+	.skill-tape-2 {
+		bottom: 15%;
+	}
 }
 @media (min-width: 600px) and (max-width: 900px) {
 	.contact-box {
@@ -818,4 +829,98 @@ html {
 }
 .contact-text {
 	width: 100%;
+}
+
+/* skill tape */
+.skill-tape-container {
+	height: 100%;
+	width: 100%;
+	position: relative;
+	opacity: 1;
+}
+.skill-tape-1 {
+	width: 100%;
+	position: absolute;
+	top: 25%;
+	rotate: 350deg;
+}
+
+.skill-tape-2 {
+	width: 100%;
+	position: absolute;
+	bottom: 0;
+	rotate: 10deg;
+}
+@media (max-width: 600px) {
+	.skill-tape-1 {
+		top: 30%;
+	}
+	.skill-tape-2 {
+		bottom: 15%;
+	}
+}
+.skill-tape {
+	width: 100%;
+	height: var(--tape-width);
+	--slit: calc(var(--tape-width) / 6);
+	--padding-yellow: calc(var(--tape-width) / 8);
+	padding: var(--padding-yellow) 0;
+	scale: 1.2;
+	overflow: hidden;
+	/* background: var(--black-d2);
+	background: repeating-linear-gradient(
+		-45deg,
+		#ffd400,
+		#ffd400 var(--slit),
+		#000 var(--slit),
+		#000 calc(var(--slit) * 2)
+	); */
+}
+
+.tape {
+	height: 100%;
+	display: flex;
+	width: max-content;
+	animation: tape-scroll 20s linear infinite;
+}
+
+.tape-track {
+	--gap: calc(var(--padding-yellow) * 3);
+	background: black;
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+	gap: var(--gap);
+	padding: 0 calc(var(--gap) / 2);
+}
+
+.tape-track > img {
+	height: 100%;
+	padding: calc(var(--padding-yellow) / 2) 0;
+}
+
+@keyframes tape-scroll {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.open-files-container {
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding: 10px;
+}
+.open-files-btn {
+	cursor: pointer;
+	font-size: 24px;
+	color: var(--ter);
+	transition: all 200ms;
+}
+
+.open-files-btn:hover {
+	color: var(--sec);
 }

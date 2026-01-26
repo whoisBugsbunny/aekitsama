@@ -281,3 +281,9 @@ function setContactsInfo(info) {
 
     return contactOpt;
 }
+
+const openFilesBtn = document.getElementById("open-files");
+
+openFilesBtn.addEventListener('click', () => {
+    window.open('/files/');
+});
