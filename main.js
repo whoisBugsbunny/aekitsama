@@ -1,7 +1,10 @@
 textarea = document.getElementById("text-area");
 
-const deftext = "Ankit Sharma a web developer, and a programmer loves designing";
+const deftext = `Ankit Sharma is a software engineer from Punjab, India, and an MCA student working in an industrial manufacturing environment. He builds internal software, dashboards, and data systems with a focus on clarity, performance, and real-world usability.
+He is a full-stack developer with strong frontend skills and a solid backend foundation. His stack includes ASP.NET, Node.js, Express, MongoDB, MySQL, SQL, JavaScript, TypeScript (React), HTML, CSS, Bootstrap, Firebase, Python, C++, and Java. He has worked on large React dashboards, SAP HANA–based analytics systems, and high-volume data visualizations.`;
+
 const repeatedText = Array(350).fill(deftext).join(" ");
+
 textarea.textContent = repeatedText;
 
 setTimeout(() => {
@@ -24,86 +27,7 @@ function restartFlickerAnimation(ele) {
 }
 // nametext = document.getElementById("name-text").querySelectorAll('span');
 
-txt_jp = document.getElementsByName("jp");
-txt_hi = document.getElementsByName("hi");
-
-function setLang(txt_l) {
-    hide = txt_l == txt_jp ? txt_hi : txt_jp;
-    hide.forEach((ele) => {
-        ele.style.display = "none";
-    });
-    txt_l.forEach((ele) => {
-        ele.style.display = "inline-flex";
-    });
-}
-setLang(txt_jp);
-
-langOpt = document.getElementById("lang-opt").children[0].children;
-
-langOpt[0].addEventListener('click', () => {
-    langOpt[0].classList.toggle('active');
-    langOpt[1].classList.toggle('active');
-    setLang(txt_hi);
-});
-langOpt[1].addEventListener('click', () => {
-    langOpt[0].classList.toggle('active');
-    langOpt[1].classList.toggle('active');
-    setLang(txt_jp);
-});
-
-grid_layer = document.getElementById("grid-container");
-squarediv = '<div class="grid-square"></div>';
-for (let i = 0; i < 550; i++) {
-    grid_layer.innerHTML += squarediv;
-}
-
-function workBoxEle(p) {
-    const workBox = document.createElement('div');
-    workBox.className = 'work-box';
-
-    const leftDiv = document.createElement('div');
-    const title = document.createElement('h3');
-    title.className = 'title';
-    title.textContent = p.title;
-
-    const about = document.createElement('p');
-    about.className = 'work-about';
-    about.textContent = p.work;
-
-    const skills = document.createElement('div');
-    skills.className = 'work-skills';
-    skills.innerHTML = p.tags.map(tag => `<span class="skill">${tag}</span>`).join(' / ');
-
-    const button = document.createElement('div');
-    button.className = `work-btns${p.url ? '' : ' disable-goto'}`;
-    button.innerHTML = p.url
-        ? `Goto <i class="fa-solid fa-arrow-up-right-from-square"></i>`
-        : `Private Product <i class="fa-solid fa-lock"></i>`;
-    if (p.url) button.onclick = () => window.open(p.url);
-
-    leftDiv.append(title, about, skills, button);
-
-    const rightDiv = document.createElement('div');
-    const imgDiv = document.createElement('div');
-    imgDiv.className = 'work-img';
-    imgDiv.style.backgroundImage = `url(images/projects/${p.ss || 'NoImg.jpg'})`;
-
-    const img = document.createElement('img');
-    img.src = `images/projects/${p.ss || 'NoImg.jpg'}`;
-    img.alt = p.title;
-
-    const imgContainer = document.createElement('div');
-    imgContainer.appendChild(img);
-    imgDiv.appendChild(imgContainer);
-    rightDiv.appendChild(imgDiv);
-
-    workBox.append(leftDiv, rightDiv);
-
-    const workBoxEle = document.createElement('div');
-    workBoxEle.appendChild(workBox);
-    return workBoxEle;
-}
-
+// constants
 let projects = [
     {
         title: "maheshpandey.com",
@@ -164,6 +88,105 @@ let projects = [
     }
 ];
 
+let Contacts = [
+    { url: "mailto:aankitsharmaa422@gmail.com", icon: "fa-solid fa-envelope", text: "aankitsharmaa422@gmail.com", visible: true },
+    { url: "https://www.linkedin.com/in/aekit", icon: "fa-brands fa-linkedin-in", text: "aekit", visible: true },
+    { url: "https://github.com/whoisbugsbunny", icon: "fa-brands fa-github", text: "whoisbugsbunny", visible: true },
+    { url: "https://codepen.io/aekit", icon: "fa-brands fa-codepen", text: "aekit", visible: true },
+    { url: "https://twitter.com/", icon: "fa-brands fa-x-twitter", text: "Ankit Sharma", visible: true }
+]
+
+txt_jp = document.getElementsByName("jp");
+txt_hi = document.getElementsByName("hi");
+
+function setLang(txt_l) {
+    hide = txt_l == txt_jp ? txt_hi : txt_jp;
+    hide.forEach((ele) => {
+        ele.style.display = "none";
+    });
+    txt_l.forEach((ele) => {
+        ele.style.display = "inline-flex";
+    });
+}
+setLang(txt_jp);
+
+langOpt = document.getElementById("lang-opt").children[0].children;
+
+langOpt[0].addEventListener('click', () => {
+    langOpt[0].classList.toggle('active');
+    langOpt[1].classList.toggle('active');
+    setLang(txt_hi);
+});
+langOpt[1].addEventListener('click', () => {
+    langOpt[0].classList.toggle('active');
+    langOpt[1].classList.toggle('active');
+    setLang(txt_jp);
+});
+
+let totalSquares = 500;
+try {
+    let windowWidth = window.visualViewport.width;
+    let windowHeight = window.visualViewport.height;
+    totalSquares = Math.floor((windowWidth * windowHeight) / ((50) ** 2));
+    let overflow = Math.floor(windowHeight / 50);
+    totalSquares += overflow;
+} catch (e) {
+    totalSquares = 500;
+}
+
+grid_layer = document.getElementById("grid-container");
+squarediv = '<div class="grid-square"></div>';
+for (let i = 0; i < totalSquares; i++) {
+    grid_layer.innerHTML += squarediv;
+}
+
+function workBoxEle(p) {
+    const workBox = document.createElement('div');
+    workBox.className = 'work-box';
+
+    const leftDiv = document.createElement('div');
+    const title = document.createElement('h3');
+    title.className = 'title';
+    title.textContent = p.title;
+
+    const about = document.createElement('p');
+    about.className = 'work-about';
+    about.textContent = p.work;
+
+    const skills = document.createElement('div');
+    skills.className = 'work-skills';
+    skills.innerHTML = p.tags.map(tag => `<span class="skill">${tag}</span>`).join(' / ');
+
+    const button = document.createElement('div');
+    button.className = `work-btns${p.url ? '' : ' disable-goto'}`;
+    button.innerHTML = p.url
+        ? `Goto <i class="fa-solid fa-arrow-up-right-from-square"></i>`
+        : `Private Product <i class="fa-solid fa-lock"></i>`;
+    if (p.url) button.onclick = () => window.open(p.url);
+
+    leftDiv.append(title, about, skills, button);
+
+    const rightDiv = document.createElement('div');
+    const imgDiv = document.createElement('div');
+    imgDiv.className = 'work-img';
+    imgDiv.style.backgroundImage = `url(images/projects/${p.ss || 'NoImg.jpg'})`;
+
+    const img = document.createElement('img');
+    img.src = `images/projects/${p.ss || 'NoImg.jpg'}`;
+    img.alt = p.title;
+
+    const imgContainer = document.createElement('div');
+    imgContainer.appendChild(img);
+    imgDiv.appendChild(imgContainer);
+    rightDiv.appendChild(imgDiv);
+
+    workBox.append(leftDiv, rightDiv);
+
+    const workBoxEle = document.createElement('div');
+    workBoxEle.appendChild(workBox);
+    return workBoxEle;
+}
+
 work_box_c = document.getElementById("work-box-c");
 
 function setWorks(Projects) { /* convert this function into single code if problem when go online & Projects to projects */
@@ -215,21 +238,19 @@ contactBtn.addEventListener('click', () => {
     showPg(contactPg);
 });
 
-shutterBack = document.getElementById("shutter-back-btn");
+shutter = document.getElementById("shutter");
+shutterDown = document.getElementById("shutter-back-btn");
+shutterUp = document.getElementById("shutter-up-btn");
 
-shutterBack.addEventListener('click', () => {
+shutterDown.addEventListener('click', () => {
     shutter.scrollTop = 0;
 });
 
-contactInfo = document.getElementById("contact-info");
+shutterUp.addEventListener('click', () => {
+    shutter.scrollTop = shutter.scrollHeight;
+});
 
-let Contacts = [
-    { url: "mailto:aankitsharmaa422@gmail.com", icon: "fa-solid fa-envelope", text: "aankitsharmaa422@gmail.com", visible: true },
-    { url: "https://www.linkedin.com/in/aekit", icon: "fa-brands fa-linkedin-in", text: "aekit", visible: true },
-    { url: "https://github.com/whoisbugsbunny", icon: "fa-brands fa-github", text: "whoisbugsbunny", visible: true },
-    { url: "https://codepen.io/aekit", icon: "fa-brands fa-codepen", text: "aekit", visible: true },
-    { url: "https://twitter.com/", icon: "fa-brands fa-x-twitter", text: "Ankit Sharma", visible: true }
-]
+contactInfo = document.getElementById("contact-info");
 
 function setContacts(Infos) {
     contactInfo.innerHTML = '';

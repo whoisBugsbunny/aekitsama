@@ -67,7 +67,8 @@ html {
 }
 @font-face {
 	font-family: "theSuavity";
-	src: url("/fonts/theSuavity.woff2") format("woff2"),
+	src:
+		url("/fonts/theSuavity.woff2") format("woff2"),
 		url("/fonts/theSuavity.woff") format("woff");
 	font-weight: normal;
 	font-style: normal;
@@ -106,7 +107,7 @@ html {
 
 /* shutter */
 .shutter {
-	height: 100vh;
+	/* height: 100vh; */
 	background-color: transparent;
 	position: absolute;
 	z-index: 110;
@@ -129,6 +130,7 @@ html {
 	align-items: center;
 	pointer-events: all;
 	justify-content: center;
+	flex-direction: column;
 }
 
 .shutter-svg {
@@ -205,6 +207,20 @@ html {
 	display: flex;
 	/* justify-content: center; */
 	/* width: 75%; */
+}
+.shutter-up-btn-container {
+	display: flex;
+	justify-content: flex-end;
+	position: absolute;
+	bottom: 0;
+	padding: 16px;
+}
+.shutter-up-btn {
+	color: var(--jap-red);
+	font-size: xx-large;
+	padding: 32px;
+	border-radius: 100px;
+	cursor: pointer;
 }
 .shutter-back-btn {
 	border-bottom-left-radius: 100px;
