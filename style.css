@@ -208,20 +208,7 @@ html {
 	/* justify-content: center; */
 	/* width: 75%; */
 }
-.shutter-up-btn-container {
-	display: flex;
-	justify-content: flex-end;
-	position: absolute;
-	bottom: 0;
-	padding: 16px;
-}
-.shutter-up-btn {
-	color: var(--jap-red);
-	font-size: xx-large;
-	padding: 32px;
-	border-radius: 100px;
-	cursor: pointer;
-}
+
 .shutter-back-btn {
 	border-bottom-left-radius: 100px;
 	background: var(--txt-3);
