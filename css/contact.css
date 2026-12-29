@@ -35,9 +35,19 @@
 .contact i {
 	width: 74px;
 	padding: 20px 0;
-	box-shadow: 1px 0 0 var(--color);
 	text-align: center;
 }
 .contact span {
+	position: relative;
 	padding: 20px;
+}
+
+/* The light between the icon and the text */
+.contact span::before {
+	position: absolute;
+	inset: 4px auto 4px 0;
+	width: 2px;
+	background: var(--color);
+	box-shadow: 0 0 8px var(--color);
+	content: "";
 }
