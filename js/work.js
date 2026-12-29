@@ -4,6 +4,14 @@ import { projects } from "./data/projects.js";
 const list = document.getElementById("work-list");
 const template = document.getElementById("project-template");
 
+function addTexts(parent, tagName, texts) {
+	for (const text of texts) {
+		const element = document.createElement(tagName);
+		element.textContent = text;
+		parent.append(element);
+	}
+}
+
 function createProject(project) {
 	const card = template.content.cloneNode(true).firstElementChild;
 	const imageUrl = `/images/projects/${project.image ?? "NoImg.jpg"}`;
@@ -11,10 +19,14 @@ function createProject(project) {
 	card.querySelector(".project-title").textContent = project.title;
 	card.querySelector(".project-summary").textContent = project.summary;
 
-	for (const tag of project.tags) {
-		const label = document.createElement("span");
-		label.textContent = tag;
-		card.querySelector(".project-tags").append(label);
+	// Projects built with AI show their architecture, the others show what they are coded in.
+	if (project.architecture) {
+		card.querySelector(".project-tags").remove();
+		addTexts(card.querySelector(".project-architecture"), "li", project.architecture);
+	} else {
+		card.querySelector(".project-ai").remove();
+		card.querySelector(".project-architecture").remove();
+		addTexts(card.querySelector(".project-tags"), "span", project.tags);
 	}
 
 	const link = card.querySelector(".project-link");

@@ -54,7 +54,6 @@ export const siteTree = {
 			"7f.png": null,
 			"ae-encrypt.webp": null,
 			"calcwork.webp": null,
-			"curriculum-hub.webp": null,
 			"loading.gif": null,
 			"NoImg.jpg": null,
 			"one-for-all.webp": null,

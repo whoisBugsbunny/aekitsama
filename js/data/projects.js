@@ -1,26 +1,29 @@
 // To add a project, copy a block and put its screenshot in /images/projects/.
 // Leave out "url" for a private project and "image" if there is no screenshot yet.
+// For a project built with AI, use "architecture" (the design ideas behind it) instead of "tags".
 export const projects = [
 	{
 		title: "One For All",
-		tags: ["TypeScript", "React", "Express", "Supabase"],
 		summary: "Shared login, roles and data API for all my projects, with an admin control room.",
+		architecture: [
+			"One account works in every app; each app is only a project code",
+			"Access is decided by membership, role and project mode",
+			"The same rules are enforced twice: in the API and in the database",
+			"The API keeps no state, so it can restart or scale freely",
+		],
 		image: "one-for-all.webp",
 		url: "https://ofa.aekitsama.com",
 	},
 	{
 		title: "Calcwork",
-		tags: ["HTML", "CSS", "JavaScript"],
 		summary: "Calculator for everyday, scientific, programming, conversion and business maths.",
+		architecture: [
+			"Its own expression parser instead of the browser's eval()",
+			"No server: everything is calculated on your device",
+			"History and settings are saved only in your browser",
+		],
 		image: "calcwork.webp",
 		url: "https://whoisbugsbunny.github.io/JScalculator-ai/",
-	},
-	{
-		title: "Curriculum Hub",
-		tags: ["React", "Vite", "Tailwind CSS"],
-		summary: "Browse a syllabus and its reading material by subject and module.",
-		image: "curriculum-hub.webp",
-		url: "https://curriculumhub.netlify.app",
 	},
 	{
 		title: "maheshpandey.com",
@@ -72,10 +75,10 @@ export const projects = [
 	},
 	{
 		title: "Simon Game",
-		tags: ["HTML", "CSS", "JavaScript"],
+		tags: ["HTML", "CSS", "jQuery", "Firebase"],
 		summary: "The classic memory game: repeat the pattern of colours and sounds.",
 		image: "simon-game.webp",
-		url: "https://simongame.netlify.app",
+		url: "https://thesimongame.web.app",
 	},
 	{
 		title: "aeEncrypt",
