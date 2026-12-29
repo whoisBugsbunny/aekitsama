@@ -1,7 +1,6 @@
 textarea = document.getElementById("text-area");
 
-const deftext = `Ankit Sharma is a software engineer from Punjab, India, and an MCA student working in an industrial manufacturing environment. He builds internal software, dashboards, and data systems with a focus on clarity, performance, and real-world usability.
-He is a full-stack developer with strong frontend skills and a solid backend foundation. His stack includes ASP.NET, Node.js, Express, MongoDB, MySQL, SQL, JavaScript, TypeScript (React), HTML, CSS, Bootstrap, Firebase, Python, C++, and Java. He has worked on large React dashboards, SAP HANA–based analytics systems, and high-volume data visualizations.`;
+const deftext = `Ankit Sharma is a full-stack developer who came to the web through art and design. He builds websites, dashboards, and tools with a focus on clarity, performance, and real-world usability. His stack includes JavaScript, TypeScript, React, HTML, CSS, Bootstrap, Node.js, Express, MongoDB, MySQL, Firebase, ASP.NET, Python, C++, and Java.`;
 
 const repeatedText = Array(350).fill(deftext).join(" ");
 
@@ -89,11 +88,9 @@ let projects = [
 ];
 
 let Contacts = [
-    { url: "mailto:aankitsharmaa422@gmail.com", icon: "fa-solid fa-envelope", text: "aankitsharmaa422@gmail.com", visible: true },
     { url: "https://github.com/whoisbugsbunny", icon: "fa-brands fa-github", text: "whoisbugsbunny", visible: true },
     { url: "https://www.linkedin.com/in/aekit", icon: "fa-brands fa-linkedin-in", text: "aekit", visible: true },
-    { url: "https://codepen.io/aekit", icon: "fa-brands fa-codepen", text: "aekit", visible: true },
-    { url: "https://twitter.com/", icon: "fa-brands fa-x-twitter", text: "Ankit Sharma", visible: false }
+    { url: "https://codepen.io/aekit", icon: "fa-brands fa-codepen", text: "aekit", visible: true }
 ]
 
 txt_jp = document.getElementsByName("jp");
