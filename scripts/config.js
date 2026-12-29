@@ -6,7 +6,7 @@ export const config = {
 	startTime: "day", // "day" or "night"
 
 	/* The mouse */
-	customCursor: "pen", // "pen" (a manga artist's pen), "arrow" (an ink arrow) or "off" (the normal one)
+	customCursor: "arrow", // "pen" (a manga artist's pen), "arrow" (an ink arrow) or "off" (the normal one)
 	showCursorShadow: true, // false: the shadow is only there while the ninja is after it
 
 	/* Subtitles */
@@ -15,7 +15,7 @@ export const config = {
 
 	/* Shadow possession */
 	shadowWaits: 5, // how long someone must stand still
-	shadowCreeps: 3, // how long the shadow needs to reach the mouse
+	shadowCreeps: 2, // how long the shadow needs to reach the mouse
 	shadowHolds: 4, // how long the mouse has to copy the ninja
 	shadowOncePerVisit: true, // false: it comes back every time
 
