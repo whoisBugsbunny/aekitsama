@@ -111,13 +111,12 @@ a.project-link[href]:hover i {
 .page:not(.not-active) .contact {
 	animation: var(--slide);
 }
-/* A faulty neon tube: struggles to turn on, then flickers now and then.
+/* A neon tube: turns on properly, then gives a short flicker after 3 seconds and every 6 seconds after that.
    --slide stays in the list so the bar does not slide in again when the mouse leaves. */
 .page:not(.not-active) .contact:hover {
 	animation:
 		var(--slide),
-		neon-start 1.2s step-end,
-		neon-flicker 5s 1.2s step-end infinite;
+		neon-flicker 6s 3s step-end infinite;
 }
 .contact:hover i {
 	animation: wiggle 400ms;
@@ -153,16 +152,12 @@ a.project-link[href]:hover i {
 @keyframes blink {
 	50% { opacity: 0; }
 }
-/* Keep these at three flashes a second or fewer: faster can trigger seizures. */
-@keyframes neon-start {
-	0%, 14%, 42% { background: var(--black); box-shadow: none; color: var(--text); }
-	8%, 34% { background: #9a9a9a; box-shadow: 0 0 8px var(--color); color: var(--background); }
-	70%, 100% { background: var(--text); box-shadow: 0 0 20px var(--color); color: var(--background); }
-}
+/* Two quick blinks at the start of each round, then steady light.
+   Keep it at three flashes a second or fewer: faster can trigger seizures. */
 @keyframes neon-flicker {
-	0%, 34%, 74%, 82%, 100% { background: var(--text); box-shadow: 0 0 20px var(--color); color: var(--background); }
-	32%, 80% { background: #9a9a9a; box-shadow: 0 0 8px var(--color); color: var(--background); }
-	72% { background: var(--black); box-shadow: none; color: var(--text); }
+	0% { background: #9a9a9a; box-shadow: 0 0 8px var(--color); color: var(--background); }
+	1%, 4%, 100% { background: var(--text); box-shadow: 0 0 20px var(--color); color: var(--background); }
+	2.5% { background: var(--black); box-shadow: none; color: var(--text); }
 }
 @keyframes flicker-on {
 	0%, 20%, 65% { opacity: 0; }
