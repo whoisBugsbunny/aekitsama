@@ -21,6 +21,19 @@ export const projects = [
 		url: "https://ttrated.netlify.app",
 	},
 	{
+		title: "Echonomy",
+		ai: true,
+		summary: "World economy simulator: switch on a shock, such as an oil shortage, and see who gains and who loses.",
+		architecture: [
+			"The economy is a graph: 164 industries joined by 1,571 dependencies",
+			"The simulation runs in the background of your browser, so the map stays smooth",
+			"AI only suggests changes: they are checked, then you approve them",
+			"Tested against 13 real events, with the misses shown too",
+		],
+		image: "echonomy.webp",
+		url: "https://ae-echonomy.netlify.app",
+	},
+	{
 		title: "One For All",
 		ai: true,
 		summary: "Shared login, roles and data API for all my projects, with an admin control room.",
@@ -99,13 +112,6 @@ export const projects = [
 
 // Small cards under "Others" at the bottom: projects generated with AI. Keep the summary short.
 export const otherProjects = [
-	{
-		title: "Echonomy",
-		ai: true,
-		summary: "World economy simulator with 164 linked industries, tested against 13 real events.",
-		image: "echonomy.webp",
-		url: "https://ae-echonomy.netlify.app",
-	},
 	{
 		title: "Calcwork",
 		ai: true,
