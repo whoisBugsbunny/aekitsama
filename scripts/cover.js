@@ -262,7 +262,7 @@ export async function startCover({ onGlasses }) {
 			setTimeout(() => { now.glint = goal.glint = 0; glassesAreBusy = false; wake(); }, 1600);
 		};
 
-		stage.addEventListener("pointermove", (event) => {
+		const follow = (event) => {
 			const bounds = stage.getBoundingClientRect();
 			goal.x = event.clientX - bounds.left;
 			goal.y = event.clientY - bounds.top;
@@ -272,7 +272,9 @@ export async function startCover({ onGlasses }) {
 			const v = (goal.y - box[1]) / box[2];
 			if (u > 0.33 && u < 0.65 && v > 0.29 && v < 0.45 && goal.dissolve === 0) shine();
 			wake();
-		}, { passive: true });
+		};
+		stage.addEventListener("pointermove", follow, { passive: true });
+		stage.addEventListener("pointerdown", follow, { passive: true }); // a tap on a touch screen
 		stage.addEventListener("pointerleave", () => { goal.lens = 0; wake(); });
 
 		new ResizeObserver(measure).observe(stage);

@@ -53,8 +53,9 @@
         <a class="box" href="#work">Work</a>
         <a class="box" href="#by-hand">By hand</a>
         <a class="box" href="#contact">Contact</a>
-        <button class="box" id="subtitle-button" aria-label="Subtitles: English"><span lang="ja">字幕</span> <b>EN</b></button>
-        <button class="box" id="time-button" aria-label="Switch to night"><span lang="ja">夜</span></button>
+        <button class="box" id="subtitle-button">Subtitles: <b>English</b></button>
+        <button class="box" id="time-button">Night</button>
+        <a class="box" id="secret-count" href="#stamps" hidden></a>
     </nav>
 
     <div id="book">
@@ -70,6 +71,7 @@
                 <div class="cover-text">
                     <h1>Ankit Sharma</h1>
                     <p>Full-stack developer. I came for the art and stayed for the web.</p>
+                    <a class="go" href="#work">Open the book</a>
                 </div>
                 <p class="narration" lang="ja">ただの男がいた。<br>そして、ウェブに出会った。</p>
                 <button id="hero-button" class="hero-button" aria-label="Poke the portrait"></button>
@@ -256,15 +258,16 @@
 
             <div class="stamp-card">
                 <h3>Eight secrets. <span id="found">0</span> found.</h3>
+                <p>Stuck? Press a clue for a better one.</p>
                 <ol id="stamps">
-                    <li data-secret="subtitles"><b lang="ja">無</b><span>He studies Japanese so that one day he will not need these.</span></li>
-                    <li data-secret="mate"><b lang="ja">詰</b><span>Punish a Blunder Master.</span></li>
-                    <li data-secret="clones"><b lang="ja">分</b><span>Poke the hero until there is more of him.</span></li>
-                    <li data-secret="glasses"><b lang="ja">光</b><span>Every anime genius does this with his glasses.</span></li>
-                    <li data-secret="rabbit"><b lang="ja">兎</b><span>Who is Bugs Bunny? Catch him. He runs twice.</span></li>
-                    <li data-secret="fire"><b lang="ja">火</b><span>Three seals are hidden in the pages. Boar, Horse, Tiger.</span></li>
-                    <li data-secret="shadow"><b lang="ja">影</b><span>Stand still for a while. What a drag.</span></li>
-                    <li data-secret="tiny"><b lang="ja">小</b><span>Something green and five inches tall is smarter than all of us.</span></li>
+                    <li data-secret="subtitles"><button data-hint="Press the subtitles button in the menu until it says off."><b lang="ja">無</b><span>He studies Japanese so that one day he will not need these.</span></button></li>
+                    <li data-secret="mate"><button data-hint="On the chess page, the queen on h5 wants the pawn on f7."><b lang="ja">詰</b><span>Punish a Blunder Master.</span></button></li>
+                    <li data-secret="clones"><button data-hint="On the cover, click the portrait three times."><b lang="ja">分</b><span>Poke the hero until there is more of him.</span></button></li>
+                    <li data-secret="glasses"><button data-hint="On the cover, touch his glasses."><b lang="ja">光</b><span>Every anime genius does this with his glasses.</span></button></li>
+                    <li data-secret="rabbit"><button data-hint="Watch the top edges of the panels while you read."><b lang="ja">兎</b><span>Who is Bugs Bunny? Catch him. He runs twice.</span></button></li>
+                    <li data-secret="fire"><button data-hint="The seals are at the end of chapter 1, at the end of chapter 2, and beside the credits."><b lang="ja">火</b><span>Three seals are hidden in the pages. Boar, Horse, Tiger.</span></button></li>
+                    <li data-secret="shadow"><button data-hint="Do not touch anything for twenty seconds."><b lang="ja">影</b><span>Stand still for a while. What a drag.</span></button></li>
+                    <li data-secret="tiny"><button data-hint="A green dot sits beside the chess board. Press it."><b lang="ja">小</b><span>Something green and five inches tall is smarter than all of us.</span></button></li>
                 </ol>
             </div>
 

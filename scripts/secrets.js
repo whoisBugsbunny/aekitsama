@@ -5,12 +5,17 @@ import { say } from "./subtitles.js";
 const card = document.getElementById("stamps");
 const flash = document.getElementById("stamp-flash");
 const announcer = document.getElementById("announcer");
+const count = document.getElementById("secret-count");
 const found = new Set(JSON.parse(localStorage.getItem("secrets") ?? "[]"));
 
 function updateCard() {
 	for (const item of card.children) item.classList.toggle("is-found", found.has(item.dataset.secret));
 	document.getElementById("found").textContent = found.size;
+	count.hidden = found.size === 0;
+	count.textContent = `Secrets ${found.size}/${card.children.length}`;
 }
+
+export const isFound = (secret) => found.has(secret);
 
 /** Call this every time a secret happens. The stamp only lands the first time. */
 export function reveal(secret, line, seconds) {
@@ -27,5 +32,14 @@ export function reveal(secret, line, seconds) {
 	announcer.textContent = `Secret found. ${found.size} of ${card.children.length}.`;
 	if (found.size === card.children.length) setTimeout(() => say("All eight. You are officially more curious than most recruiters.", 6), 2500);
 }
+
+// The clue is a riddle. Pressing it shows a plain hint, pressing again brings the riddle back.
+card.addEventListener("click", (event) => {
+	const clue = event.target.closest("button");
+	if (!clue) return;
+	const text = clue.querySelector("span");
+	[text.textContent, clue.dataset.hint] = [clue.dataset.hint, text.textContent];
+	clue.classList.toggle("is-hint");
+});
 
 updateCard();

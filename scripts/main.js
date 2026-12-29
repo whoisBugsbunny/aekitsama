@@ -2,7 +2,7 @@ import { startChess } from "./chess.js";
 import { startCover } from "./cover.js";
 import { startEchonomy, startOFA, startTTRated } from "./demos.js";
 import { startFire } from "./fire.js";
-import { reveal } from "./secrets.js";
+import { isFound, reveal } from "./secrets.js";
 import { say, startSubtitles } from "./subtitles.js";
 import { listenForWords, startGreen, startRabbit, startShadow } from "./tricks.js";
 
@@ -42,13 +42,21 @@ if (matchMedia("(hover: none)").matches) {
 	document.querySelectorAll(".shot").forEach((shot) => middle.observe(shot));
 }
 
+// Marks the current chapter in the menu
+const chapters = new IntersectionObserver((entries) => {
+	for (const { target, isIntersecting } of entries) {
+		document.querySelector(`.bar a[href="#${target.id}"]`).toggleAttribute("aria-current", isIntersecting);
+	}
+}, { rootMargin: "-50% 0px -49% 0px" });
+for (const id of ["work", "by-hand", "contact"]) chapters.observe(document.getElementById(id));
+
 startSubtitles({ onOff: () => reveal("subtitles", "No subtitles? Respect.") });
 startChess({ onMate: () => reveal("mate", "Scholar's mate. Fastest way to lose a rapid game.") });
 startRabbit();
 startShadow();
 const shrink = startGreen();
 
-const portrait = await startCover({ onGlasses: () => reveal("glasses", "Just as I calculated.") });
+const portrait = await startCover({ onGlasses: () => reveal("glasses", isFound("glasses") ? "" : "Just as I calculated.") });
 const castFire = startFire({ onChange: portrait.redraw });
 
 let pokes = 0;

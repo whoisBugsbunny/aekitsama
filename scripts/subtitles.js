@@ -13,7 +13,7 @@ const lines = {
 	contact: ["The next chapter needs you.", "अगले अध्याय में आपकी ज़रूरत है।"],
 };
 const languages = ["en", "hi", "off"];
-const names = { en: ["EN", "English"], hi: ["हि", "Hindi"], off: ["無", "off"] };
+const names = { en: "English", hi: "हिन्दी", off: "off" };
 
 const root = document.documentElement;
 const bar = document.getElementById("subtitle");
@@ -22,7 +22,9 @@ let current = "cover";
 let secretTimer;
 let fadeTimer;
 
-const SHOW_MS = 5500;
+const SHOW_MS = 3200;
+const READ_MS = 800; // after this, scrolling or pressing something removes the line
+let shownAt = 0;
 
 function show(text, language) {
 	if (bar.textContent === text) return;
@@ -33,6 +35,7 @@ function show(text, language) {
 		bar.textContent = text;
 		bar.lang = language;
 		bar.classList.remove("is-changing", "is-over");
+		shownAt = performance.now();
 	}, 200);
 }
 
@@ -54,8 +57,7 @@ export function say(text, seconds = 3.5) {
 
 function setLanguage(language) {
 	root.dataset.subtitles = language;
-	button.querySelector("b").textContent = names[language][0];
-	button.setAttribute("aria-label", `Subtitles: ${names[language][1]}`);
+	button.querySelector("b").textContent = names[language];
 	localStorage.setItem("subtitles", language);
 	showCurrent();
 }
@@ -68,6 +70,12 @@ export function startSubtitles({ onOff }) {
 		setLanguage(next);
 		if (next === "off") onOff();
 	});
+
+	for (const type of ["wheel", "touchmove", "pointerdown", "keydown"]) {
+		addEventListener(type, () => {
+			if (!bar.classList.contains("is-secret") && performance.now() - shownAt > READ_MS) bar.classList.add("is-over");
+		}, { passive: true });
+	}
 
 	// The line belongs to whatever crosses the middle of the screen. Inner parts win over the whole chapter.
 	const parts = [...document.querySelectorAll("[data-line]")];

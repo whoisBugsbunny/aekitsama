@@ -2,6 +2,7 @@
 
 import { createProgram } from "./cover.js";
 import { reveal } from "./secrets.js";
+import { say } from "./subtitles.js";
 
 const FIRE_MS = 1700;
 const SEALS = ["亥", "午", "寅"]; // Boar, Horse, Tiger
@@ -52,8 +53,7 @@ function drawStars() {
 export function setTime(time, onChange) {
 	if (time === "night" && !root.style.getPropertyValue("--stars")) drawStars();
 	root.dataset.time = time;
-	button.firstElementChild.textContent = time === "day" ? "夜" : "昼";
-	button.setAttribute("aria-label", time === "day" ? "Switch to night" : "Switch to day");
+	button.textContent = time === "day" ? "Night" : "Day";
 	localStorage.setItem("time", time);
 	onChange();
 }
@@ -116,11 +116,15 @@ export function startFire({ onChange }) {
 			if (index !== made) {
 				made = index === 0 ? 1 : 0;
 				seals.forEach((item, i) => item.classList.toggle("is-lit", i < made));
+				say(made === 1 ? "Boar. Two more." : "Wrong order. The Boar comes first.");
 				return;
 			}
 			made += 1;
 			seal.classList.add("is-lit");
-			if (made < SEALS.length) return;
+			if (made < SEALS.length) {
+				say(made === 1 ? "Boar. Two more." : "Horse. One more.");
+				return;
+			}
 			made = 0;
 			const box = seal.getBoundingClientRect();
 			cast(event.clientX || box.left, event.clientY || box.top);

@@ -459,7 +459,21 @@ ruby {
 		grid-column: 8 / 13;
 	}
 	.demo {
-		min-height: 640px;
+		min-height: clamp(500px, 80svh, 640px);
+	}
+}
+@media (max-width: 899px) {
+	.demo.dark svg {
+		font-size: 16.5px;
+	}
+	.spread .shot + .shot {
+		display: none; /* one picture per project is enough on a phone */
+	}
+	.demo {
+		min-height: 560px;
+	}
+	.demo.dark {
+		min-height: 650px;
 	}
 }
 
@@ -474,10 +488,8 @@ ruby {
 }
 .board {
 	display: grid;
-	grid-template-columns: repeat(8, 1fr);
+	grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
 	width: 100%;
-	max-width: 600px;
-	margin: 0 auto;
 	border: var(--line) solid var(--paper);
 	aspect-ratio: 1;
 }
