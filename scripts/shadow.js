@@ -3,6 +3,7 @@
 // Moving in time saves you.
 
 import { config } from "./config.js";
+import { pointerDrawing, shadowSpot } from "./cursor.js";
 import { isCalm } from "./motion.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
@@ -22,7 +23,6 @@ const BODY = `
 	<path d="M32 70 L52 84 L40 100 L14 101 L4 96 L6 105 H48 L60 92 L54 76 Z" />`;
 const DETAILS = `<path class="seam" d="M37 50 L43 74 M50 47 L53 73 M41 47 L46 52 L52 46" />`;
 const NINJA = `<svg viewBox="-4 0 100 112"><g class="outline">${BODY}</g>${BODY}${DETAILS}</svg>`;
-const POINTER = `<svg viewBox="0 0 24 34"><path d="M2 2 V27 L8.5 21.5 L12.8 31.5 L17 29.7 L12.8 20 H21 Z" /></svg>`;
 
 function build() {
 	const stage = document.createElement("div");
@@ -36,7 +36,7 @@ function build() {
 	const mouse = document.createElement("div");
 	mouse.className = "victim";
 	mouse.setAttribute("aria-hidden", "true");
-	mouse.innerHTML = `<i></i>${POINTER}`;
+	mouse.innerHTML = `<i></i>${pointerDrawing}`;
 	document.body.append(stage, mouse);
 	return [stage, mouse];
 }
@@ -100,7 +100,7 @@ export function startShadow() {
 		stage.classList.add("is-on");
 		victim.classList.add("is-hunted", "is-there");
 
-		const way = findWay(feet, [x + 5, y + 27]);
+		const way = findWay(feet, [x + shadowSpot[0], y + shadowSpot[1]]);
 		for (const line of trail) {
 			line.setAttribute("d", way);
 			line.getAnimations().forEach((animation) => animation.cancel());

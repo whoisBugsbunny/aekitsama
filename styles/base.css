@@ -270,6 +270,18 @@ rt {
 	border-top: 2px solid #11101426;
 }
 
+/* The pointer: scripts/cursor.js draws it, config.js chooses it */
+.has-cursor,
+.has-cursor #sky-canvas {
+	cursor: var(--cursor);
+}
+.has-cursor :is(a[href], button, label, [role="button"], .choices span) {
+	cursor: var(--cursor-press);
+}
+.has-cursor [data-word] {
+	cursor: var(--cursor-help);
+}
+
 /* Subtitles */
 .subtitle {
 	position: fixed;

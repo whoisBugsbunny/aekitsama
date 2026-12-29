@@ -3,6 +3,7 @@ import { config } from "./config.js";
 import { startCover } from "./cover.js";
 import { startEchonomy, startOFA, startTTRated } from "./demos.js";
 import { startAlien } from "./alien.js";
+import { startCursor } from "./cursor.js";
 import { startDictionary } from "./dictionary.js";
 import { startFire } from "./fire.js";
 import { changePage, startEntrances } from "./motion.js";
@@ -15,6 +16,7 @@ import { listenForWords, startRabbit } from "./tricks.js";
 // Panels are only hidden before their entrance when the scripts work. Without them everything is simply there.
 document.documentElement.classList.add("is-ready");
 startEntrances();
+startCursor();
 
 // Panels are inked in when you reach them, and demos only move while you can see them
 const ink = new IntersectionObserver((entries) => {

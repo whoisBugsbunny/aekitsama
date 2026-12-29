@@ -20,6 +20,7 @@ Open the folder in VS Code and start **Live Server**. Opening `index.html` direc
 | The chess puzzles and insults | `scripts/chess.js` |
 | How things move and appear | `scripts/motion.js`, `styles/motion.css` |
 | The Galvan and his ship | `scripts/galvan.js`, `scripts/alien.js` |
+| The pen cursor | `scripts/cursor.js` |
 | Shadow possession | `scripts/shadow.js` |
 | The star map | `scripts/sky.js`, real stars in `scripts/stars.js` |
 | Meanings of Japanese words | `scripts/dictionary.js` |

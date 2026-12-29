@@ -5,6 +5,10 @@ export const config = {
 	startLanguage: "en", // subtitles: "en", "hi" or "off"
 	startTime: "day", // "day" or "night"
 
+	/* The mouse */
+	customCursor: "pen", // "pen" (a manga artist's pen), "arrow" (an ink arrow) or "off" (the normal one)
+	showCursorShadow: true, // false: the shadow is only there while the ninja is after it
+
 	/* Subtitles */
 	subtitleStays: 3.2, // how long a line stays on screen
 	subtitleReads: 0.8, // after this, scrolling already removes it
