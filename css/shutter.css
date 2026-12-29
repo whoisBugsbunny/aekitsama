@@ -37,10 +37,12 @@
 	stroke: var(--background);
 	font-size: 80px;
 }
-.shutter-site > :first-child {
+.shutter-email > :nth-child(2),
+.shutter-email > :nth-child(3) {
 	font-weight: bold;
 }
-.shutter-site > :last-child {
+.shutter-email > :nth-child(3),
+.shutter-email > :nth-child(4) {
 	font-style: italic;
 }
 .shutter-open {
