@@ -1,0 +1,52 @@
+.contact-list {
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	width: min(464px, 100% - 40px);
+	color: var(--text);
+	font-size: clamp(18px, 2vw, 25px);
+}
+
+.contact {
+	--color: var(--neo-red);
+	display: flex;
+	align-items: center;
+	background: var(--black);
+	transition: all 500ms cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+.contact:nth-child(2) {
+	--color: var(--neo-blue);
+}
+.contact:nth-child(3) {
+	--color: var(--neo-orange);
+}
+.contact:nth-child(4) {
+	--color: var(--neo-green);
+}
+.contact:nth-child(5) {
+	--color: var(--neo-purple);
+}
+.contact:hover {
+	background: var(--text);
+	box-shadow: 0 0 20px var(--color);
+	color: var(--background);
+}
+.contact i {
+	width: 74px;
+	padding: 20px 0;
+	text-align: center;
+}
+.contact span {
+	position: relative;
+	padding: 20px;
+}
+
+/* Line between the icon and the text */
+.contact span::before {
+	position: absolute;
+	inset: 2px auto 2px 0;
+	width: 1px;
+	background: var(--color);
+	content: "";
+}

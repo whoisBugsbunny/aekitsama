@@ -5,79 +5,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ae Files</title>
-    <link rel="stylesheet" href="filesStyle.css">
-
-    <link rel="icon" href="/images/me_red2_circle.jpg" type="image/x-icon">
-
-    <!-- font awesome 6.6.0 icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+    <link rel="icon" href="/images/me_red2_circle.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/files/files.css">
+    <script type="module" src="/files/js/main.js"></script>
 </head>
 
 <body>
-    <div class="body">
+    <main class="files-page">
 
-        <div class="filesPage">
-
-            <!-- left -->
-            <div class="table-container">
-                <div class="table">
-                    <div class="table-header">
-                        <div class="row">
-                            <div class="col file-type-col"></div>
-                            <div class="col">File Name</div>
-                            <div class="col col-date-size">Size</div>
-                            <div class="col col-date-size">Upload Date</div>
-                            <div class="col col-action">Actions</div>
-                        </div>
-                    </div>
-                    <div class="table-contents" id="tableContent">
-                        <!-- table content -->
-                    </div>
-                </div>
+        <!-- FILE LIST: js/file-list.js fills the rows -->
+        <section class="panel file-panel">
+            <header class="panel-header">
+                <a href="/#home" aria-label="Back to the main page"><i class="fa-solid fa-arrow-left"></i></a>
+                <h1>Files</h1>
+                <button id="account-button" class="account-button hidden">Sign in</button>
+            </header>
+            <p id="list-message" class="list-message hidden" role="status"></p>
+            <div class="row row-header">
+                <span class="cell-icon"></span>
+                <span class="cell-name">File Name</span>
+                <span class="cell-size">Size</span>
+                <span class="cell-date">Upload Date</span>
+                <span class="cell-actions"></span>
             </div>
+            <div id="file-list" class="file-list"></div>
+        </section>
 
-            <!-- right -->
-            <div class="upload-container">
-                <div class="previewBlock upload" id="previewBlock">
+        <div class="side">
 
-                    <div class="terminal" id="terminal">
-                        <div class="terminal-header">
-                            <div class="terminal-buttons">
-                                <span class="terminal-close"></span>
-                                <span class="terminal-minimize"></span>
-                                <span class="terminal-maximize"></span>
-                            </div>
-                            <div class="terminal-title">Dir_Terminal</div>
-                        </div>
-                        <div class="terminal-body" id="terminalBody">
-                            <p class="terminal-line">Welcome to the Terminal!</p>
-                            <p class="terminal-line"><span class="terminal-prompt">aekitsama/home $ </span> <span class="terminal-input" id="terminalInput"></span><span class="terminal-cursor" id="terminalCursor"></span></p>
-                        </div>
-                    </div>
-
+            <!-- TERMINAL -->
+            <section id="terminal" class="terminal">
+                <header class="terminal-header">
+                    <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <h2>Dir_Terminal</h2>
+                </header>
+                <div id="terminal-body" class="terminal-body">
+                    <div id="terminal-output" class="terminal-output" role="log"></div>
+                    <form id="terminal-form" class="terminal-form">
+                        <label id="terminal-prompt" class="terminal-prompt" for="terminal-input"></label>
+                        <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+                    </form>
                 </div>
+            </section>
 
-                <div class="upload" style="height: fit-content;">
-                    <div class="upload-header" id="uploadHeader">
-                        <i class="fa-solid fa-cloud-upload"></i>
-                        <p>Select File to Upload</p>
-                    </div>
-                    <div class="upload-form">
-                        <input type="file" id="fileInput" class="hide" accept="*" multiple>
-                        <label for="fileInput" class="upload-options custom-file-upload">
-                            <i class="fa-solid fa-folder-open uploadIcon"></i> <span>Choose File</span>
-                        </label>
-                        <div id="uploadBtn" class="upload-options upload-btn disabled"><i class="fa-solid fa-upload uploadIcon"></i> <span>Upload</span></div>
-                    </div>
-                    <div id="uploadStatus" class="upload-status"></div>
-                    <div id="uploadProgress" class="upload-progress"></div>
+            <!-- PREVIEW: replaces the terminal while a file is chosen -->
+            <section id="preview" class="panel preview hidden">
+                <button id="preview-close" class="preview-close" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
+                <div id="preview-content" class="preview-content"></div>
+            </section>
+
+            <!-- UPLOAD -->
+            <section id="upload" class="panel upload">
+                <div id="upload-summary" class="upload-summary">
+                    <i class="fa-solid fa-cloud-upload"></i>
+                    <p>Choose files or drop them here</p>
                 </div>
-            </div>
-
+                <div class="upload-buttons">
+                    <input id="file-input" class="visually-hidden" type="file" multiple>
+                    <label for="file-input" class="big-button choose-button"><i class="fa-solid fa-folder-open"></i> Choose</label>
+                    <button id="upload-button" class="big-button upload-button" disabled><i class="fa-solid fa-upload"></i> Upload</button>
+                </div>
+                <label class="public-choice"><input id="make-public" type="checkbox"> Anyone can see and download it</label>
+                <progress id="upload-progress" class="upload-progress" max="1" value="0"></progress>
+                <p id="upload-status" class="upload-status" role="status"></p>
+            </section>
         </div>
-    </div>
+    </main>
+
+    <!-- SIGN IN -->
+    <dialog id="sign-in" class="panel sign-in" aria-labelledby="sign-in-title">
+        <form id="sign-in-form">
+            <h2 id="sign-in-title">Sign in to manage files</h2>
+            <label>Email <input name="email" type="email" autocomplete="username" required></label>
+            <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+            <p id="sign-in-error" class="sign-in-error" role="alert"></p>
+            <div class="upload-buttons">
+                <button id="sign-in-cancel" class="big-button" type="button">Cancel</button>
+                <button class="big-button upload-button" type="submit">Sign in</button>
+            </div>
+        </form>
+    </dialog>
+
+    <template id="file-template">
+        <div class="row">
+            <span class="cell-icon"></span>
+            <span class="cell-name"><button class="file-name"></button></span>
+            <span class="cell-size"></span>
+            <span class="cell-date"></span>
+            <span class="cell-actions"></span>
+        </div>
+    </template>
 </body>
-<script src="fileSys.js"></script>
 
 </html>
