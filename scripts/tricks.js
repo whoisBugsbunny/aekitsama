@@ -1,9 +1,9 @@
 // The smaller secrets: the rabbit, the shadow and something green.
 
 import { lookAt, peekingBunny, standingBunny } from "./bunny.js";
-import { galvan } from "./galvan.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
+import { galvan } from "./galvan.js";
 
 /* ---------- The rabbit looks over the edge of a panel. He runs away twice. ---------- */
 
