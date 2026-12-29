@@ -1,0 +1,132 @@
+// The smaller secrets: the rabbit, the shadow and something green.
+
+import { reveal } from "./secrets.js";
+import { say } from "./subtitles.js";
+
+/* ---------- The rabbit looks over the edge of a panel. He runs away twice. ---------- */
+
+const RABBIT = `<svg viewBox="0 0 64 62" aria-hidden="true">
+	<path d="M21 40 C10 22 10 4 18 3 C27 3 28 22 28 36" /><path d="M43 40 C54 22 54 4 46 3 C37 3 36 22 36 36" />
+	<path d="M12 66 C10 44 20 34 32 34 C44 34 54 44 52 66 Z" /><path d="M25 50 V54 M39 50 V54" stroke-linecap="round" />
+</svg>`;
+
+export function startRabbit() {
+	const hole = document.getElementById("hole");
+	const places = [...document.querySelectorAll(".spread .panel, .strips .panel")];
+	const rabbit = document.createElement("button");
+	rabbit.className = "rabbit";
+	rabbit.innerHTML = RABBIT;
+	rabbit.setAttribute("aria-label", "A rabbit");
+	let place = null;
+	let escapes = 0;
+
+	function hide() {
+		rabbit.classList.remove("is-up");
+	}
+
+	function moveTo(panel) {
+		place = panel;
+		// A panel cuts off everything outside its shape, so he stands behind it, in the parent
+		rabbit.style.left = `${panel.offsetLeft + panel.offsetWidth * (0.2 + Math.random() * 0.5)}px`;
+		rabbit.style.top = `${panel.offsetTop + 2}px`;
+		panel.parentElement.append(rabbit);
+		setTimeout(() => rabbit.classList.add("is-up"), 900);
+	}
+
+	const observer = new IntersectionObserver((entries) => {
+		for (const { target, isIntersecting } of entries) {
+			if (isIntersecting && !place && Math.random() < 0.45) moveTo(target);
+			else if (!isIntersecting && target === place) { hide(); place = null; }
+		}
+	}, { rootMargin: "-25% 0px -25% 0px" });
+	places.forEach((panel) => observer.observe(panel));
+
+	const run = () => {
+		if (!rabbit.classList.contains("is-up")) return;
+		escapes += 1;
+		hide();
+		say(escapes === 1 ? "Was that a rabbit?" : "It was a rabbit.", 2);
+		const next = places.filter((panel) => panel !== place && Math.abs(panel.getBoundingClientRect().top - innerHeight / 2) < innerHeight);
+		setTimeout(() => moveTo(next[Math.floor(Math.random() * next.length)] ?? place), 700);
+	};
+	rabbit.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse" && escapes < 2) run(); });
+	rabbit.addEventListener("click", () => {
+		if (escapes < 2) run();
+		else {
+			hide();
+			hole.showModal();
+			reveal("rabbit");
+		}
+	});
+	hole.addEventListener("close", () => { escapes = 0; place = null; });
+}
+
+/* ---------- Stand still, and a shadow comes for the mouse. ---------- */
+
+const PATIENCE_MS = 14000;
+
+export function startShadow() {
+	if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+	const shadow = document.getElementById("shadow");
+	let timer;
+	let x = innerWidth / 2;
+	let y = innerHeight / 2;
+
+	function reach() {
+		if (document.hidden || document.querySelector("dialog[open]")) return wait();
+		const from = x < innerWidth / 2 ? innerWidth * 0.75 : innerWidth * 0.25;
+		const length = Math.hypot(x - from, innerHeight - y);
+		shadow.style.setProperty("--from", `${from - 65}px`);
+		shadow.style.setProperty("--angle", `${Math.atan2(x - from, innerHeight - y)}rad`);
+		shadow.style.setProperty("--reach", length / 1000);
+		shadow.classList.add("is-out");
+		timer = setTimeout(() => reveal("shadow", "Shadow possession, complete. What a drag."), 3300);
+	}
+	function wait() {
+		clearTimeout(timer);
+		timer = setTimeout(reach, PATIENCE_MS);
+	}
+	function move(event) {
+		if (event.clientX !== undefined) { x = event.clientX; y = event.clientY; }
+		shadow.classList.remove("is-out");
+		wait();
+	}
+	for (const type of ["pointermove", "pointerdown", "keydown", "scroll"]) addEventListener(type, move, { passive: true });
+	wait();
+}
+
+/* ---------- Something green and very small. ---------- */
+
+export function startGreen() {
+	const book = document.getElementById("book");
+	const green = document.createElement("button");
+	green.className = "green";
+	green.setAttribute("aria-label", "Something green");
+	document.querySelector("#chess").style.position = "relative";
+	document.querySelector("#chess").append(green);
+
+	function shrink() {
+		if (book.classList.contains("is-tiny")) return;
+		book.style.transformOrigin = `50% ${scrollY + innerHeight / 2}px`;
+		book.classList.add("is-tiny");
+		reveal("tiny", "Galvan. Smallest body, biggest brain.");
+		setTimeout(() => book.classList.remove("is-tiny"), 3400);
+	}
+	green.addEventListener("click", shrink);
+	return shrink;
+}
+
+/* ---------- Words you can type anywhere. ---------- */
+
+export function listenForWords(words) {
+	let typed = "";
+	addEventListener("keydown", (event) => {
+		if (event.key.length !== 1 || event.ctrlKey || event.metaKey) return;
+		typed = (typed + event.key.toLowerCase()).slice(-12);
+		for (const [word, action] of Object.entries(words)) {
+			if (!typed.endsWith(word)) continue;
+			typed = "";
+			action();
+		}
+	});
+}

@@ -1,0 +1,76 @@
+import { startChess } from "./chess.js";
+import { startCover } from "./cover.js";
+import { startEchonomy, startOFA, startTTRated } from "./demos.js";
+import { startFire } from "./fire.js";
+import { reveal } from "./secrets.js";
+import { say, startSubtitles } from "./subtitles.js";
+import { listenForWords, startGreen, startRabbit, startShadow } from "./tricks.js";
+
+// Panels are only hidden before their entrance when the scripts work. Without them everything is simply there.
+document.documentElement.classList.add("is-ready");
+
+// Panels are inked in when you reach them, and demos only move while you can see them
+const ink = new IntersectionObserver((entries) => {
+	for (const { target, isIntersecting } of entries) {
+		if (!isIntersecting) continue;
+		target.classList.add("is-inked");
+		ink.unobserve(target);
+	}
+}, { rootMargin: "0px 0px -12% 0px" });
+document.querySelectorAll(".panel").forEach((panel) => ink.observe(panel));
+
+startTTRated();
+const shockGas = startEchonomy();
+startOFA();
+let hasShocked = false;
+const live = new IntersectionObserver((entries) => {
+	for (const { target, isIntersecting } of entries) {
+		target.classList.toggle("is-live", isIntersecting);
+		if (isIntersecting && target.id === "echonomy-demo" && !hasShocked) {
+			hasShocked = true;
+			setTimeout(shockGas, 900); // one example, so it is clear what the map does
+		}
+	}
+}, { threshold: 0.5 });
+document.querySelectorAll(".demo").forEach((demo) => live.observe(demo));
+
+// Touch screens cannot point at things, so the panel in the middle of the screen gets its colours
+if (matchMedia("(hover: none)").matches) {
+	const middle = new IntersectionObserver((entries) => {
+		for (const { target, isIntersecting } of entries) target.classList.toggle("is-alive", isIntersecting);
+	}, { rootMargin: "-35% 0px -35% 0px" });
+	document.querySelectorAll(".shot").forEach((shot) => middle.observe(shot));
+}
+
+startSubtitles({ onOff: () => reveal("subtitles", "No subtitles? Respect.") });
+startChess({ onMate: () => reveal("mate", "Scholar's mate. Fastest way to lose a rapid game.") });
+startRabbit();
+startShadow();
+const shrink = startGreen();
+
+const portrait = await startCover({ onGlasses: () => reveal("glasses", "Just as I calculated.") });
+const castFire = startFire({ onChange: portrait.redraw });
+
+let pokes = 0;
+function multiply() {
+	pokes = 0;
+	portrait.multiply();
+	reveal("clones", "Shadow clones. Finally, enough hands for all these projects.");
+}
+document.getElementById("hero-button").addEventListener("click", () => {
+	pokes += 1;
+	if (pokes >= 3) multiply();
+});
+
+listenForWords({ katon: castFire, bunshin: multiply, galvan: shrink });
+
+const directionButton = document.getElementById("direction-button");
+directionButton.addEventListener("click", () => {
+	const isRightToLeft = document.body.classList.toggle("right-to-left");
+	directionButton.textContent = isRightToLeft ? "Back to left to right" : "Read it right to left";
+	say(isRightToLeft ? "Now it is a real manga." : "Back to the comfortable way.");
+	document.getElementById("work").scrollIntoView();
+});
+
+console.log("%cアエキトサマ", "font-size:40px;font-weight:900;color:#e4312b");
+console.log("Hello, fellow bug hunter. You can type these anywhere on the page: katon, bunshin, galvan.");

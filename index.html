@@ -1,135 +1,308 @@
 <!DOCTYPE html>
-<html lang="en" data-language="jp">
+<html lang="en" data-time="day" data-subtitles="en">
 
-<!-- Ankit Sharma / अंकित शर्मा / アンキット シャーマ -->
+<!--
+    You opened the source. Good habit.
+    There are eight secrets in here. The clues are on the last page.
+    Boar, Horse, Tiger. In that order.
+-->
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ankit Sharma's portfolio: websites, dashboards and tools built with a love for art and design.">
-    <meta name="author" content="aekitsama">
-    <title>aekitsama Portfolio</title>
-    <link rel="icon" href="/images/me_red2_circle.jpg" type="image/jpeg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ankit Sharma | aekitsama</title>
+    <meta name="description" content="Ankit Sharma is a full-stack developer. See TTRated, Echonomy and One For All working, plus nine projects written by hand.">
+    <meta name="author" content="Ankit Sharma">
+    <meta name="theme-color" content="#e4312b">
+    <link rel="canonical" href="https://aekitsama.com/">
+    <link rel="icon" href="/art/icon.png" type="image/png">
+    <meta property="og:title" content="Ankit Sharma | aekitsama">
+    <meta property="og:description" content="A portfolio you read like a manga. With subtitles.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aekitsama.com/">
 
-    <link rel="preload" href="/fonts/TheSuavity.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300..900&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preload" href="/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/art/hero.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="/styles/base.css">
+    <link rel="stylesheet" href="/styles/cover.css">
+    <link rel="stylesheet" href="/styles/pages.css">
+    <link rel="stylesheet" href="/styles/secrets.css">
+    <script type="module" src="/scripts/main.js"></script>
 
-    <link rel="stylesheet" href="/css/base.css">
-    <link rel="stylesheet" href="/css/layout.css">
-    <link rel="stylesheet" href="/css/shutter.css">
-    <link rel="stylesheet" href="/css/nav.css">
-    <link rel="stylesheet" href="/css/home.css">
-    <link rel="stylesheet" href="/css/work.css">
-    <link rel="stylesheet" href="/css/contact.css">
-    <link rel="stylesheet" href="/css/animations.css">
-
-    <script type="module" src="/js/main.js"></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ankit Sharma",
+        "alternateName": ["aekitsama", "aekit", "whoisBugsbunny"],
+        "url": "https://aekitsama.com/",
+        "email": "mailto:aekitsama@gmail.com",
+        "jobTitle": "Full-stack developer",
+        "knowsAbout": ["JavaScript", "TypeScript", "React", "Node.js", "Express", "Firebase", "MongoDB", "MySQL", "Supabase", "Java", "Python", "C++", "ASP.NET"],
+        "sameAs": ["https://github.com/whoisBugsbunny", "https://www.linkedin.com/in/aekit", "https://codepen.io/aekit", "https://lichess.org/@/aekit"]
+    }
+    </script>
 </head>
 
 <body>
+    <a class="skip" href="#work">Skip to the work</a>
 
-    <!-- SHUTTER -->
-    <div id="shutter" class="shutter no-select">
-        <div id="shutter-cover" class="shutter-cover font-raleway">
-            <img class="shutter-photo" src="/images/me_red2n.jpg" alt="Ankit Sharma">
-            <svg class="shutter-name" viewBox="0 0 500 150" aria-hidden="true">
-                <text x="75" y="75" class="font-suavity">Ankit Sharma</text>
-            </svg>
-            <p class="shutter-email"><span>aekitsama</span><span>@</span><span>gmail</span><span>.com</span></p>
-            <button class="shutter-open" aria-label="Open the site"><i class="fa-solid fa-angles-up"></i></button>
-        </div>
-        <button id="shutter-close" class="shutter-close" aria-label="Show the cover again"></button>
-    </div>
+    <nav class="bar" aria-label="Main">
+        <a class="box" href="#cover">aekitsama</a>
+        <span class="bar-gap"></span>
+        <a class="box" href="#work">Work</a>
+        <a class="box" href="#by-hand">By hand</a>
+        <a class="box" href="#contact">Contact</a>
+        <button class="box" id="subtitle-button" aria-label="Subtitles: English"><span lang="ja">字幕</span> <b>EN</b></button>
+        <button class="box" id="time-button" aria-label="Switch to night"><span lang="ja">夜</span></button>
+    </nav>
 
-    <div id="stage" class="stage">
+    <div id="book">
 
-        <!-- NAVBAR -->
-        <header class="navbar no-select">
-            <div class="nav-logo">
-                <div data-text="jp"><span>ア</span><span>エ</span><span>キ</span><span>ト</span><span>サ</span><span>マ</span></div>
-                <div data-text="hi"><span>अं</span><span>कि</span><span>त</span><span class="gap"></span><span>श</span><span>र्मा</span></div>
+        <!-- COVER: scripts/cover.js draws the portrait out of the letters of his name -->
+        <header class="cover" id="cover" data-line="cover">
+            <div class="cover-stage">
+                <div class="cover-title" aria-hidden="true" lang="ja"><span>ア</span><span>エ</span><span>キ</span><span>ト</span><span>サ</span><span>マ</span></div>
+                <div class="sun"></div>
+                <div class="cover-title in-sun" aria-hidden="true" lang="ja"><span>ア</span><span>エ</span><span>キ</span><span>ト</span><span>サ</span><span>マ</span></div>
+                <img class="hero" src="/art/hero.webp" width="1100" height="1100" alt="Ankit Sharma in a black hoodie and glasses, drawn in ink">
+                <canvas id="hero-canvas" aria-hidden="true"></canvas>
+                <div class="cover-text">
+                    <h1>Ankit Sharma</h1>
+                    <p>Full-stack developer. I came for the art and stayed for the web.</p>
+                </div>
+                <p class="narration" lang="ja">ただの男がいた。<br>そして、ウェブに出会った。</p>
+                <button id="hero-button" class="hero-button" aria-label="Poke the portrait"></button>
             </div>
-            <nav class="nav-links">
-                <a href="#home"><span data-text="jp">家</span><span data-text="hi">घ</span> Home</a>
-                <a href="#work"><span data-text="jp">働</span><span data-text="hi">का</span> Work</a>
-                <a href="#contact"><span data-text="jp">触</span><span data-text="hi">सं</span> Contact</a>
-            </nav>
         </header>
 
-        <div id="grid" class="grid" aria-hidden="true"></div>
-        <button id="language-toggle" class="language-toggle" aria-label="Switch between Japanese and Hindi"></button>
+        <main>
 
-        <!-- HOME -->
-        <main id="home-page" class="page no-select">
-            <div class="back-name" aria-hidden="true">
-                <div class="outline-name">
-                    <span>A</span><span>E</span><span>K</span><span>I</span><span>T</span><span>S</span><span>A</span><span>M</span><span>A</span>
+            <!-- CHAPTER 1 -->
+            <section class="chapter" id="work" data-line="work">
+                <h2 class="chapter-title">
+                    <span class="chapter-number" lang="ja">第一話</span>
+                    <ruby lang="ja">設計<rp>(</rp><rt lang="en">Architecture</rt><rp>)</rp></ruby>
+                </h2>
+                <p class="narration" lang="ja">AIと作った。<br>決めたのは人間だ。</p>
+                <p class="chapter-note">Three systems built with AI, where the interesting part is how they are put together. Each one works on the page. Go on, break something.</p>
+
+                <article class="spread spread-a" data-line="ttrated">
+                    <div class="panel demo" id="ttrated-demo" style="--br: 34px">
+                        <div class="inner">
+                            <svg viewBox="0 0 480 430" role="group" aria-label="How TTRated works. Press a bank to break its page.">
+                                <g class="wires">
+                                    <path id="wire-0" d="M45 58 L200 130" /><path id="wire-1" d="M123 58 L215 130" /><path id="wire-2" d="M201 58 L232 130" />
+                                    <path id="wire-3" d="M279 58 L248 130" /><path id="wire-4" d="M357 58 L265 130" /><path id="wire-5" d="M435 58 L280 130" />
+                                    <path class="wire-main" d="M200 176 L135 222" /><path class="wire-main" d="M280 176 L345 222" />
+                                    <path class="wire-main" d="M345 268 L345 300" /><path class="wire-main" d="M345 344 L345 376" />
+                                </g>
+                                <g id="banks"></g>
+                                <g class="node"><rect x="150" y="130" width="180" height="46" /><text x="240" y="160">Worker</text></g>
+                                <g class="node"><rect x="50" y="222" width="170" height="46" /><text x="135" y="252">R2: originals</text></g>
+                                <g class="node"><rect x="260" y="222" width="170" height="46" /><text x="345" y="252">Postgres: rates</text></g>
+                                <g class="node"><rect x="290" y="300" width="110" height="44" /><text x="345" y="329">API</text></g>
+                                <g class="node solid"><rect x="245" y="376" width="200" height="44" /><text x="345" y="405">Website is up</text></g>
+                            </svg>
+                            <p class="narration" lang="ja">銀行が一つ壊れても、<br>サイトは止まらない。</p>
+                            <p class="readout" id="ttrated-readout" role="status">Press a bank to break its page.</p>
+                        </div>
+                    </div>
+                    <a class="panel shot" href="https://ttrated.netlify.app" target="_blank" rel="noopener" style="--tr: 30px"><div class="inner"><img src="/art/ttrated.webp" width="1200" height="675" loading="lazy" alt="TTRated showing State Bank of India dollar rates and their history"></div></a>
+                    <a class="panel shot" href="https://ttrated.netlify.app/prediction" target="_blank" rel="noopener"><div class="inner"><img src="/art/ttrated-prediction.webp" width="1200" height="750" loading="lazy" alt="TTRated's rate prediction page"></div></a>
+                    <div class="panel story">
+                        <div class="inner">
+                            <h3>TTRated</h3>
+                            <p>Collects the exchange rates six Indian banks publish, and remembers them. Made by two of us, with AI.</p>
+                            <ul>
+                                <li>Three separate parts: a worker collects, an API serves, a website shows.</li>
+                                <li>Every bank has its own parser, so one broken page stays one broken page.</li>
+                                <li>The banks' original files are kept in R2. The rates read from them live in Postgres.</li>
+                                <li>Every rate leads back to the bank's own document. Gaps are never guessed.</li>
+                            </ul>
+                            <a class="go" href="https://ttrated.netlify.app" target="_blank" rel="noopener">Open TTRated</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="spread spread-b" data-line="echonomy">
+                    <div class="panel story">
+                        <div class="inner">
+                            <h3>Echonomy</h3>
+                            <p>A map of the world economy you can hurt. Stop the oil, close a strait, and watch who gains and who loses. Built with AI.</p>
+                            <ul>
+                                <li>The economy is a graph: 164 industries joined by 1,571 dependencies.</li>
+                                <li>The simulation runs in the background of your browser, so the map stays smooth.</li>
+                                <li>AI only suggests changes. They are checked, then you approve them.</li>
+                                <li>Tested against 13 real events, with the misses shown too.</li>
+                            </ul>
+                            <a class="go" href="https://ae-echonomy.netlify.app" target="_blank" rel="noopener">Open Echonomy</a>
+                        </div>
+                    </div>
+                    <div class="panel demo dark" id="echonomy-demo" style="--bl: 34px">
+                        <div class="inner">
+                            <svg viewBox="0 0 440 470" role="group" aria-label="Twenty industries from Echonomy. Press one to stop it.">
+                                <g id="links"></g>
+                                <g id="industries"></g>
+                            </svg>
+                            <p class="narration" lang="ja">ガスが止まる。<br>次は誰だ？</p>
+                            <p class="readout" id="echonomy-readout" role="status">Twenty of the 164 industries. Press one to stop it.</p>
+                        </div>
+                    </div>
+                    <a class="panel shot" href="https://ae-echonomy.netlify.app" target="_blank" rel="noopener"><div class="inner"><img src="/art/echonomy.webp" width="1200" height="750" loading="lazy" alt="Echonomy's globe during a Gulf war scenario"></div></a>
+                    <a class="panel shot" href="https://ae-echonomy.netlify.app" target="_blank" rel="noopener" style="--tl: 30px"><div class="inner"><img src="/art/echonomy-map.webp" width="1200" height="750" loading="lazy" alt="Echonomy's flow map after an oil shock"></div></a>
+                </article>
+
+                <article class="spread spread-c" data-line="ofa">
+                    <div class="panel demo red" id="ofa-demo" style="--br: 34px">
+                        <div class="inner">
+                            <svg viewBox="0 0 480 230" aria-hidden="true">
+                                <circle class="moon" cx="245" cy="112" r="104" />
+                                <line class="ground" x1="0" y1="200" x2="480" y2="200" />
+                                <g id="gate-1" class="gate"><path d="M112 74 Q160 88 208 74 L206 90 Q160 102 114 90 Z M124 112 H196 V122 H124 Z M132 96 H142 V200 H132 Z M178 96 H188 V200 H178 Z" /><text x="160" y="224">API</text></g>
+                                <g id="gate-2" class="gate"><path d="M282 74 Q330 88 378 74 L376 90 Q330 102 284 90 Z M294 112 H366 V122 H294 Z M302 96 H312 V200 H302 Z M348 96 H358 V200 H348 Z" /><text x="330" y="224">Database</text></g>
+                                <g id="visitor"><circle cx="0" cy="0" r="24" /><text x="0" y="9" lang="ja">上</text></g>
+                            </svg>
+                            <p class="narration" lang="ja">鍵は一つ。<br>門は二つ。</p>
+                            <div class="choices">
+                                <fieldset><legend>Who</legend>
+                                    <label><input type="radio" name="who" value="jonin" checked><span>Jonin</span></label>
+                                    <label><input type="radio" name="who" value="civilian"><span>Civilian</span></label>
+                                    <label><input type="radio" name="who" value="stranger"><span>Stranger</span></label>
+                                </fieldset>
+                                <fieldset><legend>Wants to</legend>
+                                    <label><input type="radio" name="what" value="read" checked><span>Read</span></label>
+                                    <label><input type="radio" name="what" value="write"><span>Write</span></label>
+                                </fieldset>
+                                <fieldset><legend>By</legend>
+                                    <label><input type="radio" name="route" value="gate" checked><span>The front gate</span></label>
+                                    <label><input type="radio" name="route" value="sneak"><span>Sneaking past</span></label>
+                                </fieldset>
+                            </div>
+                            <p class="readout" id="ofa-readout" role="status">Choose who comes in, and how.</p>
+                        </div>
+                    </div>
+                    <a class="panel shot" href="https://ofa.aekitsama.com" target="_blank" rel="noopener" style="--bl: 24px"><div class="inner"><img src="/art/one-for-all.webp" width="1200" height="580" loading="lazy" alt="One For All's system map: frontends, one API, one database"></div></a>
+                    <div class="panel story">
+                        <div class="inner">
+                            <h3>One For All</h3>
+                            <p>One login and one backend for every app I make. Ranks borrowed from a certain hidden village. Built with AI.</p>
+                            <ul>
+                                <li>One account works in every app. Each app is only a project code.</li>
+                                <li>Membership, rank and project mode decide what you may do.</li>
+                                <li>The same rules are enforced twice: in the API, and again in the database.</li>
+                                <li>The API keeps no state, so it can restart freely.</li>
+                            </ul>
+                            <a class="go" href="https://ofa.aekitsama.com" target="_blank" rel="noopener">Open One For All</a>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- INTERLUDE -->
+            <section class="interlude" id="chess" data-line="chess">
+                <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Chess board. White to move and mate in one."></div></div>
+                <div class="interlude-text">
+                    <h2><ruby lang="ja">幕間<rp>(</rp><rt lang="en">Interlude</rt><rp>)</rp></ruby></h2>
+                    <p class="narration" lang="ja">白の番。一手でいい。</p>
+                    <p>I hold the chess title of BM. Blunder Master.</p>
+                    <p>I just played knight to f6. You have White, and one move is enough.</p>
+                    <p id="chess-readout" class="readout" role="status">Pick a piece, then a square.</p>
                 </div>
-                <div class="outline-name-side">
-                    <div data-text="jp"><span>ア</span><span>エ</span><span>キ</span><span>ト</span><span>サ</span><span>マ</span></div>
-                    <div data-text="hi"><span>अं</span><span>कि</span><span>त</span><span> </span><span>श</span><span>र्मा</span></div>
+            </section>
+
+            <!-- CHAPTER 2 -->
+            <section class="chapter" id="by-hand" data-line="hand">
+                <h2 class="chapter-title">
+                    <span class="chapter-number" lang="ja">第二話</span>
+                    <ruby lang="ja">手作り<rp>(</rp><rt lang="en">By hand</rt><rp>)</rp></ruby>
+                </h2>
+                <p class="chapter-note">No AI here. Nine projects typed one key at a time.</p>
+                <p class="sfx" aria-hidden="true"><span lang="ja">カタカタカタ</span><span lang="hi">टक टक टक</span></p>
+
+                <div class="strips">
+                    <a class="panel shot work w7" href="https://maheshpandey.com" target="_blank" rel="noopener" style="--br: 40px"><div class="inner"><img src="/art/mahesh-pandey.webp" width="960" height="540" loading="lazy" alt=""><div class="caption"><h3>maheshpandey.com</h3><p>A client's portfolio that he can edit himself.</p><p class="made">HTML, CSS, JavaScript, Firebase</p></div></div></a>
+                    <a class="panel shot work w5" href="https://webipadpro.netlify.app" target="_blank" rel="noopener" style="--bl: 40px"><div class="inner"><img src="/art/webipadpro.webp" width="960" height="540" loading="lazy" alt=""><div class="caption"><h3>WebIpadPro</h3><p>An iPad home screen that lives in the browser.</p><p class="made">HTML, CSS, JavaScript</p></div></div></a>
+                    <a class="panel shot work w4" href="https://github.com/whoisBugsbunny/delicacy" target="_blank" rel="noopener" style="--tr: 0px; --br: 0px"><div class="inner"><img src="/art/delicacy.webp" width="960" height="515" loading="lazy" alt=""><div class="caption"><h3>Delicacy</h3><p>A restaurant kiosk with a manager's dashboard.</p><p class="made">Java, Swing, MySQL</p></div></div></a>
+                    <a class="panel shot work w4" href="https://thesimongame.web.app" target="_blank" rel="noopener" style="--br: 28px"><div class="inner"><img src="/art/simon-game.webp" width="960" height="540" loading="lazy" alt=""><div class="caption"><h3>Simon Game</h3><p>Remember the colours. Repeat them on Q, W, A and S.</p><p class="made">HTML, CSS, jQuery, Firebase</p></div></div></a>
+                    <div class="panel shot work w4" tabindex="0" style="--bl: 28px"><div class="inner"><img src="/art/file-manager.webp" width="960" height="576" loading="lazy" alt=""><div class="caption"><h3>File Manager</h3><p>Private file manager for Global Vidyalay Overseas.</p><p class="made">EJS, Node.js, MongoDB</p></div></div></div>
+                    <a class="panel shot work w5" href="https://aeresume.netlify.app" target="_blank" rel="noopener" style="--tr: 36px"><div class="inner"><img src="/art/resume-builder.webp" width="960" height="457" loading="lazy" alt=""><div class="caption"><h3>Resume Builder</h3><p>Write a resume in the browser and save it.</p><p class="made">HTML, CSS, JavaScript, Firebase</p></div></div></a>
+                    <a class="panel shot work w7" href="https://whoisbugsbunny.github.io/codeEndeavor/" target="_blank" rel="noopener" style="--tl: 36px"><div class="inner"><img src="/art/code-endeavor.webp" width="960" height="456" loading="lazy" alt=""><div class="caption"><h3>Code Endeavor</h3><p>The front end of an online course site.</p><p class="made">HTML, CSS, JavaScript</p></div></div></a>
+                    <a class="panel shot work w6" href="https://keralascholars.netlify.app" target="_blank" rel="noopener"><div class="inner"><img src="/art/keralaedu.webp" width="960" height="435" loading="lazy" alt=""><div class="caption"><h3>Keralaedu</h3><p>Courses, notes and progress for students.</p><p class="made">HTML, CSS, JavaScript, Firebase</p></div></div></a>
+                    <a class="panel shot work w6" href="https://ae-encrypt.netlify.app" target="_blank" rel="noopener"><div class="inner"><img src="/art/ae-encrypt.webp" width="960" height="540" loading="lazy" alt=""><div class="caption"><h3>aeEncrypt</h3><p>Scramble a text file with your own key.</p><p class="made">HTML, CSS, JavaScript</p></div></div></a>
                 </div>
-                <div class="back-kanji"><span data-text="jp">家</span><span data-text="hi">घ</span></div>
-            </div>
 
-            <div id="portrait" class="portrait" aria-hidden="true"></div>
-
-            <div class="intro">
-                <a class="files-link" href="/files/" aria-label="Open files"><i class="fa-solid fa-folder"></i></a>
-                <code>
-                    &lt;intro&gt;<br>
-                    Just a REGULAR GUY with a passion for ART and DESIGN who discovered a love for WEB Design.
-                    Now crafting gorgeous WEBSITES using pure CSS and JS, pushing COMMITS to the Digital World.<br>
-                    &lt;/intro&gt;
-                </code>
-            </div>
+                <div class="extras" data-line="extras">
+                    <h3><ruby lang="ja">落書き<rp>(</rp><rt lang="en">Doodles by AI</rt><rp>)</rp></ruby></h3>
+                    <a class="panel shot work" href="https://whoisbugsbunny.github.io/JScalculator-ai/" target="_blank" rel="noopener"><div class="inner"><img src="/art/calcwork.webp" width="960" height="540" loading="lazy" alt=""><div class="caption"><h3>Calcwork</h3><p>A calculator with its own expression parser.</p></div></div></a>
+                    <a class="panel shot work" href="https://kanwalsagoo.netlify.app" target="_blank" rel="noopener"><div class="inner"><img src="/art/kanwal-sagoo.webp" width="960" height="540" loading="lazy" alt=""><div class="caption"><h3>Kanwal Sagoo</h3><p>A cinematic portfolio for a data analyst.</p></div></div></a>
+                </div>
+            </section>
         </main>
 
-        <!-- WORK: js/work.js fills the list from js/data/projects.js -->
-        <section id="work-page" class="page not-active">
-            <div class="back-name no-select" aria-hidden="true">
-                <div class="back-kanji"><span data-text="jp">働</span><span data-text="hi">का</span></div>
+        <!-- LAST PAGE -->
+        <footer class="last" id="contact" data-line="contact">
+            <p class="to-be" aria-hidden="true" lang="ja">つづく</p>
+            <div class="last-text">
+                <h2>To be continued, with you?</h2>
+                <a class="mail" href="mailto:aekitsama@gmail.com">aekitsama@gmail.com</a>
+                <ul class="links">
+                    <li><a href="https://github.com/whoisBugsbunny" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/aekit" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://codepen.io/aekit" target="_blank" rel="noopener">CodePen</a></li>
+                    <li><a href="https://lichess.org/@/aekit" target="_blank" rel="noopener">Lichess</a></li>
+                </ul>
             </div>
-            <div id="work-list" class="work-list font-raleway">
-                <div id="projects"></div>
-                <h2 class="work-heading"><span data-text="jp">他</span><span data-text="hi">अ</span> Others</h2>
-                <div id="other-projects" class="other-projects"></div>
-            </div>
-        </section>
 
-        <!-- CONTACT: js/contact.js fills the list from js/data/contacts.js -->
-        <section id="contact-page" class="page not-active">
-            <div class="back-name no-select" aria-hidden="true">
-                <div class="back-kanji"><span data-text="jp">触</span><span data-text="hi">सं</span></div>
+            <div class="stamp-card">
+                <h3>Eight secrets. <span id="found">0</span> found.</h3>
+                <ol id="stamps">
+                    <li data-secret="subtitles"><b lang="ja">無</b><span>He studies Japanese so that one day he will not need these.</span></li>
+                    <li data-secret="mate"><b lang="ja">詰</b><span>Punish a Blunder Master.</span></li>
+                    <li data-secret="clones"><b lang="ja">分</b><span>Poke the hero until there is more of him.</span></li>
+                    <li data-secret="glasses"><b lang="ja">光</b><span>Every anime genius does this with his glasses.</span></li>
+                    <li data-secret="rabbit"><b lang="ja">兎</b><span>Who is Bugs Bunny? Catch him. He runs twice.</span></li>
+                    <li data-secret="fire"><b lang="ja">火</b><span>Three seals are hidden in the pages. Boar, Horse, Tiger.</span></li>
+                    <li data-secret="shadow"><b lang="ja">影</b><span>Stand still for a while. What a drag.</span></li>
+                    <li data-secret="tiny"><b lang="ja">小</b><span>Something green and five inches tall is smarter than all of us.</span></li>
+                </ol>
             </div>
-            <div id="contact-list" class="contact-list font-raleway"></div>
-        </section>
+
+            <div class="colophon">
+                <dl>
+                    <dt>Story and direction</dt><dd>Ankit Sharma</dd>
+                    <dt>Art assistant</dt><dd>Claude, an AI</dd>
+                    <dt>Printed with</dt><dd>HTML, CSS and JavaScript. No libraries.</dd>
+                </dl>
+                <p>Stop. This is the last page, and manga starts from the other side. <button id="direction-button" class="text-button">Read it right to left</button></p>
+            </div>
+        </footer>
     </div>
 
-    <template id="project-template">
-        <article class="project">
-            <div class="project-details">
-                <h2 class="project-title"></h2>
-                <p class="project-summary"></p>
-                <p class="project-tags"></p>
-                <p class="project-badges">
-                    <span class="badge-ai"><i class="fa-solid fa-wand-magic-sparkles"></i> Built with AI</span>
-                    <span class="badge-team"><i class="fa-solid fa-user-group"></i> Team project</span>
-                </p>
-                <ul class="project-architecture"></ul>
-                <a class="project-link" target="_blank" rel="noopener">Goto <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-            </div>
-            <div class="project-image"></div>
-        </article>
-    </template>
+    <p id="subtitle" class="subtitle" aria-hidden="true"></p>
+    <div id="stamp-flash" class="stamp-flash" aria-hidden="true" lang="ja"></div>
+    <p id="announcer" class="hidden-text" role="status"></p>
+    <div id="shadow" class="shadow" aria-hidden="true"></div>
 
-    <template id="contact-template">
-        <a class="contact" target="_blank" rel="noopener"><i></i><span></span></a>
-    </template>
-
+    <!-- THE RABBIT HOLE -->
+    <dialog id="hole" class="hole" aria-labelledby="hole-title">
+        <h2 id="hole-title"><ruby lang="ja">番外編<rp>(</rp><rt lang="en">Side stories</rt><rp>)</rp></ruby></h2>
+        <p>Eh... what's up, dev?</p>
+        <p>Down here is everything I made while learning. Nobody starts at chapter one.</p>
+        <ul>
+            <li><time>2020</time><a href="https://setimg.netlify.app" target="_blank" rel="noopener">setimg</a><span>Free images and text for front-end work</span></li>
+            <li><time>2020</time><a href="https://github.com/whoisBugsbunny/cloudplay" target="_blank" rel="noopener">cloudplay</a><span>Trailers for One Punch Man, Death Note and Sherlock</span></li>
+            <li><time>2020</time><a href="https://artificialintel.netlify.app" target="_blank" rel="noopener">ai</a><span>A page about AI, before AI wrote pages</span></li>
+            <li><time>2020</time><a href="https://javascriptcal.netlify.app" target="_blank" rel="noopener">JScalculator</a><span>The calculator that later became Calcwork</span></li>
+            <li><time>2021</time><a href="https://learnword.netlify.app" target="_blank" rel="noopener">learnword</a><span>One new word at a time</span></li>
+            <li><time>2022</time><a href="https://github.com/whoisBugsbunny/cssColor" target="_blank" rel="noopener">cssColor</a><span>Colours borrowed from famous websites</span></li>
+            <li><time>2023</time><a href="https://boardchess.netlify.app" target="_blank" rel="noopener">boardchess</a><span>A board to blunder on</span></li>
+            <li><time>2024</time><a href="https://github.com/whoisBugsbunny/integrityChecker" target="_blank" rel="noopener">integrityChecker</a><span>Compares a file with its hash to see if it changed</span></li>
+            <li><time>2026</time><a href="https://github.com/whoisBugsbunny/structure-dump" target="_blank" rel="noopener">structure-dump</a><span>Prints a project's file tree. It is on npm</span></li>
+            <li><time>2026</time><a href="https://github.com/whoisBugsbunny/ae-redmi4-dash" target="_blank" rel="noopener">ae-redmi4-dash</a><span>An old Redmi 4 phone, working as a server</span></li>
+        </ul>
+        <form method="dialog"><button class="go">Climb out</button></form>
+    </dialog>
 </body>
 
 </html>

@@ -1,31 +1,32 @@
-# aekitsama
+# aekitsama, the manga
 
-My portfolio. Plain HTML, CSS and JavaScript with no build step.
+My portfolio as a manga volume with subtitles. Plain HTML, CSS and JavaScript: no libraries and no build step.
 
 ## Run it
 
-Open the folder in VS Code and start **Live Server**, then go to http://127.0.0.1:5501.
-Opening `index.html` directly will not work, because browsers block JavaScript modules from `file://`.
+Open the folder in VS Code and start **Live Server**. Opening `index.html` directly will not work, because browsers block JavaScript modules from `file://`.
 
 ## Where things are
 
 | To change | Edit |
 | --- | --- |
-| Projects | `js/data/projects.js`, screenshots in `images/projects/` |
-| Contact links | `js/data/contacts.js` |
-| Portrait text | `js/data/about.js` |
-| Colours and fonts | `css/base.css` |
-| Animations | `css/animations.css` and `js/animations.js` |
-| Resumes on the files page | `files/data/documents.js`, PDFs in `docs/` |
-| Files shown in the terminal | `files/data/site-tree.js` |
+| Projects, texts and links | `index.html` |
+| Subtitles, English and Hindi | `scripts/subtitles.js` |
+| Colours, fonts and paper | `styles/base.css` |
+| The cover | `styles/cover.css`, `scripts/cover.js` |
+| Panels and chapters | `styles/pages.css` |
+| The three working models | `scripts/demos.js` |
+| The chess puzzle | `scripts/chess.js` |
+| Pictures | `art/` |
 
-Each part of the main page has one CSS file and one JS file with the same name, such as `css/work.css` and `js/work.js`.
+After adding Japanese or Hindi text, run `python tools/fonts.py`. The font files contain only the letters the site uses.
 
-## Turn on uploads
+## How it stays light
 
-The files page (`/files/`) stores uploads through [One For All](https://github.com/whoisBugsbunny/one-for-all). Uploads stay off until these steps are done:
+- The portrait is one small shader. It draws only when the mouse or the page moves, then stops.
+- Demos move only while they are on screen.
+- The page burns in a canvas that is thrown away afterwards.
 
-1. In one-for-all, run the migration `202612290001_project_files.sql` in Supabase, then deploy the API.
-2. Add `https://aekitsama.com` and `http://127.0.0.1:5501` to `CORS_ORIGINS` on the API.
-3. In the control room, register this site as a project with **full** access and add yourself as a member.
-4. Copy its 32-character project code into `files/js/config.js`.
+## Secrets
+
+There are eight, and the clues are on the last page. The answers are in `scripts/tricks.js`, `scripts/fire.js` and `scripts/main.js`, if you must.

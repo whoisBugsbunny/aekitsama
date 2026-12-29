@@ -1,0 +1,183 @@
+/* The cover. As you scroll, the sun grows until it is the page.
+   scripts/cover.js sets --scroll from 0 (cover) to 1 (page). */
+.cover {
+	--ground: var(--red);
+	--sun: #ffffff;
+	--letter: #ffffff;
+	--letter-in-sun: var(--red);
+	--sun-x: 60%;
+	--sun-y: 50%;
+	--sun-size: min(41svh, 44vw); /* radius */
+	--radius: calc(var(--sun-size) * (1 + var(--scroll, 0) * var(--scroll, 0) * 5));
+	height: 190svh;
+}
+:root[data-time="night"] .cover {
+	--ground: #0c0c11;
+	--sun: #ff4438;
+	--letter: #ff4438;
+	--letter-in-sun: #0c0c11;
+}
+.cover-stage {
+	position: sticky;
+	top: 0;
+	height: 100svh;
+	overflow: clip;
+	background: var(--ground);
+}
+/* Screentone: dots that grow toward the bottom */
+.cover-stage::before {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(#00000059 32%, transparent 34%) 0 0 / 12px 12px;
+	mask: linear-gradient(transparent 35%, #000);
+	content: "";
+}
+.sun {
+	position: absolute;
+	inset: 0;
+	background: var(--sun);
+	clip-path: circle(var(--radius) at var(--sun-x) var(--sun-y));
+}
+/* When the sun has grown it takes the colour of the paper */
+.sun::after {
+	position: absolute;
+	inset: 0;
+	background: var(--paper);
+	opacity: calc(var(--scroll, 0) * 3 - 1.6);
+	content: "";
+}
+
+/* His name fills the page. A second copy inside the sun swaps the colours. */
+.cover-title {
+	--size: min(44svh, 30vw);
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	align-content: center;
+	padding: 0 2vw;
+	color: var(--letter);
+	font: 400 var(--size) / 1.06 var(--display);
+	text-align: center;
+	user-select: none;
+}
+.cover-title.in-sun {
+	color: var(--letter-in-sun);
+	clip-path: circle(var(--radius) at var(--sun-x) var(--sun-y));
+	opacity: calc(2.2 - var(--scroll, 0) * 2.6);
+}
+
+.hero,
+#hero-canvas {
+	position: absolute;
+	pointer-events: none;
+}
+.hero {
+	bottom: 0;
+	left: var(--sun-x);
+	width: min(96svh, 128vw);
+	height: auto;
+	translate: -50% 0;
+	filter: contrast(1.3);
+}
+.has-shader .hero {
+	visibility: hidden;
+}
+#hero-canvas {
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.hero-button {
+	position: absolute;
+	bottom: 0;
+	left: var(--sun-x);
+	width: min(56svh, 74vw);
+	height: 82svh;
+	translate: -50% 0;
+	cursor: crosshair;
+}
+
+.cover-text {
+	position: absolute;
+	bottom: clamp(100px, 15vh, 150px);
+	left: clamp(12px, 3vw, 40px);
+	max-width: 330px;
+	padding: 16px 20px;
+	border: var(--line) solid #111014;
+	background: #fff;
+	color: #111014;
+	opacity: calc(1 - var(--scroll, 0) * 4);
+}
+.cover-text h1 {
+	margin-bottom: 8px;
+	font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+}
+
+.cover .narration {
+	position: absolute;
+	top: 13vh;
+	right: clamp(12px, 3vw, 40px);
+	font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+	opacity: calc(1 - var(--scroll, 0) * 4);
+}
+
+.cover-title span:nth-child(2) { --index: 1; }
+.cover-title span:nth-child(3) { --index: 2; }
+.cover-title span:nth-child(4) { --index: 3; }
+.cover-title span:nth-child(5) { --index: 4; }
+.cover-title span:nth-child(6) { --index: 5; }
+
+/* First look: the name stamps in, then the sun rises */
+.cover-title:not(.in-sun) span {
+	animation: stamp-in 500ms calc(var(--index, 0) * 70ms) var(--slam) backwards;
+}
+.sun,
+.cover-title.in-sun {
+	animation: sunrise 900ms 450ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.cover-text {
+	animation: slide-up 500ms 1.3s backwards;
+}
+@keyframes stamp-in {
+	from {
+		opacity: 0;
+		transform: scale(1.7);
+	}
+}
+@keyframes sunrise {
+	from {
+		clip-path: circle(0 at var(--sun-x) 120%);
+	}
+}
+@keyframes slide-up {
+	from {
+		opacity: 0;
+		translate: 0 30px;
+	}
+}
+
+@media (max-aspect-ratio: 4/5) {
+	.cover {
+		--sun-x: 50%;
+		--sun-y: 56%;
+	}
+	.cover-title {
+		--size: min(27svh, 44vw);
+		grid-template-columns: repeat(2, 1fr);
+		align-content: start;
+		padding-top: 62px;
+	}
+	.cover-text {
+		right: 12px;
+		bottom: 84px;
+		max-width: none;
+		padding: 12px 16px;
+	}
+	.hero {
+		width: min(92svh, 150vw);
+	}
+	.cover .narration {
+		display: none;
+	}
+}

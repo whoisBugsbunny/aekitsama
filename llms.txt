@@ -1,0 +1,23 @@
+# Ankit Sharma (aekitsama)
+
+> Full-stack developer. JavaScript, TypeScript, React, Node.js, Express, Firebase, MongoDB, MySQL, Supabase, Java, Python, C++ and ASP.NET.
+
+Contact: aekitsama@gmail.com, https://github.com/whoisBugsbunny, https://www.linkedin.com/in/aekit
+
+## Systems, built with AI
+
+- [TTRated](https://ttrated.netlify.app): collects the exchange rates six Indian banks publish and keeps their history. A Python worker, a NestJS API and a Next.js website, kept apart so one broken bank page cannot take the site down. Made by two people.
+- [Echonomy](https://ae-echonomy.netlify.app): a simulator of the world economy as a graph of 164 industries and 1,571 dependencies. Tested against 13 real events.
+- [One For All](https://ofa.aekitsama.com): one login and one backend for many apps, with the same access rules enforced in the API and in the database.
+
+## Written by hand
+
+- [maheshpandey.com](https://maheshpandey.com): a client's portfolio he can edit himself
+- [WebIpadPro](https://webipadpro.netlify.app): an iPad home screen in the browser
+- [Delicacy](https://github.com/whoisBugsbunny/delicacy): a restaurant kiosk in Java Swing
+- [Simon Game](https://thesimongame.web.app): the memory game
+- File Manager: a private file manager for Global Vidyalay Overseas
+- [Resume Builder](https://aeresume.netlify.app): write a resume in the browser
+- [Code Endeavor](https://whoisbugsbunny.github.io/codeEndeavor/): the front end of an online course site
+- [Keralaedu](https://keralascholars.netlify.app): courses, notes and progress for students
+- [aeEncrypt](https://ae-encrypt.netlify.app): scramble a text file with your own key

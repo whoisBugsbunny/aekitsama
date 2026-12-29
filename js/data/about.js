@@ -1,3 +1,0 @@
-// The words your portrait is drawn with.
-export const about = `Ankit Sharma is a software engineer from Punjab, India, and an MCA student working in an industrial manufacturing environment. He builds internal software, dashboards, and data systems with a focus on clarity, performance, and real-world usability.
-He is a full-stack developer with strong frontend skills and a solid backend foundation. His stack includes ASP.NET, Node.js, Express, MongoDB, MySQL, SQL, JavaScript, TypeScript (React), HTML, CSS, Bootstrap, Firebase, Python, C++, and Java. He has worked on large React dashboards, SAP HANA–based analytics systems, and high-volume data visualizations.`;
