@@ -1,6 +1,7 @@
 // A real piece of the night sky: Orion, and the Hare under his feet.
 // It is drawn once, and again only when you point at a star.
 
+import { lookAt, standingBunny } from "./bunny.js";
 import { reveal } from "./secrets.js";
 import { stars } from "./stars.js";
 
@@ -95,12 +96,27 @@ function describe(star) {
 	return `${star[5] ?? "A star with no name"}, about ${years.toLocaleString("en")} light years away. The light you see left ${when}.`;
 }
 
+/** The bunny from the logo steps out next to his constellation. */
+function showBunny() {
+	const host = document.createElement("div");
+	host.className = "sky-bunny";
+	host.innerHTML = standingBunny;
+	const [x, y] = place(byKey.get("Lep-Alp"));
+	const isWide = section.clientWidth > 900;
+	host.style.left = `${x + (isWide ? 210 : 0)}px`;
+	host.style.top = `${y + (isWide ? 10 : 190)}px`;
+	section.append(host);
+	requestAnimationFrame(() => host.classList.add("is-here"));
+	section.addEventListener("pointermove", (event) => lookAt(host.firstElementChild, event.clientX, event.clientY), { passive: true });
+}
+
 function drawHare() {
 	const start = performance.now();
 	requestAnimationFrame(function frame(now) {
 		hare = Math.min(Math.max(now - start, 0) / 1600, 1);
 		draw();
 		if (hare < 1) requestAnimationFrame(frame);
+		else showBunny();
 	});
 	reveal("hare", "Lepus, the Hare. He has been hiding from Orion for two thousand years.", 5);
 }

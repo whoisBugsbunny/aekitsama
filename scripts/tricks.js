@@ -1,14 +1,10 @@
 // The smaller secrets: the rabbit, the shadow and something green.
 
+import { lookAt, peekingBunny, standingBunny } from "./bunny.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
 
 /* ---------- The rabbit looks over the edge of a panel. He runs away twice. ---------- */
-
-const RABBIT = `<svg viewBox="0 0 64 62" aria-hidden="true">
-	<path d="M21 40 C10 22 10 4 18 3 C27 3 28 22 28 36" /><path d="M43 40 C54 22 54 4 46 3 C37 3 36 22 36 36" />
-	<path d="M12 66 C10 44 20 34 32 34 C44 34 54 44 52 66 Z" /><path d="M25 50 V54 M39 50 V54" stroke-linecap="round" />
-</svg>`;
 
 const MENU_HEIGHT = 60;
 
@@ -17,7 +13,7 @@ export function startRabbit() {
 	const places = [...document.querySelectorAll(".spread .panel, .strips .panel")];
 	const rabbit = document.createElement("button");
 	rabbit.className = "rabbit";
-	rabbit.innerHTML = RABBIT;
+	rabbit.innerHTML = peekingBunny;
 	rabbit.setAttribute("aria-label", "A rabbit");
 	let place = null;
 	let escapes = 0;
@@ -77,6 +73,13 @@ export function startRabbit() {
 			reveal("rabbit");
 		}
 	});
+	// He watches the mouse, on the edge and down in his hole
+	const host = document.getElementById("hole-bunny");
+	host.innerHTML = standingBunny;
+	addEventListener("pointermove", (event) => {
+		if (hole.open) lookAt(host.firstElementChild, event.clientX, event.clientY);
+		else if (rabbit.classList.contains("is-up")) lookAt(rabbit.firstElementChild, event.clientX, event.clientY);
+	}, { passive: true });
 	hole.addEventListener("close", () => { escapes = 0; place = null; });
 }
 

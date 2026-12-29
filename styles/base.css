@@ -138,6 +138,17 @@ rt {
 	white-space: nowrap;
 	pointer-events: auto;
 }
+.brand {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding-block: 2px;
+}
+.brand img {
+	width: 32px;
+	height: 32px;
+	margin-left: -6px;
+}
 .box:hover {
 	background: var(--ink);
 	color: var(--paper);

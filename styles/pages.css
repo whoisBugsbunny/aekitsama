@@ -130,7 +130,7 @@ ruby {
 }
 .chapter-note {
 	max-width: 34em;
-	margin: 24px 0 7vh;
+	margin: 24px 0 max(7vh, 140px); /* room for the bunny above the first panel */
 	font-size: 1.3rem;
 }
 
