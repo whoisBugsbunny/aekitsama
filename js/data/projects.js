@@ -1,7 +1,33 @@
 // To add a project, copy a block and put its screenshot in /images/projects/.
 // Leave out "url" for a private project and "image" if there is no screenshot yet.
 // For a project built with AI, use "architecture" (the design ideas behind it) instead of "tags".
+// Add "team: true" when you did not build it alone.
 export const projects = [
+	{
+		title: "TTRated",
+		team: true,
+		summary: "Collects the exchange rates six Indian banks publish and keeps their history.",
+		architecture: [
+			"Three separate parts: a worker collects, an API serves, a website shows",
+			"A bank changing its page can break one parser, never the website",
+			"Original files are kept in R2, the rates read from them in Postgres",
+			"Every rate leads back to the bank's own document; gaps are never guessed",
+		],
+		image: "ttrated.webp",
+		url: "https://ttrated.netlify.app",
+	},
+	{
+		title: "Echonomy",
+		summary: "World economy simulator: switch on a shock, such as an oil shortage, and see who gains and who loses.",
+		architecture: [
+			"The economy is a graph: 164 industries joined by 1,571 dependencies",
+			"The simulation runs in the background of your browser, so the map stays smooth",
+			"AI only suggests changes: they are checked, then you approve them",
+			"Tested against 13 real events, with the misses shown too",
+		],
+		image: "echonomy.webp",
+		url: "https://ae-echonomy.netlify.app",
+	},
 	{
 		title: "One For All",
 		summary: "Shared login, roles and data API for all my projects, with an admin control room.",

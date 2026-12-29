@@ -24,10 +24,12 @@ function createProject(project) {
 		card.querySelector(".project-tags").remove();
 		addTexts(card.querySelector(".project-architecture"), "li", project.architecture);
 	} else {
-		card.querySelector(".project-ai").remove();
+		card.querySelector(".badge-ai").remove();
 		card.querySelector(".project-architecture").remove();
 		addTexts(card.querySelector(".project-tags"), "span", project.tags);
 	}
+
+	if (!project.team) card.querySelector(".badge-team").remove();
 
 	const link = card.querySelector(".project-link");
 	if (project.url) {

@@ -45,8 +45,15 @@
 	color: var(--text);
 	content: " / ";
 }
-.project-ai {
-	width: fit-content;
+.project-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.project-badges:not(:has(span)) {
+	display: none;
+}
+.project-badges span {
 	padding: 4px 12px;
 	border: 2px solid var(--accent);
 	border-radius: 100px;
