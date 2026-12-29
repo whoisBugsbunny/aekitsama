@@ -94,7 +94,7 @@
 		opacity 400ms,
 		visibility 400ms;
 }
-.small-projects .project-image img {
+.other-projects .project-image img {
 	transform: none;
 }
 .project-link i {

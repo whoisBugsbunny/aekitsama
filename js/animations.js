@@ -11,7 +11,8 @@ const SCRAMBLE_LETTERS = "アイウエオカキクケコअआइईउऊकख
 
 const portrait = document.getElementById("portrait");
 const homePage = document.getElementById("home-page");
-const canMove = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** False when someone asked their device for less motion. */
+export const canMove = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Gives each child its position as --index, so CSS can start them one after another. */
 export function numberChildren(parent) {

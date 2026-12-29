@@ -1,5 +1,8 @@
-// Several screenshots in one frame. Change them with the arrows, the dots, a click or a swipe.
+// Several screenshots in one frame. They change by themselves, or with the arrows, dots, a click or a swipe.
 
+import { canMove } from "./animations.js";
+
+const AUTO_CHANGE_MS = 3500;
 const SWIPE_DISTANCE = 40; // pixels
 
 function createButton(className, label, onClick) {
@@ -13,6 +16,8 @@ function createButton(className, label, onClick) {
 /** Fills the frame with the pictures at these addresses. Adds controls only when there are several. */
 export function startSlideshow(frame, urls, title) {
 	let current = 0;
+	let timer;
+	let isInView = false;
 
 	const images = urls.map((_url, index) => {
 		const image = document.createElement("img");
@@ -41,13 +46,32 @@ export function startSlideshow(frame, urls, title) {
 	function goTo(index) {
 		show(index);
 		loadNext();
+		updateTimer(); // a full wait after every change
+	}
+
+	/** Runs only while the frame is on screen and the mouse or keyboard is not on it. */
+	function updateTimer() {
+		clearTimeout(timer);
+		if (!canMove || !isInView || frame.matches(":hover, :focus-within")) return;
+		timer = setTimeout(() => {
+			const next = images[(current + 1) % urls.length];
+			if (document.hidden || !next.complete) updateTimer(); // not now, try again later
+			else goTo(current + 1);
+		}, AUTO_CHANGE_MS);
 	}
 
 	frame.append(...images);
 	show(0);
 	if (urls.length === 1) return;
 
-	frame.addEventListener("pointerenter", loadNext);
+	new IntersectionObserver(([entry]) => {
+		isInView = entry.isIntersecting;
+		if (isInView) loadNext();
+		updateTimer();
+	}, { threshold: 0.5 }).observe(frame);
+	for (const type of ["pointerenter", "pointerleave", "focusin", "focusout"]) {
+		frame.addEventListener(type, () => setTimeout(updateTimer)); // after :hover and :focus have changed
+	}
 	images.forEach((image) => image.addEventListener("click", () => goTo(current + 1)));
 
 	const dotRow = document.createElement("div");

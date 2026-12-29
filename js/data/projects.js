@@ -144,7 +144,7 @@ export const projects = [
 	},
 ];
 
-// Small cards under "Others" at the bottom: projects generated with AI. Keep the summary short.
+// Medium cards under "Others" at the bottom: projects generated with AI. Keep the summary short.
 export const otherProjects = [
 	{
 		title: "Calcwork",

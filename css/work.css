@@ -213,41 +213,39 @@
 	}
 }
 
-/* Small cards under "Others" */
-.small-projects {
+/* Medium cards under "Others" */
+.other-projects {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
 	gap: 20px;
 }
-.small-projects .project {
+.other-projects .project {
 	flex-direction: column;
 	align-items: stretch;
-	gap: 15px;
 	margin: 0;
-	padding: 15px;
 }
-.small-projects .project-details {
+.other-projects .project-details {
 	align-items: flex-start;
-	font-size: 1rem;
+	font-size: 1.2rem;
 }
-.small-projects .project-title {
-	font-size: 1.4rem;
+.other-projects .project-title {
+	font-size: 2rem;
 }
-.small-projects .project-badges {
-	font-size: 0.8rem;
+.other-projects .project-badges {
+	font-size: 0.9rem;
 }
-.small-projects .project-link {
+.other-projects .project-link {
 	margin-top: auto; /* lines the buttons up along the bottom */
-	padding: 6px 14px;
-	font-size: 1rem;
+	padding: 8px 16px;
+	font-size: 1.1rem;
 }
-.small-projects .project-image {
+.other-projects .project-image {
 	flex: none;
 	order: -1;
-	height: 150px;
+	height: 18rem;
 	padding: 0;
 }
-.small-projects .project-image img {
+.other-projects .project-image img {
 	max-width: none;
 	height: 100%;
 	border: 0;
