@@ -1,0 +1,74 @@
+/* The white cover that slides up to reveal the site. */
+
+.shutter {
+	position: fixed;
+	inset: 0;
+	z-index: 110;
+	transition: transform 700ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.shutter.is-open {
+	transform: translateY(-100%);
+}
+
+.shutter-cover {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	padding: 50px;
+	background: var(--text);
+	color: var(--background);
+	cursor: pointer;
+}
+.shutter-photo {
+	width: 180px;
+	height: 180px;
+	margin: 20px;
+	border-radius: 50%;
+}
+.shutter-name {
+	width: 100%;
+	max-width: 450px;
+	overflow: visible;
+}
+.shutter-name text {
+	fill: none;
+	stroke: var(--background);
+	font-size: 80px;
+}
+.shutter-site > :first-child {
+	font-weight: bold;
+}
+.shutter-site > :last-child {
+	font-style: italic;
+}
+.shutter-open {
+	position: absolute;
+	bottom: 30px;
+	padding: 10px;
+	font-size: 24px;
+}
+
+/* Hangs below the cover, so it stays visible after the shutter opens */
+.shutter-close {
+	position: absolute;
+	top: 100%;
+	left: 58px;
+	width: 35px;
+	height: 75px;
+	border-radius: 0 0 100px 100px;
+	background: var(--line);
+	cursor: n-resize;
+	transition: all 200ms;
+}
+.shutter-close:hover,
+.shutter-close:active {
+	height: 85px;
+	background: var(--text);
+}
+@media (min-width: 900px) {
+	.shutter-close {
+		left: 8px;
+	}
+}
