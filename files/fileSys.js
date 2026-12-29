@@ -153,11 +153,12 @@ function getFileType(file) {
 
 async function handleFileSelect(event) {
     const files = event.target.files; // can do multiple files
-    if (files.size > 10 * 1024 * 1024) { // limit 10MB
+    if (files.length === 0) return; // file picker was cancelled
+    if (Array.from(files).some(file => file.size > 10 * 1024 * 1024)) { // limit 10MB each
         alert("File size exceeds 10 MB limit.");
+        event.target.value = "";
         return;
     }
-    console.log(files);
     const fileArray = Array.from(files).map(file => ({
         name: file.name,
         type: getFileType(file),
@@ -166,7 +167,6 @@ async function handleFileSelect(event) {
         url: URL.createObjectURL(file),
         stared: false
     }));
-    console.log(fileArray);
 
     const uploadDetailsArea = document.getElementById("uploadHeader");
     uploadDetailsArea.innerHTML = '';
@@ -408,7 +408,7 @@ const fileStructure = {
                             "date": "2023-10-03"
                         },
                         {
-                            "name": "toMension.txt",
+                            "name": "to mension.txt",
                             "url": "/images/projects/",
                             "type": "txt",
                             "size": "1 KB",
@@ -417,21 +417,21 @@ const fileStructure = {
                     ]
                 },
                 {
-                    "name": "me_red2_circle.png",
+                    "name": "me_red2_circle.jpg",
                     "url": "/images/",
                     "type": "image/png",
                     "size": "1 KB",
                     "date": "2023-10-03"
                 },
                 {
-                    "name": "me_red2n.png",
+                    "name": "me_red2n.jpg",
                     "url": "/images/",
                     "type": "image/png",
                     "size": "1 KB",
                     "date": "2023-10-03"
                 },
                 {
-                    "name": "me_red2.png",
+                    "name": "me_red2.jpg",
                     "url": "/images/",
                     "type": "image/png",
                     "size": "1 KB",
@@ -534,7 +534,10 @@ function executeCommand(command) {
     const terminalBody = document.getElementById('terminalBody');
     const outputLine = document.createElement('p');
     outputLine.classList.add('terminal-line');
-    outputLine.innerHTML = `<span class="terminal-prompt">${admin}/home $ </span> ${command}`;
+    const prompt = document.createElement('span');
+    prompt.className = 'terminal-prompt';
+    prompt.textContent = `${admin}/home $ `;
+    outputLine.append(prompt, command); // append() adds the command as text, never as HTML
 
     const resultLine = document.createElement('p');
     resultLine.classList.add('terminal-line');
@@ -542,12 +545,6 @@ function executeCommand(command) {
     switch (command) {
         case '':
             break;
-        // case 'exit':
-        //     resultLine.textContent = 'Exiting...';
-        //     setTimeout(() => {
-        //         window.close();
-        //     }, 1000);
-        //     break;
         case 'clear':
             outputLine.textContent = '';
             const elementsToRemove = terminalBody.querySelectorAll(':scope > p.terminal-line:not(:last-child)');
@@ -567,10 +564,10 @@ function executeCommand(command) {
             resultLine.innerHTML = showDirectoryContents();
             break;
         case 'tree':
-            resultLine.innerHTML = `<p style="line-height:normal">${generateTreeListing(fileStructure, '', true, 0)}<p/>`;
+            resultLine.innerHTML = `<p style="line-height:normal">${generateTreeListing(fileStructure, '', true, 0)}</p>`;
             break;
         case 'url-tree':
-            resultLine.innerHTML = `<p style="line-height:normal">${generateTreeListing(fileStructure, '', true, 1)}<p/>`;
+            resultLine.innerHTML = `<p style="line-height:normal">${generateTreeListing(fileStructure, '', true, 1)}</p>`;
             break;
         case 'cd':
             resultLine.textContent = 'Changed directory to home';
@@ -596,7 +593,6 @@ function showHelpMenu() {
    dir        Lists files and directories in the current location.
    ls         Lists files and directories in the current location.
    cd         Changes the current directory.
-   exit       Exits the terminal session.
 </pre>`;
     return contents;
 }
@@ -613,7 +609,7 @@ function showDirectoryContents() {
    06-03-2025   16:55            7777 index.html
    24-04-2025   15:52            8372 main.js   
    24-04-2025   16:20           15528 style.css 
-    <pre/>`;
+    </pre>`;
     return contents;
 }
 
@@ -633,7 +629,7 @@ function generateTreeListing(item, prefix = '', isLast = true, cmdType = 0) {
     } else if ((item.type == "folder") || (cmdType == 0)) {
         output += `${prefix}${connector}${item.name}<br/>`;
     } else if (cmdType == 1) {
-        output += `${prefix}${connector}<a href='${item.url}${item.name}' target='_blank'>${item.name}<a/><br/>`;
+        output += `${prefix}${connector}<a href='${item.url}${item.name}' target='_blank'>${item.name}</a><br/>`;
     }
 
     // If it's a folder with children, recursively process children

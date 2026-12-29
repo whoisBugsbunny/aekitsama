@@ -127,9 +127,9 @@ let totalSquares = 500;
 try {
     let windowWidth = window.visualViewport.width;
     let windowHeight = window.visualViewport.height;
-    totalSquares = Math.floor((windowWidth * windowHeight) / ((50) ** 2));
-    let overflow = Math.floor(windowHeight / 50);
-    totalSquares += overflow;
+    const columns = Math.floor((windowWidth + 50) / 50); // the grid is 50px wider than the screen
+    const rows = Math.ceil(windowHeight / 50);
+    totalSquares = columns * rows;
 } catch (e) {
     totalSquares = 500;
 }

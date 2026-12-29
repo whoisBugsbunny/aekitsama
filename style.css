@@ -68,8 +68,8 @@ html {
 @font-face {
 	font-family: "theSuavity";
 	src:
-		url("/fonts/theSuavity.woff2") format("woff2"),
-		url("/fonts/theSuavity.woff") format("woff");
+		url("/fonts/TheSuavity.woff2") format("woff2"),
+		url("/fonts/TheSuavity.woff") format("woff");
 	font-weight: normal;
 	font-style: normal;
 	font-display: swap;
