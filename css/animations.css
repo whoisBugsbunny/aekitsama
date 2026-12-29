@@ -89,7 +89,10 @@
 }
 .project-image img {
 	transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-	transition: transform 200ms ease-out;
+	transition:
+		transform 200ms ease-out,
+		opacity 400ms,
+		visibility 400ms;
 }
 .small-projects .project-image img {
 	transform: none;

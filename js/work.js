@@ -1,5 +1,6 @@
 import { revealOnScroll, tiltOnHover } from "./animations.js";
 import { otherProjects, projects } from "./data/projects.js";
+import { startSlideshow } from "./slideshow.js";
 
 const list = document.getElementById("work-list");
 const template = document.getElementById("project-template");
@@ -16,7 +17,6 @@ function addTexts(parent, tagName, texts = []) {
 
 function createProject(project) {
 	const card = template.content.cloneNode(true).firstElementChild;
-	const imageUrl = `/images/projects/${project.image ?? "NoImg.jpg"}`;
 
 	card.querySelector(".project-title").textContent = project.title;
 	card.querySelector(".project-summary").textContent = project.summary;
@@ -34,11 +34,10 @@ function createProject(project) {
 		link.innerHTML = 'Private Product <i class="fa-solid fa-lock"></i>';
 	}
 
-	card.querySelector(".project-image").style.setProperty("--image", `url("${imageUrl}")`);
-	const image = card.querySelector("img");
-	image.src = imageUrl;
-	image.alt = `Screenshot of ${project.title}`;
-	tiltOnHover(card.querySelector(".project-image"), image);
+	const frame = card.querySelector(".project-image");
+	const images = project.images ?? ["NoImg.jpg"];
+	startSlideshow(frame, images.map((name) => `/images/projects/${name}`), project.title);
+	tiltOnHover(frame);
 
 	return card;
 }

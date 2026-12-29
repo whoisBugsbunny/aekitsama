@@ -81,18 +81,18 @@ export function revealOnScroll(cards, scroller) {
 	cards.forEach((card) => observer.observe(card));
 }
 
-/** Tilts an image toward the mouse. */
-export function tiltOnHover(area, image) {
+/** Tilts the images inside an area toward the mouse. */
+export function tiltOnHover(area) {
 	if (!canMove) return;
 	area.addEventListener("pointermove", (event) => {
 		if (event.pointerType !== "mouse") return;
 		const box = area.getBoundingClientRect();
-		image.style.setProperty("--tilt-y", `${((event.clientX - box.left) / box.width - 0.5) * TILT_DEGREES}deg`);
-		image.style.setProperty("--tilt-x", `${((event.clientY - box.top) / box.height - 0.5) * -TILT_DEGREES}deg`);
+		area.style.setProperty("--tilt-y", `${((event.clientX - box.left) / box.width - 0.5) * TILT_DEGREES}deg`);
+		area.style.setProperty("--tilt-x", `${((event.clientY - box.top) / box.height - 0.5) * -TILT_DEGREES}deg`);
 	});
 	area.addEventListener("pointerleave", () => {
-		image.style.removeProperty("--tilt-x");
-		image.style.removeProperty("--tilt-y");
+		area.style.removeProperty("--tilt-x");
+		area.style.removeProperty("--tilt-y");
 	});
 }
 
