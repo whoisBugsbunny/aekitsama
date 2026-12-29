@@ -18,6 +18,7 @@ Open the folder in VS Code and start **Live Server**. Opening `index.html` direc
 | Panels and chapters | `styles/pages.css` |
 | The three working models | `scripts/demos.js` |
 | The chess puzzles and insults | `scripts/chess.js` |
+| Shadow possession | `scripts/shadow.js` |
 | The star map | `scripts/sky.js`, real stars in `scripts/stars.js` |
 | Meanings of Japanese words | `scripts/dictionary.js` |
 | Pictures | `art/` |

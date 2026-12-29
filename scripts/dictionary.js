@@ -53,6 +53,7 @@ const words = {
 	分: ["ぶん", "bun", "to divide, as in 分身, a clone"],
 	兎: ["うさぎ", "usagi", "a rabbit"],
 	火: ["ひ", "hi", "fire"],
+	影真似の術: ["かげまねのじゅつ", "kagemane no jutsu", "the shadow imitation technique"],
 	影: ["かげ", "kage", "a shadow"],
 	小: ["しょう", "shou", "small"],
 	亥: ["い", "i", "the Boar of the zodiac"],

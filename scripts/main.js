@@ -5,9 +5,10 @@ import { startEchonomy, startOFA, startTTRated } from "./demos.js";
 import { startDictionary } from "./dictionary.js";
 import { startFire } from "./fire.js";
 import { isFound, reveal } from "./secrets.js";
+import { startShadow } from "./shadow.js";
 import { startSky } from "./sky.js";
 import { say, startSubtitles } from "./subtitles.js";
-import { listenForWords, startGreen, startRabbit, startShadow } from "./tricks.js";
+import { listenForWords, startGreen, startRabbit } from "./tricks.js";
 
 // Panels are only hidden before their entrance when the scripts work. Without them everything is simply there.
 document.documentElement.classList.add("is-ready");

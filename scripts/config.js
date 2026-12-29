@@ -12,6 +12,7 @@ export const config = {
 	/* Shadow possession */
 	shadowWaits: 10, // how long someone must stand still
 	shadowCreeps: 3.2, // how long the shadow needs to reach the mouse
+	shadowHolds: 3.4, // how long the mouse has to copy the ninja
 	shadowOncePerVisit: true, // false: it comes back every time
 
 	/* Shadow clones */

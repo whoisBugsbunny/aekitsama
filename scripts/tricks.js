@@ -1,4 +1,4 @@
-// The smaller secrets: the rabbit, the shadow and something green.
+// The smaller secrets: the rabbit and something green.
 
 import { lookAt, peekingBunny, standingBunny } from "./bunny.js";
 import { reveal } from "./secrets.js";
@@ -85,44 +85,6 @@ export function startRabbit() {
 		else if (rabbit.classList.contains("is-up")) lookAt(rabbit.firstElementChild, event.clientX, event.clientY);
 	}, { passive: true });
 	hole.addEventListener("close", () => { escapes = 0; place = null; });
-}
-
-/* ---------- Stand still, and a shadow comes for the mouse. See config.js for how long. ---------- */
-
-export function startShadow() {
-	if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-	const shadow = document.getElementById("shadow");
-	shadow.style.setProperty("--creeps", `${config.shadowCreeps}s`);
-	let timer;
-	let isDone = false;
-	let x = innerWidth / 2;
-	let y = innerHeight / 2;
-
-	function reach() {
-		if (document.hidden || document.querySelector("dialog[open]")) return wait();
-		const from = x < innerWidth / 2 ? innerWidth * 0.75 : innerWidth * 0.25;
-		const length = Math.hypot(x - from, innerHeight - y);
-		shadow.style.setProperty("--from", `${from - 65}px`);
-		shadow.style.setProperty("--angle", `${Math.atan2(x - from, innerHeight - y)}rad`);
-		shadow.style.setProperty("--reach", length / 1000);
-		shadow.classList.add("is-out");
-		timer = setTimeout(() => {
-			isDone = config.shadowOncePerVisit;
-			reveal("shadow", "Shadow possession, complete. What a drag.");
-		}, config.shadowCreeps * 1000 + 100);
-	}
-	function wait() {
-		clearTimeout(timer);
-		if (isDone) return;
-		timer = setTimeout(reach, config.shadowWaits * 1000);
-	}
-	function move(event) {
-		if (event.clientX !== undefined) { x = event.clientX; y = event.clientY; }
-		shadow.classList.remove("is-out");
-		wait();
-	}
-	for (const type of ["pointermove", "pointerdown", "keydown", "scroll"]) addEventListener(type, move, { passive: true });
-	wait();
 }
 
 /* ---------- Something green and very small. He hides somewhere else after every reload. ---------- */
