@@ -55,6 +55,7 @@ export const siteTree = {
 			"ae-encrypt.webp": null,
 			"calcwork.webp": null,
 			"echonomy.webp": null,
+			"kanwal-sagoo.webp": null,
 			"loading.gif": null,
 			"NoImg.jpg": null,
 			"one-for-all.webp": null,

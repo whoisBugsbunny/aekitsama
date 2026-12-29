@@ -91,6 +91,9 @@
 	transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
 	transition: transform 200ms ease-out;
 }
+.small-projects .project-image img {
+	transform: none;
+}
 .project-link i {
 	transition: transform 200ms;
 }

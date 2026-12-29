@@ -1,10 +1,12 @@
 import { revealOnScroll, tiltOnHover } from "./animations.js";
-import { projects } from "./data/projects.js";
+import { otherProjects, projects } from "./data/projects.js";
 
 const list = document.getElementById("work-list");
 const template = document.getElementById("project-template");
 
-function addTexts(parent, tagName, texts) {
+/** Adds one element per text, or removes the parent when there are none. */
+function addTexts(parent, tagName, texts = []) {
+	if (texts.length === 0) parent.remove();
 	for (const text of texts) {
 		const element = document.createElement(tagName);
 		element.textContent = text;
@@ -19,16 +21,9 @@ function createProject(project) {
 	card.querySelector(".project-title").textContent = project.title;
 	card.querySelector(".project-summary").textContent = project.summary;
 
-	// Projects built with AI show their architecture, the others show what they are coded in.
-	if (project.architecture) {
-		card.querySelector(".project-tags").remove();
-		addTexts(card.querySelector(".project-architecture"), "li", project.architecture);
-	} else {
-		card.querySelector(".badge-ai").remove();
-		card.querySelector(".project-architecture").remove();
-		addTexts(card.querySelector(".project-tags"), "span", project.tags);
-	}
-
+	addTexts(card.querySelector(".project-tags"), "span", project.tags);
+	addTexts(card.querySelector(".project-architecture"), "li", project.architecture);
+	if (!project.ai) card.querySelector(".badge-ai").remove();
 	if (!project.team) card.querySelector(".badge-team").remove();
 
 	const link = card.querySelector(".project-link");
@@ -50,6 +45,8 @@ function createProject(project) {
 
 export function renderProjects() {
 	const cards = projects.map(createProject);
-	list.replaceChildren(...cards);
-	revealOnScroll(cards, list);
+	const otherCards = otherProjects.map(createProject);
+	document.getElementById("projects").replaceChildren(...cards);
+	document.getElementById("other-projects").replaceChildren(...otherCards);
+	revealOnScroll([...cards, ...otherCards], list);
 }

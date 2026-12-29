@@ -16,6 +16,17 @@
 	background: var(--accent);
 }
 
+.work-heading {
+	margin: 60px 0 20px;
+	padding: 0 20px 10px;
+	border-bottom: 1px solid var(--line);
+	font-size: 1.8rem;
+	font-weight: bolder;
+}
+.work-heading [data-text] {
+	color: var(--accent);
+}
+
 .project {
 	display: flex;
 	align-items: center;
@@ -47,6 +58,7 @@
 }
 .project-badges {
 	display: flex;
+	font-size: 1rem;
 	flex-wrap: wrap;
 	gap: 8px;
 }
@@ -58,7 +70,6 @@
 	border: 2px solid var(--accent);
 	border-radius: 100px;
 	color: var(--accent);
-	font-size: 1rem;
 	font-weight: 600;
 }
 .project-architecture {
@@ -132,4 +143,45 @@
 		height: 16rem;
 		padding: 20px;
 	}
+}
+
+/* Small cards under "Others" */
+.small-projects {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: 20px;
+}
+.small-projects .project {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 15px;
+	margin: 0;
+	padding: 15px;
+}
+.small-projects .project-details {
+	align-items: flex-start;
+	font-size: 1rem;
+}
+.small-projects .project-title {
+	font-size: 1.4rem;
+}
+.small-projects .project-badges {
+	font-size: 0.8rem;
+}
+.small-projects .project-link {
+	margin-top: auto; /* lines the buttons up along the bottom */
+	padding: 6px 14px;
+	font-size: 1rem;
+}
+.small-projects .project-image {
+	flex: none;
+	order: -1;
+	height: 150px;
+	padding: 0;
+}
+.small-projects .project-image img {
+	max-width: none;
+	height: 100%;
+	border: 0;
+	box-shadow: none;
 }

@@ -1,10 +1,14 @@
 // To add a project, copy a block and put its screenshot in /images/projects/.
-// Leave out "url" for a private project and "image" if there is no screenshot yet.
-// For a project built with AI, use "architecture" (the design ideas behind it) instead of "tags".
-// Add "team: true" when you did not build it alone.
+//   title, summary   always needed
+//   tags             what it is coded in
+//   architecture     the design ideas behind it, as short points
+//   ai, team         true to show the "Built with AI" or "Team project" badge
+//   image            leave out if there is no screenshot yet
+//   url              leave out for a private project
 export const projects = [
 	{
 		title: "TTRated",
+		ai: true,
 		team: true,
 		summary: "Collects the exchange rates six Indian banks publish and keeps their history.",
 		architecture: [
@@ -17,19 +21,8 @@ export const projects = [
 		url: "https://ttrated.netlify.app",
 	},
 	{
-		title: "Echonomy",
-		summary: "World economy simulator: switch on a shock, such as an oil shortage, and see who gains and who loses.",
-		architecture: [
-			"The economy is a graph: 164 industries joined by 1,571 dependencies",
-			"The simulation runs in the background of your browser, so the map stays smooth",
-			"AI only suggests changes: they are checked, then you approve them",
-			"Tested against 13 real events, with the misses shown too",
-		],
-		image: "echonomy.webp",
-		url: "https://ae-echonomy.netlify.app",
-	},
-	{
 		title: "One For All",
+		ai: true,
 		summary: "Shared login, roles and data API for all my projects, with an admin control room.",
 		architecture: [
 			"One account works in every app; each app is only a project code",
@@ -39,17 +32,6 @@ export const projects = [
 		],
 		image: "one-for-all.webp",
 		url: "https://ofa.aekitsama.com",
-	},
-	{
-		title: "Calcwork",
-		summary: "Calculator for everyday, scientific, programming, conversion and business maths.",
-		architecture: [
-			"Its own expression parser instead of the browser's eval()",
-			"No server: everything is calculated on your device",
-			"History and settings are saved only in your browser",
-		],
-		image: "calcwork.webp",
-		url: "https://whoisbugsbunny.github.io/JScalculator-ai/",
 	},
 	{
 		title: "maheshpandey.com",
@@ -112,5 +94,30 @@ export const projects = [
 		summary: "Encrypt and decrypt text in the browser with your own key.",
 		image: "ae-encrypt.webp",
 		url: "https://ae-encrypt.netlify.app",
+	},
+];
+
+// Small cards under "Others" at the bottom: projects generated with AI. Keep the summary short.
+export const otherProjects = [
+	{
+		title: "Echonomy",
+		ai: true,
+		summary: "World economy simulator with 164 linked industries, tested against 13 real events.",
+		image: "echonomy.webp",
+		url: "https://ae-echonomy.netlify.app",
+	},
+	{
+		title: "Calcwork",
+		ai: true,
+		summary: "Everyday, scientific and programming calculator with its own expression parser.",
+		image: "calcwork.webp",
+		url: "https://whoisbugsbunny.github.io/JScalculator-ai/",
+	},
+	{
+		title: "Kanwal Sagoo",
+		ai: true,
+		summary: "Cinematic portfolio with big type and black and white photography.",
+		image: "kanwal-sagoo.webp",
+		url: "https://kanwalsagoo.netlify.app",
 	},
 ];
