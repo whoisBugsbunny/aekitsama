@@ -59,9 +59,6 @@
 .tm-body {
 	fill: #1d1412;
 }
-.tm-driver {
-	filter: contrast(1.35);
-}
 .tm-cap {
 	fill: #cf2b2b;
 	stroke-width: 5;

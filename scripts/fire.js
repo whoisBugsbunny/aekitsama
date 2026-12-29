@@ -1,9 +1,9 @@
 // Day and night. The button switches quietly. The three hand seals burn the page.
 
 import { config } from "./config.js";
-import { createProgram } from "./cover.js";
 import { changePage } from "./motion.js";
 import { reveal } from "./secrets.js";
+import { createProgram } from "./shader.js";
 import { say } from "./subtitles.js";
 
 const FIRE_MS = config.fireBurns * 1000;
@@ -70,7 +70,7 @@ export function setTime(time, onChange) {
 	onChange();
 }
 
-function burn(x, y, onCovered) {
+async function burn(x, y, onCovered) {
 	const canvas = document.createElement("canvas");
 	canvas.className = "fire";
 	canvas.width = innerWidth / 2; // flames are soft, half the pixels are enough
@@ -80,7 +80,7 @@ function burn(x, y, onCovered) {
 		onCovered();
 		return;
 	}
-	const place = createProgram(gl, FLAMES);
+	const place = await createProgram(gl, FLAMES);
 	gl.viewport(0, 0, canvas.width, canvas.height);
 	gl.uniform2f(place("size"), canvas.width, canvas.height);
 	gl.uniform2f(place("origin"), x / 2, (innerHeight - y) / 2);

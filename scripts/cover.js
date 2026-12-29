@@ -3,12 +3,11 @@
 
 import { createBlackHole } from "./blackhole.js";
 import { config } from "./config.js";
+import { createProgram } from "./shader.js";
 
 const LETTERS = ["ア", "エ", "キ", "ト", "サ", "マ", "अं", "कि", "त", "श", "र्मा", "A", "E", "K", "S", "I"];
 const HOLE_MS = 50; // at most 20 pictures of the black hole per second
 const MAX_PIXEL_RATIO = 1.5; // sharper than this costs a lot and shows little
-
-const VERTEX = `attribute vec2 corner; void main() { gl_Position = vec4(corner, 0.0, 1.0); }`;
 
 const FRAGMENT = `
 precision highp float;
@@ -127,10 +126,10 @@ function drawLetters() {
 	const cell = 64;
 	const canvas = document.createElement("canvas");
 	canvas.width = canvas.height = cell * 4;
-	const pen = canvas.getContext("2d");
+	const pen = canvas.getContext("2d", { willReadFrequently: true }); // it goes to the graphics card once, as plain pixels
 	pen.fillStyle = "rgb(36, 36, 36)";
 	pen.fillRect(0, 0, canvas.width, canvas.height);
-	pen.font = '50px "Dela", "Baloo", sans-serif';
+	pen.font = '50px "Dela", "Baloo Few", sans-serif';
 	pen.textAlign = "center";
 	pen.textBaseline = "middle";
 	pen.lineJoin = "round";
@@ -162,7 +161,7 @@ const LENSES = [
 function drawGlasses() {
 	const canvas = document.createElement("canvas");
 	canvas.width = canvas.height = 1024;
-	const pen = canvas.getContext("2d");
+	const pen = canvas.getContext("2d", { willReadFrequently: true });
 	pen.fillRect(0, 0, 1024, 1024);
 	pen.fillStyle = "#fff";
 	for (const lens of LENSES) {
@@ -180,30 +179,6 @@ const isOnGlasses = (u, v) => LENSES.some((lens) => {
 	return u > Math.min(...xs) && u < Math.max(...xs) && v > Math.min(...ys) && v < Math.max(...ys);
 });
 
-function compile(gl, type, source) {
-	const shader = gl.createShader(type);
-	gl.shaderSource(shader, source);
-	gl.compileShader(shader);
-	if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
-	return shader;
-}
-
-/** Compiles a full-screen drawing and returns a function that finds its settings by name. */
-export function createProgram(gl, fragment) {
-	const program = gl.createProgram();
-	gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
-	gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, fragment));
-	gl.linkProgram(program);
-	gl.useProgram(program);
-	gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-	const corner = gl.getAttribLocation(program, "corner");
-	gl.enableVertexAttribArray(corner);
-	gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-	const places = {};
-	return (name) => (places[name] ??= gl.getUniformLocation(program, name));
-}
-
 function loadTexture(gl, slot, source) {
 	gl.activeTexture(gl.TEXTURE0 + slot);
 	gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -214,6 +189,12 @@ function loadTexture(gl, slot, source) {
 }
 
 const isNight = () => document.documentElement.dataset.time === "night";
+
+/** The same photo as plain pixels, unpacked in the background. */
+async function getPixels(image) {
+	const file = await fetch(image.currentSrc, { cache: "force-cache" });
+	return createImageBitmap(await file.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" });
+}
 
 /** Starts the cover. Returns the tricks the portrait can do. */
 export async function startCover({ onGlasses, onHole }) {
@@ -226,6 +207,7 @@ export async function startCover({ onGlasses, onHole }) {
 	const goal = { ...now };
 	let draw = () => {};
 	let drawHole = null;
+	let isHoleOrdered = false;
 	let holeDrawnAt = 0;
 	let frame = 0;
 	let isInView = true;
@@ -260,9 +242,19 @@ export async function startCover({ onGlasses, onHole }) {
 		// Bending light is hard work, so while things move the hole is drawn less often
 		if (!isNight() || (isMoving && performance.now() - holeDrawnAt < HOLE_MS)) return;
 		holeDrawnAt = performance.now();
-		drawHole ??= createBlackHole(document.getElementById("black-hole"), stage);
-		if (now.dissolve < 0.9) drawHole(now.x || stage.clientWidth / 2, now.y || stage.clientHeight / 2);
+		if (!drawHole) prepareHole();
+		else if (now.dissolve < 0.9) drawHole(now.x || stage.clientWidth / 2, now.y || stage.clientHeight / 2);
 	}
+	/** The black hole is only built for people who look at the night. */
+	async function prepareHole() {
+		if (isHoleOrdered) return;
+		isHoleOrdered = true;
+		drawHole = await createBlackHole(document.getElementById("black-hole"), stage);
+		holeDrawnAt = 0;
+		drawAll();
+	}
+	document.getElementById("time-button").addEventListener("pointerenter", prepareHole, { once: true }); // a little head start
+
 	function wake() {
 		if (!frame && isInView) frame = requestAnimationFrame(step);
 	}
@@ -336,9 +328,13 @@ export async function startCover({ onGlasses, onHole }) {
 	if (!gl) return tricks; // the plain photo stays
 
 	try {
-		await Promise.all([image.decode(), document.fonts.load('50px "Dela"', "アA"), document.fonts.load('700 50px "Baloo"', "अ")]);
-		const place = createProgram(gl, FRAGMENT);
-		loadTexture(gl, 0, image);
+		const [place, photo] = await Promise.all([
+			createProgram(gl, FRAGMENT),
+			getPixels(image),
+			document.fonts.load('50px "Dela"', "アA"),
+			document.fonts.load('700 50px "Baloo Few"', "अ"),
+		]);
+		loadTexture(gl, 0, photo);
 		loadTexture(gl, 1, drawLetters());
 		loadTexture(gl, 2, drawGlasses());
 		gl.uniform1i(place("photo"), 0);

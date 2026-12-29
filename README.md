@@ -20,6 +20,7 @@ Open the folder in VS Code and start **Live Server**. Opening `index.html` direc
 | The chess puzzles and insults | `scripts/chess.js` |
 | How things move and appear | `scripts/motion.js`, `styles/motion.css` |
 | The Galvan and his ship | `scripts/galvan.js`, `scripts/alien.js` |
+| Drawings on the graphics card | `scripts/shader.js` starts them |
 | The pen cursor | `scripts/cursor.js` |
 | The time machine | `scripts/timemachine.js`, `styles/timemachine.css` |
 | The old versions it visits | `past/`, built by `tools/past.py` from the git history |
@@ -38,4 +39,4 @@ After adding Japanese or Hindi text, run `python tools/fonts.py`. The font files
 
 ## Secrets
 
-There are ten, and the clues are on the last page. The answers are in `scripts/tricks.js`, `scripts/sky.js`, `scripts/fire.js` and `scripts/main.js`, if you must.
+There are ten, and the clues are on the last page. The answers are in `scripts/tricks.js`, `scripts/sky.js`, `scripts/fire.js` and `scripts/pages.js`, if you must.

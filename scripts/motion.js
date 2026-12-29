@@ -18,7 +18,8 @@ function easeHeight(element, before) {
 export function write(element, text) {
 	if (element.dataset.text === text) return;
 	element.dataset.text = text;
-	if (isCalm) {
+	const isWaiting = element.dataset.enter && !element.classList.contains("is-seen"); // nobody has seen it yet
+	if (isCalm || isWaiting) {
 		element.textContent = text;
 		return;
 	}

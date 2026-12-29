@@ -2,8 +2,8 @@
 // in two tiers. It flies through a time tunnel to older versions of this site. They are in past/ and are built by tools/past.py.
 
 import { config } from "./config.js";
-import { createProgram } from "./cover.js";
 import { isCalm, write } from "./motion.js";
+import { createProgram } from "./shader.js";
 import { say } from "./subtitles.js";
 
 const NOW = [2026, 12];
@@ -35,7 +35,7 @@ const SHAPES = `
 	</g>
 	<g class="tm-top">
 		<path class="tm-line tm-seat" d="M592 214 L545 200 L556 262 L600 262Z" />
-		<g clip-path="url(#tm-rim)"><path class="tm-line tm-body" d="${DRIVER}" /><image class="tm-driver" href="/art/hero.webp" x="110" y="-65" width="340" height="340" />
+		<g clip-path="url(#tm-rim)"><path class="tm-line tm-body" d="${DRIVER}" /><image class="tm-driver" x="110" y="-65" width="340" height="340" />
 			<g transform="translate(286 -2) rotate(10)"><path class="tm-line tm-cap" d="M-65 12 Q-64 -27 -30 -33 Q0 -38 32 -32 Q64 -26 65 14 Q0 -8 -65 12Z" /><path class="tm-line tm-brim" d="M-74 14 Q0 -14 74 16 Q84 28 72 31 Q0 6 -72 29 Q-86 26 -74 14Z" /><circle class="tm-badge" cy="-18" r="11.5" /><path class="tm-letter" d="M-5 -12 L0 -25 L5 -12 M-3 -16 H3" /></g></g>
 		<path class="tm-line tm-front" d="M85 158 L486 196 L470 322 L68 282Z" /><path class="tm-shade" d="M72 252 L474 292 L470 322 L68 282Z" />
 		<path class="tm-line tm-side" d="M486 196 L544 200 L557 248 L592 214 L650 222 L656 336 L470 322Z" />
@@ -175,6 +175,13 @@ export function startTimeMachine() {
 	let here = null; // the stop we are at, or null for today
 	let isBusy = false;
 
+	// The driver's photo is only loaded for people who get near the end of the page
+	new IntersectionObserver((entries, observer) => {
+		if (!entries.some((entry) => entry.isIntersecting)) return;
+		observer.disconnect();
+		for (const driver of document.querySelectorAll(".tm-driver")) driver.setAttribute("href", "/art/driver.webp");
+	}, { rootMargin: "1500px" }).observe(parked);
+
 	const setStage = (name) => { trip.dataset.stage = name; };
 
 	/** On an old site the machine is outside: it can be moved and has its options on the ladder. */
@@ -257,24 +264,25 @@ export function startTimeMachine() {
 	}
 
 	/** Building the tunnel takes the graphics card a moment, so it happens before the flight. */
-	function prepareTunnel() {
-		if (gl !== undefined) return;
+	async function buildTunnel() {
 		gl = tunnel.getContext("webgl", { antialias: false, powerPreference: "low-power" });
 		if (!gl) return;
-		place = createProgram(gl, TUNNEL);
+		place = await createProgram(gl, TUNNEL);
 		tunnel.width = tunnel.height = 8;
 		gl.viewport(0, 0, 8, 8);
 		gl.uniform2f(place("size"), 8, 8);
 		gl.uniform1f(place("near"), 0.5);
 		gl.drawArrays(gl.TRIANGLES, 0, 3);
 	}
+	let tunnelIsBuilt;
+	const prepareTunnel = () => (tunnelIsBuilt ??= buildTunnel());
 
 	/** Draws the tunnel while the date runs from one month to another. */
-	function fly(from, to) {
+	async function fly(from, to) {
+		await prepareTunnel();
 		const time = isCalm ? 1.2 : config.timeTravelTakes;
 		const direction = Math.sign(to - from) || -1;
 		const ratio = Math.min(devicePixelRatio, 1.25) * 0.8;
-		prepareTunnel();
 		tunnel.width = innerWidth * ratio;
 		tunnel.height = innerHeight * ratio;
 		const setPose = planFlight();

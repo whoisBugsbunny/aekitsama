@@ -1,7 +1,7 @@
 // At night the sun on the cover is a black hole. Light is bent around it step by step,
 // then printed in ink dots like everything else. It is only redrawn when the mouse moves.
 
-import { createProgram } from "./cover.js";
+import { createProgram } from "./shader.js";
 
 const SHARPNESS = 0.5; // drawn smaller than shown: the dots hide it
 
@@ -65,10 +65,10 @@ void main() {
 }`;
 
 /** Returns a function that draws the hole. Give it the mouse position on the stage. */
-export function createBlackHole(canvas, stage) {
+export async function createBlackHole(canvas, stage) {
 	const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
 	if (!gl) return () => {};
-	const place = createProgram(gl, SPACE);
+	const place = await createProgram(gl, SPACE);
 
 	return (x, y) => {
 		const width = Math.round(stage.clientWidth * SHARPNESS);

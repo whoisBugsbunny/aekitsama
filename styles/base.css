@@ -35,6 +35,13 @@
 	font-weight: 700;
 	font-display: swap;
 }
+/* The few Hindi letters on the page itself. The full font only comes with Hindi subtitles. */
+@font-face {
+	font-family: "Baloo Few";
+	src: url("/fonts/baloo-few.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
 
 * {
 	margin: 0;

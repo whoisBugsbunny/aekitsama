@@ -1,0 +1,6 @@
+# Rules for Netlify. Pictures and fonts are kept by the browser, so a second visit does not ask for them again.
+# After a day it still shows its copy, and gets the new one for the next time.
+/art/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/fonts/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000

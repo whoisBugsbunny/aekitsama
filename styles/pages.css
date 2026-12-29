@@ -665,6 +665,9 @@ ruby {
 	-webkit-text-stroke: 2px var(--ink);
 	rotate: 6deg;
 }
+.sfx :lang(hi) {
+	font-family: "Baloo Few", sans-serif;
+}
 .sfx span + span {
 	color: var(--red);
 	font-size: 0.5em;
