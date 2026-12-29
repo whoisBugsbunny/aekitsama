@@ -32,7 +32,7 @@ const live = new IntersectionObserver((entries) => {
 		}
 	}
 }, { threshold: 0.5 });
-document.querySelectorAll(".demo").forEach((demo) => live.observe(demo));
+document.querySelectorAll(".demo, .interlude").forEach((part) => live.observe(part));
 
 // Touch screens cannot point at things, so the panel in the middle of the screen gets its colours
 if (matchMedia("(hover: none)").matches) {
