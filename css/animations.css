@@ -152,10 +152,10 @@ a.project-link[href]:hover i {
 @keyframes blink {
 	50% { opacity: 0; }
 }
-/* Pattern: _f_f_f______f_  (three fast flicks, a pause, one more). 1.25% of 4s = 50ms per flick.
+/* Pattern: _f_f_f______f_  (three fast flicks, a pause, one more). A flick dims the light, never turns it off. 1.25% of 4s = 50ms per flick.
    Keep the last flick over a second after the first: more than three flashes a second can trigger seizures. */
 @keyframes neon-flicker {
-	0%, 2.5%, 5%, 27.5% { background: var(--black); box-shadow: none; color: var(--text); }
+	0%, 2.5%, 5%, 27.5% { background: #9a9a9a; box-shadow: 0 0 8px var(--color); color: var(--background); }
 	1.25%, 3.75%, 6.25%, 28.75%, 100% { background: var(--text); box-shadow: 0 0 20px var(--color); color: var(--background); }
 }
 @keyframes flicker-on {
