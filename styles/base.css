@@ -43,6 +43,7 @@
 }
 html {
 	background: var(--paper);
+	scrollbar-color: var(--red) var(--paper);
 	scroll-behavior: smooth;
 	scroll-padding-top: 80px;
 }
@@ -165,7 +166,16 @@ rt {
 	background: var(--red);
 	color: #fff;
 }
+.narrow {
+	display: none;
+}
 @media (max-width: 640px) {
+	.wide {
+		display: none;
+	}
+	.narrow {
+		display: inline;
+	}
 	.bar {
 		gap: 5px;
 		padding: 10px;

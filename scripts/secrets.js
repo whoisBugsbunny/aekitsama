@@ -12,7 +12,7 @@ function updateCard() {
 	for (const item of card.children) item.classList.toggle("is-found", found.has(item.dataset.secret));
 	document.getElementById("found").textContent = found.size;
 	count.hidden = found.size === 0;
-	count.textContent = `Secrets ${found.size}/${card.children.length}`;
+	count.innerHTML = `<span class="wide">Secrets </span>${found.size}/${card.children.length}`;
 }
 
 export const isFound = (secret) => found.has(secret);

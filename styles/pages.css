@@ -513,6 +513,10 @@ ruby {
 	-webkit-text-stroke: 4px #111014;
 	paint-order: stroke fill;
 }
+.square.is-wrong {
+	background: #e4312b;
+	animation: shake 260ms 2;
+}
 .square.is-picked,
 .square.is-mated {
 	background: #e4312b;

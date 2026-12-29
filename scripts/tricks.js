@@ -1,6 +1,7 @@
 // The smaller secrets: the rabbit, the shadow and something green.
 
 import { lookAt, peekingBunny, standingBunny } from "./bunny.js";
+import { galvan } from "./galvan.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
 
@@ -128,15 +129,26 @@ export function startGreen() {
 	const book = document.getElementById("book");
 	const green = document.createElement("button");
 	green.className = "green";
-	green.setAttribute("aria-label", "Something green");
+	green.setAttribute("aria-label", "Someone small with green eyes");
+	green.innerHTML = galvan;
 	document.querySelector(".board-wrap").append(green);
+
+	// While the page is tiny he is the big one, and looks down on it
+	const giant = document.createElement("div");
+	giant.className = "giant";
+	giant.innerHTML = galvan;
+	document.body.append(giant);
 
 	function shrink() {
 		if (book.classList.contains("is-tiny")) return;
 		book.style.transformOrigin = `50% ${scrollY + innerHeight / 2}px`;
 		book.classList.add("is-tiny");
-		reveal("tiny", "Galvan. Smallest body, biggest brain.");
-		setTimeout(() => book.classList.remove("is-tiny"), 3400);
+		giant.classList.add("is-here");
+		reveal("tiny", "Who is five inches tall now?", 4.4);
+		setTimeout(() => {
+			book.classList.remove("is-tiny");
+			giant.classList.remove("is-here");
+		}, 4600);
 	}
 	green.addEventListener("click", shrink);
 	return shrink;
