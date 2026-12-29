@@ -2,6 +2,27 @@
 // Leave out "url" for a private project and "image" if there is no screenshot yet.
 export const projects = [
 	{
+		title: "One For All",
+		tags: ["TypeScript", "React", "Express", "Supabase"],
+		summary: "Shared login, roles and data API for all my projects, with an admin control room.",
+		image: "one-for-all.webp",
+		url: "https://ofa.aekitsama.com",
+	},
+	{
+		title: "Calcwork",
+		tags: ["HTML", "CSS", "JavaScript"],
+		summary: "Calculator for everyday, scientific, programming, conversion and business maths.",
+		image: "calcwork.webp",
+		url: "https://whoisbugsbunny.github.io/JScalculator-ai/",
+	},
+	{
+		title: "Curriculum Hub",
+		tags: ["React", "Vite", "Tailwind CSS"],
+		summary: "Browse a syllabus and its reading material by subject and module.",
+		image: "curriculum-hub.webp",
+		url: "https://curriculumhub.netlify.app",
+	},
+	{
 		title: "maheshpandey.com",
 		tags: ["HTML", "CSS", "JS", "Firebase"],
 		summary: "Full Stack Portfolio Website of Mahesh Pandey.",
@@ -48,5 +69,19 @@ export const projects = [
 		summary: "Resume Builder with Firebase.",
 		image: "7f.png",
 		url: "https://aeresume.netlify.app",
+	},
+	{
+		title: "Simon Game",
+		tags: ["HTML", "CSS", "JavaScript"],
+		summary: "The classic memory game: repeat the pattern of colours and sounds.",
+		image: "simon-game.webp",
+		url: "https://simongame.netlify.app",
+	},
+	{
+		title: "aeEncrypt",
+		tags: ["HTML", "CSS", "JavaScript"],
+		summary: "Encrypt and decrypt text in the browser with your own key.",
+		image: "ae-encrypt.webp",
+		url: "https://ae-encrypt.netlify.app",
 	},
 ];
