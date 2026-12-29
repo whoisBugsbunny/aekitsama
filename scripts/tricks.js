@@ -4,6 +4,8 @@ import { lookAt, peekingBunny, standingBunny } from "./bunny.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
 import { galvan } from "./galvan.js";
+import { config } from "./config.js";
+import { openHole } from "./hole.js";
 
 /* ---------- The rabbit looks over the edge of a panel. He runs away twice. ---------- */
 
@@ -40,7 +42,7 @@ export function startRabbit() {
 		for (const { target, isIntersecting } of entries) {
 			const top = target.getBoundingClientRect().top;
 			const isInSight = top > MENU_HEIGHT + 80 && top < innerHeight * 0.85;
-			if (isIntersecting && isInSight && !place && Math.random() < 0.5) moveTo(target);
+			if (isIntersecting && isInSight && !place && Math.random() < config.bunnyShowsUp) moveTo(target);
 			else if (!isIntersecting && target === place) { hide(); place = null; }
 		}
 	}, { threshold: [0, 0.2, 0.4] });
@@ -65,12 +67,13 @@ export function startRabbit() {
 		});
 		setTimeout(() => moveTo(next[Math.floor(Math.random() * next.length)] ?? place), 700);
 	};
-	rabbit.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse" && escapes < 2) run(); });
+	rabbit.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse" && escapes < config.bunnyEscapes) run(); });
 	rabbit.addEventListener("click", () => {
-		if (escapes < 2) run();
+		if (escapes < config.bunnyEscapes) run();
 		else {
-			hide();
-			hole.showModal();
+			const box = rabbit.getBoundingClientRect();
+			hide(); // he jumps in first
+			setTimeout(() => openHole(box.left + box.width / 2, box.bottom), 220);
 			reveal("rabbit");
 		}
 	});
@@ -84,13 +87,12 @@ export function startRabbit() {
 	hole.addEventListener("close", () => { escapes = 0; place = null; });
 }
 
-/* ---------- Stand still, and a shadow comes for the mouse. Once per visit, so readers are left alone. ---------- */
-
-const PATIENCE_MS = 20000;
+/* ---------- Stand still, and a shadow comes for the mouse. See config.js for how long. ---------- */
 
 export function startShadow() {
 	if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 	const shadow = document.getElementById("shadow");
+	shadow.style.setProperty("--creeps", `${config.shadowCreeps}s`);
 	let timer;
 	let isDone = false;
 	let x = innerWidth / 2;
@@ -105,14 +107,14 @@ export function startShadow() {
 		shadow.style.setProperty("--reach", length / 1000);
 		shadow.classList.add("is-out");
 		timer = setTimeout(() => {
-			isDone = true;
+			isDone = config.shadowOncePerVisit;
 			reveal("shadow", "Shadow possession, complete. What a drag.");
-		}, 3300);
+		}, config.shadowCreeps * 1000 + 100);
 	}
 	function wait() {
 		clearTimeout(timer);
 		if (isDone) return;
-		timer = setTimeout(reach, PATIENCE_MS);
+		timer = setTimeout(reach, config.shadowWaits * 1000);
 	}
 	function move(event) {
 		if (event.clientX !== undefined) { x = event.clientX; y = event.clientY; }
@@ -123,7 +125,14 @@ export function startShadow() {
 	wait();
 }
 
-/* ---------- Something green and very small. ---------- */
+/* ---------- Something green and very small. He hides somewhere else after every reload. ---------- */
+
+// Free space he can stand in, in percent: [part, left from, to, top from, to]
+const HIDING_PLACES = {
+	wide: [["#chess", 1, 3.5, 12, 86], ["#chess", 94, 96.5, 12, 86], ["#chess", 6, 90, 92, 94], ["#sky", 46, 95, 10, 88], ["#sky", 46, 95, 10, 88], ["#sky", 30, 95, 8, 30]],
+	narrow: [["#chess", 5, 85, 1.5, 3], ["#chess", 5, 85, 95, 96], ["#sky", 5, 85, 7, 46], ["#sky", 5, 85, 7, 46]],
+};
+const between = (from, to) => from + Math.random() * (to - from);
 
 export function startGreen() {
 	const book = document.getElementById("book");
@@ -131,7 +140,10 @@ export function startGreen() {
 	green.className = "green";
 	green.setAttribute("aria-label", "Someone small with green eyes");
 	green.innerHTML = galvan;
-	document.querySelector(".board-wrap").append(green);
+	const places = HIDING_PLACES[innerWidth > 900 ? "wide" : "narrow"];
+	const [part, left, right, top, bottom] = places[Math.floor(Math.random() * places.length)];
+	green.style.cssText = `--size: ${config.galvanSize}px; left: ${between(left, right)}%; top: ${between(top, bottom)}%`;
+	document.querySelector(part).append(green);
 
 	// While the page is tiny he is the big one, and looks down on it
 	const giant = document.createElement("div");
@@ -144,11 +156,11 @@ export function startGreen() {
 		book.style.transformOrigin = `50% ${scrollY + innerHeight / 2}px`;
 		book.classList.add("is-tiny");
 		giant.classList.add("is-here");
-		reveal("tiny", "Who is five inches tall now?", 4.4);
+		reveal("tiny", "Who is five inches tall now?", config.galvanLaughs);
 		setTimeout(() => {
 			book.classList.remove("is-tiny");
 			giant.classList.remove("is-here");
-		}, 4600);
+		}, config.galvanLaughs * 1000);
 	}
 	green.addEventListener("click", shrink);
 	return shrink;

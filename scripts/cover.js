@@ -2,6 +2,7 @@
 // in Japanese, Hindi and English. The picture is only redrawn when something changes.
 
 import { createBlackHole } from "./blackhole.js";
+import { config } from "./config.js";
 
 const LETTERS = ["ア", "エ", "キ", "ト", "サ", "マ", "अं", "कि", "त", "श", "र्मा", "A", "E", "K", "S", "I"];
 const HOLE_MS = 50; // at most 20 pictures of the black hole per second
@@ -20,7 +21,8 @@ uniform vec3 box;        // left, top and width of the portrait
 uniform vec2 mouse;
 uniform float lens;      // 0 to 1: how strongly the letters show around the mouse
 uniform float dissolve;  // 0 to 1: the ink lifts off the page
-uniform float clones;    // 0 to 1
+uniform float clones;    // 1 when they are there
+uniform float smoke;     // 0 to 1: a puff that hides them coming or going
 uniform float glint;     // 0 to 1: light passing over the glasses
 uniform float night;
 uniform float cell;      // size of one letter
@@ -74,22 +76,48 @@ vec4 portrait(vec2 p, vec3 place) {
 	return vec4(mix(vec3(1.0), color, body) * alpha, alpha);
 }
 
+/** A round cartoon cloud. It swells up, then breaks into small puffs that rise and shrink. */
+vec4 cloud(vec2 p, vec2 middle, float reach, float time) {
+	if (time <= 0.0 || time >= 1.0) return vec4(0.0);
+	float swell = 1.0 - pow(1.0 - min(time / 0.35, 1.0), 3.0);
+	float fade = smoothstep(0.4, 1.0, time);
+	float edge = 1e4;
+	for (int i = 0; i < 13; i++) {
+		float n = float(i);
+		float angle = n * 2.399;
+		float far = sqrt(n / 13.0) * reach * (0.85 * swell + fade * 0.45);
+		vec2 puff = middle + vec2(cos(angle) * 0.72, sin(angle)) * far - vec2(0.0, fade * reach * 0.35);
+		float size = reach * (0.3 + 0.16 * random(vec2(n, 7.0))) * swell * (1.0 - fade);
+		edge = min(edge, distance(p, puff) - size);
+	}
+	float ink = 1.0 - smoothstep(2.5, 4.0, abs(edge));
+	float inside = 1.0 - smoothstep(-1.0, 1.0, edge);
+	float alpha = max(inside, ink) * step(fade, 0.98);
+	vec3 shade = mix(vec3(1.0), vec3(0.82), step(0.5, fract((p.x + p.y) / 7.0)) * smoothstep(-reach * 0.1, -reach * 0.3, edge));
+	return vec4(mix(shade, vec3(0.067, 0.063, 0.078), ink) * alpha, alpha);
+}
+
 vec4 over(vec4 top, vec4 bottom) { return top + bottom * (1.0 - top.a); }
 
 void main() {
 	vec2 p = vec2(gl_FragCoord.x, size.y * ratio - gl_FragCoord.y) / ratio;
 	vec4 color = portrait(p, box);
-	if (clones > 0.01) {
-		float w = box.z * 0.84;
-		float top = box.y + box.z - w;
-		float middle = box.x + box.z * 0.5 - w * 0.5;
-		color = over(color, portrait(p, vec3(middle - box.z * 0.44 * clones, top, w)));
-		color = over(color, portrait(p, vec3(middle + box.z * 0.44 * clones, top, w)));
-		w = box.z * 0.68;
-		top = box.y + box.z - w;
-		middle = box.x + box.z * 0.5 - w * 0.5;
-		color = over(color, portrait(p, vec3(middle - box.z * 0.80 * clones, top, w)));
-		color = over(color, portrait(p, vec3(middle + box.z * 0.80 * clones, top, w)));
+	if (clones > 0.5 || smoke > 0.0) {
+		vec4 puffs = vec4(0.0);
+		for (int i = 0; i < 4; i++) {
+			float n = float(i);
+			float side = mod(n, 2.0) < 0.5 ? -1.0 : 1.0;
+			float row = floor(n / 2.0);
+			vec3 place = vec3(0.0, 0.0, box.z * (0.84 - row * 0.16));
+			place.x = box.x + box.z * 0.5 - place.z * 0.5 + side * box.z * (0.44 + row * 0.36);
+			place.y = box.y + box.z - place.z;
+			// One after the other, and each one changes in the middle of its own cloud
+			float time = smoke > 0.0 ? clamp((smoke - n * 0.09) / 0.73, 0.0, 1.0) : 1.0;
+			bool isThere = clones > 0.5 ? time > 0.3 : time < 0.3 && smoke > 0.0;
+			if (isThere) color = over(color, portrait(p, place));
+			puffs = over(puffs, cloud(p, place.xy + place.z * vec2(0.5, 0.55), place.z * 0.46, time));
+		}
+		color = over(puffs, color);
 	}
 	gl_FragColor = color;
 }`;
@@ -188,19 +216,23 @@ function loadTexture(gl, slot, source) {
 const isNight = () => document.documentElement.dataset.time === "night";
 
 /** Starts the cover. Returns the tricks the portrait can do. */
-export async function startCover({ onGlasses }) {
+export async function startCover({ onGlasses, onHole }) {
 	const cover = document.getElementById("cover");
 	const stage = cover.querySelector(".cover-stage");
 	const image = cover.querySelector(".hero");
 	const canvas = document.getElementById("hero-canvas");
 
-	const now = { lens: 0, dissolve: 0, clones: 0, glint: 0, x: 0, y: 0 };
+	const now = { lens: 0, dissolve: 0, glint: 0, x: 0, y: 0 };
 	const goal = { ...now };
 	let draw = () => {};
 	let drawHole = null;
 	let holeDrawnAt = 0;
 	let frame = 0;
 	let isInView = true;
+	let clones = 0;
+	let smoke = 0;
+	let smokeStart = 0;
+	let isSwallowed = false;
 
 	/** Moves everything a little toward its goal, and stops as soon as it has arrived. */
 	function step() {
@@ -214,6 +246,11 @@ export async function startCover({ onGlasses }) {
 				now[name] += distance * (name === "dissolve" ? 0.35 : name === "glint" ? 0.06 : 0.16);
 				isMoving = true;
 			}
+		}
+		if (smokeStart) {
+			smoke = (performance.now() - smokeStart) / (config.smokeTakes * 1000);
+			isMoving = true;
+			if (smoke >= 1) smoke = smokeStart = 0;
 		}
 		drawAll(isMoving);
 		if (isMoving) wake();
@@ -233,7 +270,7 @@ export async function startCover({ onGlasses }) {
 	function onScroll() {
 		const amount = Math.min(Math.max(-cover.getBoundingClientRect().top / (cover.offsetHeight - innerHeight), 0), 1);
 		cover.style.setProperty("--scroll", amount.toFixed(4));
-		goal.dissolve = Math.min(Math.max((amount - 0.12) / 0.6, 0), 1);
+		goal.dissolve = isSwallowed ? 1 : Math.min(Math.max((amount - 0.12) / 0.6, 0), 1);
 		wake();
 	}
 	addEventListener("scroll", () => isInView && onScroll(), { passive: true });
@@ -245,11 +282,55 @@ export async function startCover({ onGlasses }) {
 	const tricks = {
 		redraw: () => drawAll(),
 		multiply() {
-			goal.clones = 1;
-			wake();
-			setTimeout(() => { goal.clones = 0; wake(); }, 4500);
+			const puff = (isThere) => {
+				clones = isThere;
+				smokeStart = performance.now();
+				wake();
+			};
+			if (clones) return;
+			puff(1);
+			setTimeout(() => puff(0), config.cloneStays * 1000);
+		},
+		/** Everything on the cover is pulled into the black hole, and comes back later. */
+		swallow() {
+			if (isSwallowed) return false;
+			isSwallowed = true;
+			onScroll();
+			const [sunX, sunY] = ["--sun-x", "--sun-y"].map((name) => parseFloat(getComputedStyle(stage).getPropertyValue(name)) / 100);
+			const hole = [stage.clientWidth * sunX, stage.clientHeight * sunY];
+			const bounds = stage.getBoundingClientRect();
+			const food = [...stage.querySelectorAll(".cover-title:not(.in-sun) span, .cover-text, .narration")];
+			const total = (config.holeSwallows * 2 + config.holeKeeps) * 1000;
+			food.forEach((item, index) => {
+				const place = item.getBoundingClientRect();
+				const [x, y] = [hole[0] - (place.left - bounds.left + place.width / 2), hole[1] - (place.top - bounds.top + place.height / 2)];
+				const toward = Math.atan2(y, x) - Math.PI / 2;
+				// Closer to the hole the pull is stronger, so things get long and thin on the way in
+				const pull = [
+					{ transform: "none", easing: "cubic-bezier(0.6, 0, 0.9, 0.4)" },
+					{ transform: `translate(${x * 0.45}px, ${y * 0.45}px) rotate(${toward * 0.5}rad) scale(0.6, 1.5)`, easing: "cubic-bezier(0.4, 0.2, 0.9, 0.6)" },
+					{ transform: `translate(${x}px, ${y}px) rotate(${toward + 2.6}rad) scale(0.02, 1.1)` },
+				];
+				const eat = config.holeSwallows * 1000 / total;
+				const frames = [
+					{ ...pull[0], offset: 0 }, { ...pull[1], offset: eat * 0.6 }, { ...pull[2], offset: eat },
+					{ ...pull[2], offset: 1 - eat, easing: "cubic-bezier(0.1, 0.8, 0.3, 1)" }, { ...pull[0], offset: 1 },
+				];
+				item.animate(frames, { duration: total, delay: index * 60, fill: "backwards" });
+			});
+			setTimeout(() => { isSwallowed = false; onScroll(); }, total - config.holeSwallows * 1000);
+			return true;
 		},
 	};
+
+	// Pressing the glowing ring at night. The portrait in the middle has its own button.
+	stage.addEventListener("click", (event) => {
+		if (!isNight() || event.target.closest("a, button, .cover-text, .narration")) return;
+		const bounds = stage.getBoundingClientRect();
+		const [sunX, sunY] = ["--sun-x", "--sun-y"].map((name) => parseFloat(getComputedStyle(stage).getPropertyValue(name)) / 100);
+		const far = Math.hypot(event.clientX - bounds.left - bounds.width * sunX, event.clientY - bounds.top - bounds.height * sunY);
+		if (far < Math.min(bounds.height * 0.41, bounds.width * 0.44) * 1.5 && tricks.swallow()) onHole();
+	});
 
 	const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
 	if (!gl) return tricks; // the plain photo stays
@@ -283,7 +364,9 @@ export async function startCover({ onGlasses }) {
 
 		draw = () => {
 			gl.uniform2f(place("mouse"), now.x, now.y);
-			for (const name of ["lens", "dissolve", "clones", "glint"]) gl.uniform1f(place(name), now[name]);
+			for (const name of ["lens", "dissolve", "glint"]) gl.uniform1f(place(name), now[name]);
+			gl.uniform1f(place("clones"), clones);
+			gl.uniform1f(place("smoke"), smoke);
 			gl.uniform1f(place("night"), isNight() ? 1 : 0);
 			gl.uniform3f(place("red"), ...(isNight() ? [1, 0.27, 0.22] : [0.894, 0.192, 0.169]));
 			gl.drawArrays(gl.TRIANGLES, 0, 3);

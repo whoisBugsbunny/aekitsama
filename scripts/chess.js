@@ -1,57 +1,83 @@
-// Scholar's mate, one move before the end: 1. e4 e5 2. Bc4 Bc5 3. Qh5 Nf6. White plays Qxf7#.
+// Three chess puzzles. The first is easy, the other two are the ends of famous real games.
+// Wrong moves are played, mocked and taken back.
 
-const POSITION = [
-	"rnbqk..r",
-	"pppp.ppp",
-	".....n..",
-	"..b.p..Q",
-	"..B.P...",
-	"........",
-	"PPPP.PPP",
-	"RNB.K.NR",
+import { config } from "./config.js";
+
+// Capital letters are White. "moves" are White's moves and the answers in turn.
+const puzzles = [
+	{
+		board: ["rnbqk..r", "pppp.ppp", ".....n..", "..b.p..Q", "..B.P...", "........", "PPPP.PPP", "RNB.K.NR"],
+		moves: ["h5-f7"],
+		story: "I hold the chess title of BM. Blunder Master. I just played knight to f6. You have White, and one move is enough.",
+		firstMiss: "So I am not the only BM here.",
+		hint: "The queen. On f7. I am telling you the answer, and I am losing on purpose.",
+		answers: [],
+		win: "Queen takes f7, checkmate.",
+	},
+	{
+		board: ["....kb.r", "p..n.ppp", "....q...", "....p.B.", "....P...", ".Q......", "PPP..PPP", "..KR...."],
+		moves: ["b3-b8", "d7-b8", "d1-d8"],
+		story: "Paris, 1858. Paul Morphy sits in a box at the opera and plays against a duke and a count. White mates in two.",
+		firstMiss: "Morphy would have gone back to watching the opera.",
+		hint: "Give her away. Queen to b8, and then the rook ends it on d8.",
+		answers: ["You gave me the queen, and I have to take her. Oh no."],
+		win: "Checkmate, exactly like Morphy. He needed 17 moves for the whole game.",
+	},
+	{
+		board: ["rnb.kb.r", "pp...ppp", "..p.....", "....q...", "....n...", "...Q....", "PPPB.PPP", "..KR.BNR"],
+		moves: ["d3-d8", "e8-d8", "d2-g5", "d8-c7", "g5-d8"],
+		story: "Vienna, 1910. Réti against Tartakower, and the opening is barely over. White mates in three.",
+		firstMiss: "Tartakower is breathing again.",
+		hint: "Queen to d8. Then the bishop on g5 gives check together with the rook.",
+		answers: ["My king has to take her. Why do I feel cold?", "Two checks at once. I can only run."],
+		win: "Checkmate in eleven moves, and Tartakower was a real master. Now I feel much better.",
+	},
 ];
+
 const SIGNS = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
 const NAMES = { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" };
 const TEXT_STYLE = "\uFE0E"; // stops phones from drawing the pawn as an emoji
-const BACK_MS = 1100; // how long a wrong move stays on the board
 
-// What he says about a wrong move. {tries} is how many there have been.
+// What he says about a wrong move. {piece} becomes the name of the piece.
 const jokes = {
-	bishopTakesF7: ["Right square, wrong piece. So close that it hurts.", "The bishop again? He was supposed to guard, not to fight."],
-	queenTakes: ["You took a pawn. There was a king right there.", "Free pawn! It only cost you the win."],
+	rightSquare: ["Right square, wrong piece. So close that it hurts.", "Good address, wrong visitor."],
 	queenLost: ["Thank you for the queen. I accept.", "You gave me a queen? Even I do not blunder that fast."],
-	queen: ["Right piece. Now walk her toward the king, not away from him.", "The queen is on holiday now, I see."],
-	king: ["You moved your king. In a mate in one. Respect.", "Your king went for a walk. Mine is still alive, thanks."],
+	queenTakes: ["You took a pawn. There was a king right there.", "Free pawn! It only cost you the win."],
+	queen: ["Right piece. Wrong everything else.", "The queen is on holiday now, I see."],
+	king: ["You moved your king. While you were winning. Respect.", "Your king went for a walk. Mine is still alive, thanks."],
 	knight: ["A horse. I also panic and move the horse.", "Nice horse. Wrong movie."],
 	pawn: ["A pawn move. My king is laughing.", "Slow and steady loses this one."],
 	other: ["Bold. Wrong, but bold.", "My king made tea while you played that."],
 	illegal: ["That is not how a {piece} moves. Are you sure you are not me?", "Illegal. The {piece} has called a lawyer.", "New rules? I like it. Still no."],
 };
-const milestones = {
-	1: "So I am not the only BM here.",
-	4: "Four tries. Shikamaru fell asleep watching this. What a drag.",
-	6: "The queen. On f7. I am telling you the answer, and I am losing on purpose.",
-	9: "Nine. I hereby give you my title. You are the Blunder Master now.",
-};
+const FALLS_ASLEEP = "Four tries. Shikamaru fell asleep watching this. What a drag.";
+const TITLE_LOST = "Nine. I hereby give you my title. You are the Blunder Master now.";
+
+const toIndex = (name) => "abcdefgh".indexOf(name[0]) + (8 - name[1]) * 8;
+const toName = (index) => `${"abcdefgh"[index % 8]}${8 - Math.floor(index / 8)}`;
+const isWhite = (piece) => piece !== "." && piece === piece.toUpperCase();
+const isBlack = (piece) => piece !== "." && piece === piece.toLowerCase();
 
 export function startChess({ onMate }) {
 	const board = document.getElementById("board");
 	const readout = document.getElementById("chess-readout");
-	const rows = POSITION.map((row) => [...row]);
+	const story = document.getElementById("chess-story");
+	const nextButton = document.getElementById("chess-next");
 	const squares = [];
-	let picked = null;
-	let tries = 0;
-	let undo = null; // puts a wrong move back, while there is one on the board
 	const told = {};
-	let isOver = false;
-
-	const nameOf = (index) => `${"abcdefgh"[index % 8]}${8 - Math.floor(index / 8)}`;
-	const pieceAt = (index) => rows[Math.floor(index / 8)][index % 8];
-	const isWhite = (piece) => piece !== "." && piece === piece.toUpperCase();
+	let number = 0;
+	let puzzle;
+	let pieces; // 64 letters, from a8 to h1
+	let step; // how many moves of the solution have been played
+	let tries;
+	let picked = null;
+	let last = null;
+	let isWaiting = false; // while Black thinks, and after the mate
+	let undo = null; // puts a wrong move back, while there is one on the board
 
 	function draw() {
 		squares.forEach((square, index) => {
-			const piece = pieceAt(index);
+			const piece = pieces[index];
 			const sign = document.createElement("span");
 			if (piece !== ".") {
 				sign.textContent = SIGNS[piece.toLowerCase()] + TEXT_STYLE;
@@ -59,85 +85,137 @@ export function startChess({ onMate }) {
 			}
 			square.replaceChildren(sign);
 			square.classList.toggle("is-picked", index === picked);
+			square.classList.toggle("is-last", index === last);
 			const owner = isWhite(piece) ? "white" : "black";
-			square.setAttribute("aria-label", piece === "." ? nameOf(index) : `${nameOf(index)}, ${owner} ${NAMES[piece.toLowerCase()]}`);
+			square.setAttribute("aria-label", piece === "." ? toName(index) : `${toName(index)}, ${owner} ${NAMES[piece.toLowerCase()]}`);
 		});
 	}
 
-	/** Can this piece go there? Checks how it moves and what stands in its way. */
+	function move(from, to) {
+		pieces[to] = pieces[from];
+		pieces[from] = ".";
+		last = to;
+	}
+
+	/** Can the piece on one square go to another? Checks how it moves and what stands in its way. */
 	function canMove(from, to) {
-		const piece = pieceAt(from).toLowerCase();
+		const piece = pieces[from].toLowerCase();
 		const [dx, dy] = [(to % 8) - (from % 8), Math.floor(to / 8) - Math.floor(from / 8)];
 		const [x, y] = [Math.abs(dx), Math.abs(dy)];
-		const isTaking = pieceAt(to) !== ".";
 		if (piece === "n") return x * y === 2;
 		if (piece === "k") return Math.max(x, y) === 1;
 		if (piece === "p") {
-			if (isTaking) return x === 1 && dy === -1;
-			const isFirst = Math.floor(from / 8) === 6;
-			return x === 0 && (dy === -1 || (dy === -2 && isFirst && pieceAt(from - 8) === "."));
+			const ahead = isWhite(pieces[from]) ? -1 : 1;
+			if (pieces[to] !== ".") return x === 1 && dy === ahead;
+			const isAtHome = Math.floor(from / 8) === (ahead === -1 ? 6 : 1);
+			return x === 0 && (dy === ahead || (dy === 2 * ahead && isAtHome && pieces[from + 8 * ahead] === "."));
 		}
 		const isStraight = x === 0 || y === 0;
 		const isDiagonal = x === y;
 		if (!(piece === "q" ? isStraight || isDiagonal : piece === "r" ? isStraight : isDiagonal)) return false;
-		const step = Math.sign(dx) + Math.sign(dy) * 8;
-		for (let square = from + step; square !== to; square += step) if (pieceAt(square) !== ".") return false;
+		const stride = Math.sign(dx) + Math.sign(dy) * 8;
+		for (let square = from + stride; square !== to; square += stride) if (pieces[square] !== ".") return false;
 		return true;
 	}
 
-	/** Picks the joke that fits the move, and does not repeat one until all were used. */
+	/** Picks a joke that fits the move, and does not repeat one until all were used. */
 	function mock(from, to, isLegal) {
 		tries += 1;
-		if (milestones[tries]) return milestones[tries];
-		const piece = pieceAt(from).toLowerCase();
+		if (tries === 1) return puzzle.firstMiss;
+		if (tries === 4) return FALLS_ASLEEP;
+		if (tries === 6) return puzzle.hint;
+		if (tries === 9) return TITLE_LOST;
+
+		const piece = pieces[from].toLowerCase();
 		let kind = { q: "queen", k: "king", n: "knight", p: "pawn" }[piece] ?? "other";
 		if (!isLegal) kind = "illegal";
-		else if (nameOf(to) === "f7") kind = "bishopTakesF7";
-		else if (piece === "q" && ["h7", "h6", "g6", "g4"].includes(nameOf(to))) kind = "queenLost";
-		else if (piece === "q" && pieceAt(to) !== ".") kind = "queenTakes";
+		else if (toName(to) === puzzle.moves[step].slice(3)) kind = "rightSquare";
+		else if (piece === "q") {
+			const taken = pieces[to];
+			[pieces[to], pieces[from]] = [pieces[from], "."]; // look at the board as it would be
+			const isLost = pieces.some((other, square) => isBlack(other) && canMove(square, to));
+			[pieces[from], pieces[to]] = [pieces[to], taken];
+			if (isLost) kind = "queenLost";
+			else if (taken !== ".") kind = "queenTakes";
+		}
 		told[kind] = (told[kind] ?? -1) + 1;
 		return jokes[kind][told[kind] % jokes[kind].length].replace("{piece}", NAMES[piece]);
 	}
 
 	/** Shows the wrong move for a moment, then puts everything back. */
 	function playAndUndo(from, to) {
-		const before = rows.map((row) => [...row]);
-		rows[Math.floor(to / 8)][to % 8] = pieceAt(from);
-		rows[Math.floor(from / 8)][from % 8] = ".";
+		const before = [...pieces];
+		const lastBefore = last;
+		move(from, to);
 		squares[to].classList.add("is-wrong");
-		const timer = setTimeout(() => undo(), BACK_MS);
+		const timer = setTimeout(() => undo(), config.wrongMoveStays * 1000);
 		undo = () => {
 			clearTimeout(timer);
-			before.forEach((row, index) => { rows[index] = row; });
+			pieces = before;
+			last = lastBefore;
 			squares[to].classList.remove("is-wrong");
 			undo = null;
 			draw();
 		};
 	}
 
-	function press(index) {
-		if (isOver) return;
-		undo?.(); // no waiting: the next click takes the wrong move back at once
-		if (isWhite(pieceAt(index))) {
-			picked = picked === index ? null : index;
-			readout.textContent = picked === null ? "Pick a piece, then a square." : `The ${NAMES[pieceAt(index).toLowerCase()]} on ${nameOf(index)}. Where to?`;
-		} else if (picked !== null) {
-			if (nameOf(picked) === "h5" && nameOf(index) === "f7") {
-				rows[1][5] = "Q";
-				rows[3][7] = ".";
-				isOver = true;
-				squares[4].classList.add("is-mated");
-				readout.textContent = tries === 0
-					? "Queen takes f7, checkmate. First try. You have done this to someone before."
-					: `Queen takes f7, checkmate. It only took you ${tries + 1} tries.`;
-				onMate();
-			} else {
-				const isLegal = canMove(picked, index);
-				readout.textContent = mock(picked, index, isLegal);
-				if (isLegal) playAndUndo(picked, index);
-			}
-			picked = null;
+	function finish() {
+		isWaiting = true;
+		squares[pieces.indexOf("k")].classList.add("is-mated");
+		const count = tries === 0 ? "First try." : `Only ${tries} wrong ${tries === 1 ? "move" : "moves"} on the way.`;
+		readout.textContent = `${puzzle.win} ${count}`;
+		if (number === 0) onMate();
+		const isEnd = number === puzzles.length - 1;
+		nextButton.textContent = isEnd ? "Play them again" : number === 0 ? "Too easy? Try a real one" : "One more, the hardest";
+		nextButton.hidden = false;
+	}
+
+	function playRight(from, to) {
+		move(from, to);
+		step += 1;
+		if (step === puzzle.moves.length) {
+			finish();
+			return;
 		}
+		isWaiting = true;
+		readout.textContent = puzzle.answers[(step - 1) / 2];
+		setTimeout(() => {
+			move(...puzzle.moves[step].split("-").map(toIndex));
+			step += 1;
+			isWaiting = false;
+			draw();
+		}, config.blackThinks * 1000);
+	}
+
+	function press(index) {
+		if (isWaiting) return;
+		undo?.(); // no waiting: the next click takes a wrong move back at once
+		if (isWhite(pieces[index])) {
+			picked = picked === index ? null : index;
+			readout.textContent = picked === null ? "Pick a piece, then a square." : `The ${NAMES[pieces[index].toLowerCase()]} on ${toName(index)}. Where to?`;
+		} else if (picked !== null) {
+			const from = picked;
+			picked = null;
+			if (`${toName(from)}-${toName(index)}` === puzzle.moves[step]) playRight(from, index);
+			else {
+				const isLegal = canMove(from, index);
+				readout.textContent = mock(from, index, isLegal);
+				if (isLegal) playAndUndo(from, index);
+			}
+		}
+		draw();
+	}
+
+	function open(index) {
+		number = index;
+		puzzle = puzzles[number];
+		pieces = [...puzzle.board.join("")];
+		[step, tries, picked, last, isWaiting, undo] = [0, 0, null, null, false, null];
+		squares.forEach((square) => square.classList.remove("is-mated", "is-wrong"));
+		story.textContent = puzzle.story;
+		readout.textContent = "Pick a piece, then a square.";
+		nextButton.hidden = true;
+		document.querySelectorAll("#chess .narration").forEach((box, i) => { box.hidden = i !== number; });
 		draw();
 	}
 
@@ -145,17 +223,18 @@ export function startChess({ onMate }) {
 		const square = document.createElement("button");
 		square.className = "square";
 		square.classList.toggle("is-dark", (index + Math.floor(index / 8)) % 2 === 1);
-		square.tabIndex = index === 31 ? 0 : -1; // Tab enters on the queen, then the arrow keys move
+		square.tabIndex = index === 31 ? 0 : -1; // Tab enters the board once, then the arrow keys move
 		square.addEventListener("click", () => press(index));
 		squares.push(square);
 		board.append(square);
 	}
 	board.addEventListener("keydown", (event) => {
-		const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 }[event.key];
-		const next = squares.indexOf(document.activeElement) + (move ?? 0);
-		if (!move || next < 0 || next > 63) return;
+		const stride = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 }[event.key];
+		const next = squares.indexOf(document.activeElement) + (stride ?? 0);
+		if (!stride || next < 0 || next > 63) return;
 		event.preventDefault();
 		squares[next].focus();
 	});
-	draw();
+	nextButton.addEventListener("click", () => open((number + 1) % puzzles.length));
+	open(0);
 }

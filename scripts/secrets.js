@@ -1,5 +1,6 @@
-// Keeps track of the nine secrets and stamps the card on the last page.
+// Keeps track of the ten secrets and stamps the card on the last page.
 
+import { config } from "./config.js";
 import { say } from "./subtitles.js";
 
 const card = document.getElementById("stamps");
@@ -30,7 +31,12 @@ export function reveal(secret, line, seconds) {
 	void flash.offsetWidth; // lets the animation start again
 	flash.classList.add("is-on");
 	announcer.textContent = `Secret found. ${found.size} of ${card.children.length}.`;
-	if (found.size === card.children.length) setTimeout(() => say("All nine. You are officially more curious than most recruiters.", 6), 2500);
+	if (found.size === card.children.length) setTimeout(() => say("All ten. You are officially more curious than most recruiters.", 6), 2500);
+}
+
+// Hints can name a setting, such as {shadowWaits}
+for (const clue of card.querySelectorAll("[data-hint]")) {
+	clue.dataset.hint = clue.dataset.hint.replace(/\{(\w+)\}/g, (_match, name) => config[name]);
 }
 
 // The clue is a riddle. Pressing it shows a plain hint, pressing again brings the riddle back.

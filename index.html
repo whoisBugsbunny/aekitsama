@@ -3,7 +3,7 @@
 
 <!--
     You opened the source. Good habit.
-    There are nine secrets in here. The clues are on the last page.
+    There are ten secrets in here. The clues are on the last page.
     Boar, Horse, Tiger. In that order.
 -->
 
@@ -204,13 +204,15 @@
 
             <!-- INTERLUDE -->
             <section class="interlude" id="chess" data-line="chess">
-                <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Chess board. White to move and mate in one."></div></div>
+                <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Chess board. White to move."></div></div>
                 <div class="interlude-text">
                     <h2><ruby lang="ja">幕間<rp>(</rp><rt lang="en">Interlude</rt><rp>)</rp></ruby></h2>
                     <p class="narration" lang="ja">白の番。一手でいい。</p>
-                    <p>I hold the chess title of BM. Blunder Master.</p>
-                    <p>I just played knight to f6. You have White, and one move is enough.</p>
+                    <p class="narration" lang="ja" data-mean="White to move. Mate in two." hidden>白の番。二手で詰み。</p>
+                    <p class="narration" lang="ja" data-mean="White to move. Mate in three." hidden>白の番。三手で詰み。</p>
+                    <p id="chess-story">I hold the chess title of BM. Blunder Master. I just played knight to f6. You have White, and one move is enough.</p>
                     <p id="chess-readout" class="readout" role="status">Pick a piece, then a square.</p>
+                    <button id="chess-next" class="go" hidden></button>
                 </div>
             </section>
 
@@ -269,7 +271,7 @@
             </div>
 
             <div class="stamp-card">
-                <h3>Nine secrets. <span id="found">0</span> found.</h3>
+                <h3>Ten secrets. <span id="found">0</span> found.</h3>
                 <p>Stuck? Press a clue for a better one.</p>
                 <ol id="stamps">
                     <li data-secret="subtitles"><button data-hint="Press the subtitles button in the menu until it says off."><b lang="ja">無</b><span>He studies Japanese so that one day he will not need these.</span></button></li>
@@ -278,9 +280,10 @@
                     <li data-secret="glasses"><button data-hint="On the cover, touch his glasses."><b lang="ja">光</b><span>Every anime genius does this with his glasses.</span></button></li>
                     <li data-secret="rabbit"><button data-hint="Watch the top edges of the panels while you read."><b lang="ja">兎</b><span>Who is Bugs Bunny? Catch him. He runs twice.</span></button></li>
                     <li data-secret="fire"><button data-hint="The seals are at the end of chapter 1, at the end of chapter 2, and beside the credits."><b lang="ja">火</b><span>Three seals are hidden in the pages. Boar, Horse, Tiger.</span></button></li>
-                    <li data-secret="shadow"><button data-hint="Do not touch anything for twenty seconds."><b lang="ja">影</b><span>Stand still for a while. What a drag.</span></button></li>
-                    <li data-secret="tiny"><button data-hint="Someone with green eyes sits beside the chess board. Press him."><b lang="ja">小</b><span>Something green and five inches tall is smarter than all of us.</span></button></li>
+                    <li data-secret="shadow"><button data-hint="Do not touch anything for {shadowWaits} seconds."><b lang="ja">影</b><span>Stand still for a while. What a drag.</span></button></li>
+                    <li data-secret="tiny"><button data-hint="Someone with green eyes hides in the chess part or the space part. He moves every time you reload."><b lang="ja">小</b><span>Something green and five inches tall is smarter than all of us.</span></button></li>
                     <li data-secret="hare"><button data-hint="On the space page, point at the stars below Orion until five of them are found."><b lang="ja">星</b><span>Orion has been standing on a rabbit all this time.</span></button></li>
+                    <li data-secret="swallow"><button data-hint="Go to the cover at night and press the glowing ring around him."><b lang="ja">穴</b><span>At night, touch the thing that even light cannot leave.</span></button></li>
                 </ol>
             </div>
 
@@ -307,7 +310,7 @@
     <!-- THE RABBIT HOLE -->
     <dialog id="hole" class="hole" aria-labelledby="hole-title">
         <div id="hole-bunny" class="hole-bunny"></div>
-        <h2 id="hole-title"><ruby lang="ja">番外編<rp>(</rp><rt lang="en">Side stories</rt><rp>)</rp></ruby></h2>
+        <h2 id="hole-title" tabindex="-1" autofocus><ruby lang="ja">番外編<rp>(</rp><rt lang="en">Side stories</rt><rp>)</rp></ruby></h2>
         <p>Eh... what's up, dev?</p>
         <p>Down here is everything I made while learning. Nobody starts at chapter one.</p>
         <ul>

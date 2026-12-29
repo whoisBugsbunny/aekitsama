@@ -1,6 +1,8 @@
 // The site has subtitles, like anime. Each part of the page has a line, shown when you reach it.
 // Subtitles can be English, Hindi, or off. Off is the goal.
 
+import { config } from "./config.js";
+
 const lines = {
 	cover: ["Just a regular guy. Then he met the web.", "बस एक आम लड़का। फिर वेब से मुलाक़ात हुई।"],
 	work: ["Built with AI. The decisions were human.", "AI के साथ बनाया। फ़ैसले इंसानों ने लिए।"],
@@ -23,15 +25,13 @@ let current = "cover";
 let secretTimer;
 let fadeTimer;
 
-const SHOW_MS = 3200;
-const READ_MS = 800; // after this, scrolling or pressing something removes the line
 let shownAt = 0;
 
 function show(text, language) {
 	if (bar.textContent === text) return;
 	bar.classList.add("is-changing");
 	clearTimeout(fadeTimer);
-	fadeTimer = setTimeout(() => bar.classList.add("is-over"), SHOW_MS); // like in anime, a line does not stay forever
+	fadeTimer = setTimeout(() => bar.classList.add("is-over"), config.subtitleStays * 1000); // like in anime, a line does not stay forever
 	setTimeout(() => {
 		bar.textContent = text;
 		bar.lang = language;
@@ -68,7 +68,7 @@ function setLanguage(language) {
 
 export function startSubtitles({ onOff }) {
 	const saved = localStorage.getItem("subtitles");
-	setLanguage(languages.includes(saved) ? saved : "en");
+	setLanguage(languages.includes(saved) ? saved : config.startLanguage);
 	button.addEventListener("click", () => {
 		const next = languages[(languages.indexOf(root.dataset.subtitles) + 1) % languages.length];
 		setLanguage(next);
@@ -77,7 +77,7 @@ export function startSubtitles({ onOff }) {
 
 	for (const type of ["wheel", "touchmove", "pointerdown", "keydown"]) {
 		addEventListener(type, () => {
-			if (!bar.classList.contains("is-secret") && performance.now() - shownAt > READ_MS) bar.classList.add("is-over");
+			if (!bar.classList.contains("is-secret") && performance.now() - shownAt > config.subtitleReads * 1000) bar.classList.add("is-over");
 		}, { passive: true });
 	}
 

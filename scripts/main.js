@@ -1,4 +1,5 @@
 import { startChess } from "./chess.js";
+import { config } from "./config.js";
 import { startCover } from "./cover.js";
 import { startEchonomy, startOFA, startTTRated } from "./demos.js";
 import { startDictionary } from "./dictionary.js";
@@ -34,7 +35,7 @@ const live = new IntersectionObserver((entries) => {
 		}
 	}
 }, { threshold: 0.5 });
-document.querySelectorAll(".demo, .interlude").forEach((part) => live.observe(part));
+document.querySelectorAll(".demo, .interlude, .sky").forEach((part) => live.observe(part));
 
 // Touch screens cannot point at things, so the panel in the middle of the screen gets its colours
 if (matchMedia("(hover: none)").matches) {
@@ -59,7 +60,10 @@ startSky();
 startShadow();
 const shrink = startGreen();
 
-const portrait = await startCover({ onGlasses: () => reveal("glasses", isFound("glasses") ? "" : "Just as I calculated.") });
+const portrait = await startCover({
+	onHole: () => reveal("swallow", "Death by black hole. Neil wrote a whole book about this.", 5),
+	onGlasses: () => reveal("glasses", isFound("glasses") ? "" : "Just as I calculated."),
+});
 const castFire = startFire({ onChange: portrait.redraw });
 
 startDictionary(); // last, so it also finds the seals
@@ -72,7 +76,7 @@ function multiply() {
 }
 document.getElementById("hero-button").addEventListener("click", () => {
 	pokes += 1;
-	if (pokes >= 3) multiply();
+	if (pokes >= config.clonePokes) multiply();
 });
 
 listenForWords({ katon: castFire, bunshin: multiply, galvan: shrink });

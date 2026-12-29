@@ -67,6 +67,9 @@ h3 {
 	line-height: 1.1;
 	text-wrap: balance;
 }
+[hidden] {
+	display: none !important;
+}
 a {
 	color: inherit;
 }

@@ -12,11 +12,12 @@ Open the folder in VS Code and start **Live Server**. Opening `index.html` direc
 | --- | --- |
 | Projects, texts and links | `index.html` |
 | Subtitles, English and Hindi | `scripts/subtitles.js` |
+| **Times and other settings** | `scripts/config.js` |
 | Colours, fonts and paper | `styles/base.css` |
 | The cover | `styles/cover.css`, `scripts/cover.js` |
 | Panels and chapters | `styles/pages.css` |
 | The three working models | `scripts/demos.js` |
-| The chess puzzle | `scripts/chess.js` |
+| The chess puzzles and insults | `scripts/chess.js` |
 | The star map | `scripts/sky.js`, real stars in `scripts/stars.js` |
 | Meanings of Japanese words | `scripts/dictionary.js` |
 | Pictures | `art/` |
@@ -31,4 +32,4 @@ After adding Japanese or Hindi text, run `python tools/fonts.py`. The font files
 
 ## Secrets
 
-There are nine, and the clues are on the last page. The answers are in `scripts/tricks.js`, `scripts/sky.js`, `scripts/fire.js` and `scripts/main.js`, if you must.
+There are ten, and the clues are on the last page. The answers are in `scripts/tricks.js`, `scripts/sky.js`, `scripts/fire.js` and `scripts/main.js`, if you must.

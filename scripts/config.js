@@ -1,0 +1,40 @@
+// Settings you can change without touching the rest of the code. Save, reload, done.
+// All times are in seconds.
+export const config = {
+	/* How the site starts for a first-time visitor */
+	startLanguage: "en", // subtitles: "en", "hi" or "off"
+	startTime: "day", // "day" or "night"
+
+	/* Subtitles */
+	subtitleStays: 3.2, // how long a line stays on screen
+	subtitleReads: 0.8, // after this, scrolling already removes it
+
+	/* Shadow possession */
+	shadowWaits: 10, // how long someone must stand still
+	shadowCreeps: 3.2, // how long the shadow needs to reach the mouse
+	shadowOncePerVisit: true, // false: it comes back every time
+
+	/* Shadow clones */
+	clonePokes: 3, // clicks on the portrait
+	cloneStays: 4.5,
+	smokeTakes: 0.9,
+
+	/* The bunny */
+	bunnyEscapes: 2, // how often he runs before he lets you catch him
+	bunnyShowsUp: 0.5, // chance that he looks over a panel, 0 to 1
+	holeOpens: 0.9,
+	holeCloses: 0.6,
+
+	/* The Galvan */
+	galvanSize: 30, // pixels
+	galvanLaughs: 4.6, // how long the page stays tiny
+
+	/* The black hole */
+	holeSwallows: 1.6, // how long it takes to eat the cover
+	holeKeeps: 1.4, // how long everything stays gone
+
+	/* Fire and chess */
+	fireBurns: 1.7,
+	wrongMoveStays: 1.1,
+	blackThinks: 0.7,
+};

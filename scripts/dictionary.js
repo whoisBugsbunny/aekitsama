@@ -40,6 +40,10 @@ const words = {
 	白: ["しろ", "shiro", "white"],
 	番: ["ばん", "ban", "a turn"],
 	一手: ["いって", "itte", "one move in chess or shogi"],
+	二手: ["にて", "nite", "two moves"],
+	三手: ["さんて", "sante", "three moves"],
+	詰み: ["つみ", "tsumi", "checkmate"],
+	穴: ["あな", "ana", "a hole"],
 	いい: ["ii", "good, enough"],
 	星: ["ほし", "hoshi", "a star"],
 	昔: ["むかし", "mukashi", "long ago"],
@@ -100,7 +104,7 @@ function show(mark) {
 	card.querySelector(".card-reading").textContent = entry.slice(0, -1).join(" · ");
 	card.querySelector(".card-meaning").textContent = entry.at(-1);
 	const box = mark.closest(".narration");
-	const line = box && getLine(box.closest("[data-line]").dataset.line);
+	const line = box && (box.dataset.mean ?? getLine(box.closest("[data-line]").dataset.line));
 	card.querySelector(".card-line").textContent = line ? `“${line}”` : "";
 	card.showPopover();
 
@@ -137,4 +141,5 @@ export function startDictionary() {
 		if (event.target.matches(".narration")) show(event.target.querySelector(".word"));
 	});
 	addEventListener("scroll", hide, { passive: true });
+	document.addEventListener("click", (event) => { if (event.pointerType === "mouse") hide(); });
 }

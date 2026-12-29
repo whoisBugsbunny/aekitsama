@@ -1,10 +1,11 @@
 // Day and night. The button switches quietly. The three hand seals burn the page.
 
+import { config } from "./config.js";
 import { createProgram } from "./cover.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
 
-const FIRE_MS = 1700;
+const FIRE_MS = config.fireBurns * 1000;
 const SEALS = ["亥", "午", "寅"]; // Boar, Horse, Tiger
 const root = document.documentElement;
 const button = document.getElementById("time-button");
@@ -107,7 +108,7 @@ function burn(x, y, onCovered) {
 
 export function startFire({ onChange }) {
 	const other = () => (getTime() === "day" ? "night" : "day");
-	if (localStorage.getItem("time") === "night") setTime("night", onChange);
+	if ((localStorage.getItem("time") ?? config.startTime) === "night") setTime("night", onChange);
 	button.addEventListener("click", () => eclipse(() => setTime(other(), onChange)));
 
 	function cast(x, y) {
