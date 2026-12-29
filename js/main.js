@@ -1,3 +1,4 @@
+import { startAnimations } from "./animations.js";
 import { renderContacts } from "./contact.js";
 import { startGrid } from "./grid.js";
 import { startLanguage } from "./language.js";
@@ -10,6 +11,7 @@ startShutter();
 startGrid();
 startLanguage();
 startPortrait();
+startAnimations();
 
 // Work and Contact are filled in the first time they are opened.
 startNavigation({ work: renderProjects, contact: renderContacts });

@@ -1,3 +1,4 @@
+import { revealOnScroll, tiltOnHover } from "./animations.js";
 import { projects } from "./data/projects.js";
 
 const list = document.getElementById("work-list");
@@ -28,10 +29,13 @@ function createProject(project) {
 	const image = card.querySelector("img");
 	image.src = imageUrl;
 	image.alt = `Screenshot of ${project.title}`;
+	tiltOnHover(card.querySelector(".project-image"), image);
 
 	return card;
 }
 
 export function renderProjects() {
-	list.replaceChildren(...projects.map(createProject));
+	const cards = projects.map(createProject);
+	list.replaceChildren(...cards);
+	revealOnScroll(cards, list);
 }

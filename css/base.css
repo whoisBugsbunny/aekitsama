@@ -75,6 +75,19 @@ button {
 	display: none !important;
 }
 
+/* For people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 1ms !important;
+		animation-delay: 0s !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 1ms !important;
+		transition-delay: 0s !important;
+	}
+}
+
 /* Text written in both Japanese and Hindi: only the chosen language is shown. */
 [data-text] {
 	display: inline-flex;

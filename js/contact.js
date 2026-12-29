@@ -1,3 +1,4 @@
+import { numberChildren } from "./animations.js";
 import { contacts } from "./data/contacts.js";
 
 const list = document.getElementById("contact-list");
@@ -14,4 +15,5 @@ function createContact(contact) {
 
 export function renderContacts() {
 	list.replaceChildren(...contacts.map(createContact));
+	numberChildren(list);
 }

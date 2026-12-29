@@ -8,7 +8,7 @@
 .stage {
 	position: fixed;
 	inset: 0;
-	overflow: hidden;
+	overflow: clip; /* unlike hidden, this cannot be scrolled by accident */
 	background: var(--background);
 }
 
