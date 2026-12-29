@@ -85,7 +85,7 @@ export const projects = [
 		tags: ["HTML", "CSS", "JavaScript"],
 		summary: "Frontend Development Code Endeavor Website.",
 		image: "6f.png",
-		url: "https://codeendeavor.com",
+		url: "https://whoisbugsbunny.github.io/codeEndeavor/",
 	},
 	{
 		title: "Resume Builder",
