@@ -9,6 +9,11 @@ const FALL = "cubic-bezier(0.7, 0, 0.2, 1)";
 let spot = "50vw 50vh";
 let isClosing = false;
 
+// Start at the title, not with a frame around the first link
+const title = hole.querySelector("h2");
+title.tabIndex = -1;
+title.autofocus = true;
+
 const circle = (size) => ({ clipPath: `circle(${size} at ${spot})` });
 const getItems = () => [...hole.querySelectorAll("h2, p, li, form")];
 
