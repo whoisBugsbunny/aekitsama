@@ -111,12 +111,12 @@ a.project-link[href]:hover i {
 .page:not(.not-active) .contact {
 	animation: var(--slide);
 }
-/* A neon tube: turns on properly, then gives a short flicker after 3 seconds and every 6 seconds after that.
+/* A neon tube: turns on properly, then flicks three times after 1 second and every 4 seconds after that.
    --slide stays in the list so the bar does not slide in again when the mouse leaves. */
 .page:not(.not-active) .contact:hover {
 	animation:
 		var(--slide),
-		neon-flicker 6s 3s step-end infinite;
+		neon-flicker 4s 1s step-end infinite;
 }
 .contact:hover i {
 	animation: wiggle 400ms;
@@ -152,12 +152,11 @@ a.project-link[href]:hover i {
 @keyframes blink {
 	50% { opacity: 0; }
 }
-/* Two quick blinks at the start of each round, then steady light.
-   Keep it at three flashes a second or fewer: faster can trigger seizures. */
+/* Three fast flicks at the start of each round (1.25% of 4s = 50ms each), then steady light.
+   Do not add more: over three flashes a second can trigger seizures. */
 @keyframes neon-flicker {
-	0% { background: #9a9a9a; box-shadow: 0 0 8px var(--color); color: var(--background); }
-	1%, 4%, 100% { background: var(--text); box-shadow: 0 0 20px var(--color); color: var(--background); }
-	2.5% { background: var(--black); box-shadow: none; color: var(--text); }
+	0%, 2.5%, 5% { background: var(--black); box-shadow: none; color: var(--text); }
+	1.25%, 3.75%, 6.25%, 100% { background: var(--text); box-shadow: 0 0 20px var(--color); color: var(--background); }
 }
 @keyframes flicker-on {
 	0%, 20%, 65% { opacity: 0; }
