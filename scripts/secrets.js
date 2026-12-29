@@ -44,7 +44,7 @@ for (const clue of card.querySelectorAll("[data-hint]")) {
 card.addEventListener("click", (event) => {
 	const clue = event.target.closest("button");
 	if (!clue) return;
-	const text = clue.querySelector("span");
+	const text = clue.querySelector(":scope > span");
 	const now = text.dataset.text ?? text.textContent;
 	write(text, clue.dataset.hint);
 	clue.dataset.hint = now;
