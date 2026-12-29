@@ -1,0 +1,77 @@
+/* Outlined name across the screen */
+.outline-name,
+.outline-name-side {
+	position: absolute;
+	display: flex;
+	color: transparent;
+	font-family: "Roboto Mono", monospace;
+}
+.outline-name {
+	font-size: 18rem;
+	-webkit-text-stroke: 1.5px var(--line);
+}
+.outline-name-side {
+	font-size: 15vw;
+	text-align: center;
+	-webkit-text-stroke: 1px var(--line);
+}
+.outline-name > span,
+.outline-name-side span {
+	transition: color 200ms;
+}
+.outline-name > span:hover,
+.outline-name-side span:hover {
+	color: var(--accent);
+}
+@media (min-width: 780px) {
+	.outline-name-side {
+		top: 0;
+		right: 0;
+		font-size: 50px;
+	}
+	.outline-name-side > [data-text] {
+		flex-direction: column;
+	}
+}
+
+/* Portrait: tiny text with the photo showing through the letters */
+.portrait {
+	width: 600px;
+	height: 600px;
+	overflow: hidden;
+	background: url(/past/2026-ai-code/images/me1.png) center / cover no-repeat;
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	font-size: 6px;
+	word-break: break-all;
+	pointer-events: none;
+}
+@media (max-width: 530px) {
+	.portrait {
+		background-image: url(/past/2026-ai-code/images/me1f.png);
+	}
+}
+
+/* Intro box */
+.intro {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	max-width: 540px;
+	padding: 20px;
+	background: var(--shade-strong);
+	color: var(--text-soft);
+}
+.files-link {
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding: 10px;
+	color: var(--text);
+	font-size: 24px;
+	transition: color 200ms;
+}
+.files-link:hover {
+	color: var(--accent);
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-language="jp">
+
+<!-- Ankit Sharma / अंकित शर्मा / アンキット シャーマ -->
+
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ankit Sharma's portfolio: websites, dashboards and tools built with a love for art and design.">
+    <meta name="author" content="aekitsama">
+    <title>aekitsama Portfolio</title>
+    <link rel="icon" href="/past/2026-ai-code/images/me_red2_circle.jpg" type="image/jpeg">
+
+    <link rel="preload" href="/past/2026-ai-code/fonts/TheSuavity.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300..900&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <link rel="stylesheet" href="/past/2026-ai-code/css/base.css">
+    <link rel="stylesheet" href="/past/2026-ai-code/css/layout.css">
+    <link rel="stylesheet" href="/past/2026-ai-code/css/shutter.css">
+    <link rel="stylesheet" href="/past/2026-ai-code/css/nav.css">
+    <link rel="stylesheet" href="/past/2026-ai-code/css/home.css">
+    <link rel="stylesheet" href="/past/2026-ai-code/css/work.css">
+    <link rel="stylesheet" href="/past/2026-ai-code/css/contact.css">
+    <link rel="stylesheet" href="/past/2026-ai-code/css/animations.css">
+
+    <script type="module" src="/past/2026-ai-code/js/main.js"></script>
+</head>
+
+<body>
+
+    <!-- SHUTTER -->
+    <div id="shutter" class="shutter no-select">
+        <div id="shutter-cover" class="shutter-cover font-raleway">
+            <img class="shutter-photo" src="/past/2026-ai-code/images/me_red2n.jpg" alt="Ankit Sharma">
+            <svg class="shutter-name" viewBox="0 0 500 150" aria-hidden="true">
+                <text x="75" y="75" class="font-suavity">Ankit Sharma</text>
+            </svg>
+            <p class="shutter-email"><span>aekitsama</span><span>@</span><span>gmail</span><span>.com</span></p>
+            <button class="shutter-open" aria-label="Open the site"><i class="fa-solid fa-angles-up"></i></button>
+        </div>
+        <button id="shutter-close" class="shutter-close" aria-label="Show the cover again"></button>
+    </div>
+
+    <div id="stage" class="stage">
+
+        <!-- NAVBAR -->
+        <header class="navbar no-select">
+            <div class="nav-logo">
+                <div data-text="jp"><span>ア</span><span>エ</span><span>キ</span><span>ト</span><span>サ</span><span>マ</span></div>
+                <div data-text="hi"><span>अं</span><span>कि</span><span>त</span><span class="gap"></span><span>श</span><span>र्मा</span></div>
+            </div>
+            <nav class="nav-links">
+                <a href="#home"><span data-text="jp">家</span><span data-text="hi">घ</span> Home</a>
+                <a href="#work"><span data-text="jp">働</span><span data-text="hi">का</span> Work</a>
+                <a href="#contact"><span data-text="jp">触</span><span data-text="hi">सं</span> Contact</a>
+            </nav>
+        </header>
+
+        <div id="grid" class="grid" aria-hidden="true"></div>
+        <button id="language-toggle" class="language-toggle" aria-label="Switch between Japanese and Hindi"></button>
+
+        <!-- HOME -->
+        <main id="home-page" class="page no-select">
+            <div class="back-name" aria-hidden="true">
+                <div class="outline-name">
+                    <span>A</span><span>E</span><span>K</span><span>I</span><span>T</span><span>S</span><span>A</span><span>M</span><span>A</span>
+                </div>
+                <div class="outline-name-side">
+                    <div data-text="jp"><span>ア</span><span>エ</span><span>キ</span><span>ト</span><span>サ</span><span>マ</span></div>
+                    <div data-text="hi"><span>अं</span><span>कि</span><span>त</span><span> </span><span>श</span><span>र्मा</span></div>
+                </div>
+                <div class="back-kanji"><span data-text="jp">家</span><span data-text="hi">घ</span></div>
+            </div>
+
+            <div id="portrait" class="portrait" aria-hidden="true"></div>
+
+            <div class="intro">
+                <a class="files-link" href="/past/2026-ai-code/files/" aria-label="Open files"><i class="fa-solid fa-folder"></i></a>
+                <code>
+                    &lt;intro&gt;<br>
+                    Just a REGULAR GUY with a passion for ART and DESIGN who discovered a love for WEB Design.
+                    Now crafting gorgeous WEBSITES using pure CSS and JS, pushing COMMITS to the Digital World.<br>
+                    &lt;/intro&gt;
+                </code>
+            </div>
+        </main>
+
+        <!-- WORK: js/work.js fills the list from js/data/projects.js -->
+        <section id="work-page" class="page not-active">
+            <div class="back-name no-select" aria-hidden="true">
+                <div class="back-kanji"><span data-text="jp">働</span><span data-text="hi">का</span></div>
+            </div>
+            <div id="work-list" class="work-list font-raleway">
+                <div id="projects"></div>
+                <h2 class="work-heading"><span data-text="jp">他</span><span data-text="hi">अ</span> Others</h2>
+                <div id="other-projects" class="other-projects"></div>
+            </div>
+        </section>
+
+        <!-- CONTACT: js/contact.js fills the list from js/data/contacts.js -->
+        <section id="contact-page" class="page not-active">
+            <div class="back-name no-select" aria-hidden="true">
+                <div class="back-kanji"><span data-text="jp">触</span><span data-text="hi">सं</span></div>
+            </div>
+            <div id="contact-list" class="contact-list font-raleway"></div>
+        </section>
+    </div>
+
+    <template id="project-template">
+        <article class="project">
+            <div class="project-details">
+                <h2 class="project-title"></h2>
+                <p class="project-summary"></p>
+                <p class="project-tags"></p>
+                <p class="project-badges">
+                    <span class="badge-ai"><i class="fa-solid fa-wand-magic-sparkles"></i> Built with AI</span>
+                    <span class="badge-team"><i class="fa-solid fa-user-group"></i> Team project</span>
+                </p>
+                <ul class="project-architecture"></ul>
+                <a class="project-link" target="_blank" rel="noopener">Goto <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+            <div class="project-image"></div>
+        </article>
+    </template>
+
+    <template id="contact-template">
+        <a class="contact" target="_blank" rel="noopener"><i></i><span></span></a>
+    </template>
+
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ae Files</title>
+    <link rel="icon" href="/past/2026-ai-code/images/me_red2_circle.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/past/2026-ai-code/css/base.css">
+    <link rel="stylesheet" href="/past/2026-ai-code/files/files.css">
+    <script type="module" src="/past/2026-ai-code/files/js/main.js"></script>
+</head>
+
+<body>
+    <main class="files-page">
+
+        <!-- FILE LIST: js/file-list.js fills the rows -->
+        <section class="panel file-panel">
+            <header class="panel-header">
+                <a href="/past/2026-ai-code/#home" aria-label="Back to the main page"><i class="fa-solid fa-arrow-left"></i></a>
+                <h1>Files</h1>
+                <button id="account-button" class="account-button hidden">Sign in</button>
+            </header>
+            <p id="list-message" class="list-message hidden" role="status"></p>
+            <div class="row row-header">
+                <span class="cell-icon"></span>
+                <span class="cell-name">File Name</span>
+                <span class="cell-size">Size</span>
+                <span class="cell-date">Upload Date</span>
+                <span class="cell-actions"></span>
+            </div>
+            <div id="file-list" class="file-list"></div>
+        </section>
+
+        <div class="side">
+
+            <!-- TERMINAL -->
+            <section id="terminal" class="terminal">
+                <header class="terminal-header">
+                    <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <h2>Dir_Terminal</h2>
+                </header>
+                <div id="terminal-body" class="terminal-body">
+                    <div id="terminal-output" class="terminal-output" role="log"></div>
+                    <form id="terminal-form" class="terminal-form">
+                        <label id="terminal-prompt" class="terminal-prompt" for="terminal-input"></label>
+                        <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+                    </form>
+                </div>
+            </section>
+
+            <!-- PREVIEW: replaces the terminal while a file is chosen -->
+            <section id="preview" class="panel preview hidden">
+                <button id="preview-close" class="preview-close" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
+                <div id="preview-content" class="preview-content"></div>
+            </section>
+
+            <!-- UPLOAD -->
+            <section id="upload" class="panel upload">
+                <div id="upload-summary" class="upload-summary">
+                    <i class="fa-solid fa-cloud-upload"></i>
+                    <p>Choose files or drop them here</p>
+                </div>
+                <div class="upload-buttons">
+                    <input id="file-input" class="visually-hidden" type="file" multiple>
+                    <label for="file-input" class="big-button choose-button"><i class="fa-solid fa-folder-open"></i> Choose</label>
+                    <button id="upload-button" class="big-button upload-button" disabled><i class="fa-solid fa-upload"></i> Upload</button>
+                </div>
+                <label class="public-choice"><input id="make-public" type="checkbox"> Anyone can see and download it</label>
+                <progress id="upload-progress" class="upload-progress" max="1" value="0"></progress>
+                <p id="upload-status" class="upload-status" role="status"></p>
+            </section>
+        </div>
+    </main>
+
+    <!-- SIGN IN -->
+    <dialog id="sign-in" class="panel sign-in" aria-labelledby="sign-in-title">
+        <form id="sign-in-form">
+            <h2 id="sign-in-title">Sign in to manage files</h2>
+            <label>Email <input name="email" type="email" autocomplete="username" required></label>
+            <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+            <p id="sign-in-error" class="sign-in-error" role="alert"></p>
+            <div class="upload-buttons">
+                <button id="sign-in-cancel" class="big-button" type="button">Cancel</button>
+                <button class="big-button upload-button" type="submit">Sign in</button>
+            </div>
+        </form>
+    </dialog>
+
+    <template id="file-template">
+        <div class="row">
+            <span class="cell-icon"></span>
+            <span class="cell-name"><button class="file-name"></button></span>
+            <span class="cell-size"></span>
+            <span class="cell-date"></span>
+            <span class="cell-actions"></span>
+        </div>
+    </template>
+</body>
+
+</html>

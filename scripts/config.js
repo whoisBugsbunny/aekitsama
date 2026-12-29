@@ -37,6 +37,10 @@ export const config = {
 	galvanPeeks: 2.4, // and visible for this long
 	galvanLaughs: 4.6, // how long the page stays tiny
 
+	/* The time machine at the end of the page */
+	timeMachine: true, // false: it is not there
+	timeTravelTakes: 3.2, // how long the flight through the tunnel is
+
 	/* The black hole */
 	holeSwallows: 1.6, // how long it takes to eat the cover
 	holeKeeps: 1.4, // how long everything stays gone

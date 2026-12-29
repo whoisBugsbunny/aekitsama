@@ -21,6 +21,8 @@ Open the folder in VS Code and start **Live Server**. Opening `index.html` direc
 | How things move and appear | `scripts/motion.js`, `styles/motion.css` |
 | The Galvan and his ship | `scripts/galvan.js`, `scripts/alien.js` |
 | The pen cursor | `scripts/cursor.js` |
+| The time machine | `scripts/timemachine.js`, `styles/timemachine.css` |
+| The old versions it visits | `past/`, built by `tools/past.py` from the git history |
 | Shadow possession | `scripts/shadow.js` |
 | The star map | `scripts/sky.js`, real stars in `scripts/stars.js` |
 | Meanings of Japanese words | `scripts/dictionary.js` |

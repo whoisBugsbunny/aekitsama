@@ -13,6 +13,7 @@ const words = {
 	幕間: ["まくあい", "makuai", "the break between two acts"],
 	落書き: ["らくがき", "rakugaki", "a doodle"],
 	番外編: ["ばんがいへん", "bangaihen", "a side story, outside the main one"],
+	航時機: ["こうじき", "koujiki", "the time machine from Kiteretsu Daihyakka"],
 	宇宙: ["うちゅう", "uchuu", "space, the universe"],
 	つづく: ["tsuzuku", "to be continued"],
 	カタカタカタ: ["katakata", "the sound of typing"],

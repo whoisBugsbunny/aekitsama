@@ -1,0 +1,480 @@
+/* The time machine: scripts/timemachine.js */
+
+/* ---------- The drawing ---------- */
+.tm {
+	display: block;
+	width: 100%;
+	overflow: visible;
+}
+.tm-line {
+	stroke: #111014;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 4;
+}
+.tm-wood {
+	fill: #fff;
+}
+.tm-paper {
+	fill: #fff;
+}
+.tm-ink {
+	fill: none;
+	stroke-width: 6;
+}
+.tm-band {
+	fill: #111014;
+}
+.tm-knob {
+	fill: #e4312b;
+}
+.tm-grain,
+.tm-thin {
+	fill: none;
+	stroke: #111014;
+	stroke-linecap: round;
+	stroke-width: 1.6;
+}
+.tm-wire {
+	fill: none;
+	stroke: #111014;
+	stroke-linecap: round;
+	stroke-width: 4;
+	paint-order: stroke;
+}
+.tm-red {
+	stroke: #e4312b;
+}
+.tm-hand {
+	stroke: #111014;
+	stroke-linecap: round;
+	stroke-width: 3;
+	transform-origin: 92px 126px;
+}
+.tm-fast {
+	stroke: #e4312b;
+}
+.tm-driver {
+	filter: grayscale(1) contrast(1.6);
+}
+.tm-sparks path {
+	fill: none;
+	stroke: #e4312b;
+	stroke-linejoin: round;
+	stroke-width: 3.5;
+	opacity: 0;
+}
+.tm-edge * {
+	stroke: #fff;
+	stroke-linejoin: round;
+	stroke-width: 13;
+}
+.tm-edge .tm-grain,
+.tm-edge .tm-thin {
+	stroke: none;
+}
+.tm-edge .tm-band {
+	fill: #fff;
+}
+.tm-lever {
+	transform-origin: 50px 88px;
+	transition: transform 420ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* ---------- Parked at the end of the page ---------- */
+.last .tm-shed {
+	position: absolute;
+	right: clamp(12px, 4vw, 60px);
+	bottom: 40px;
+	display: flex;
+	gap: 6px;
+	align-items: flex-end;
+	width: clamp(150px, 19vw, 270px);
+}
+.tm-shed button {
+	flex: 1;
+}
+.tm-shed .narration {
+	align-self: flex-start;
+	margin: 0 0 24px;
+	padding: 8px 5px;
+	font-size: 1rem;
+	white-space: nowrap;
+}
+.tm-shed svg {
+	filter: drop-shadow(6px 8px 0 #11101440);
+	transition: translate 300ms cubic-bezier(0.3, 1.5, 0.5, 1), opacity 200ms;
+}
+.tm-shed.is-away svg {
+	opacity: 0;
+}
+.tm-shed button:is(:hover, :focus-visible) svg {
+	animation: tm-rattle 180ms linear infinite;
+	translate: 0 -8px;
+}
+.tm-shed button:is(:hover, :focus-visible) .tm-sparks path,
+.trip:is([data-stage="leave"], [data-stage="broken"], [data-stage="tunnel"]) .tm-sparks path {
+	animation: tm-spark 700ms steps(1) infinite;
+}
+.tm-sparks path:nth-child(2) {
+	animation-delay: 240ms !important;
+}
+.tm-sparks path:nth-child(3) {
+	animation-delay: 460ms !important;
+}
+@keyframes tm-rattle {
+	25% {
+		transform: translate(1px, -1px) rotate(0.6deg);
+	}
+	75% {
+		transform: translate(-1px, 1px) rotate(-0.6deg);
+	}
+}
+@keyframes tm-spark {
+	0%, 60% {
+		opacity: 0;
+	}
+	30% {
+		opacity: 1;
+	}
+}
+
+/* ---------- The trip ---------- */
+.trip {
+	width: 100vw;
+	max-width: 100vw;
+	height: 100dvh;
+	max-height: 100dvh;
+	margin: 0;
+	padding: 0;
+	overflow: clip;
+	border: 0;
+	background: #111014;
+	color: #fff;
+}
+.trip::backdrop {
+	background: none;
+}
+.trip > * {
+	position: absolute;
+}
+.tunnel,
+.old-site {
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+.tunnel {
+	opacity: 0;
+	transition: opacity 250ms;
+}
+.trip[data-stage="tunnel"] .tunnel {
+	opacity: 1;
+}
+.old-site {
+	background: #fff;
+}
+.panel-board {
+	inset: 0;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 20px clamp(12px, 4vw, 60px) clamp(20px, 6vh, 56px);
+	background: radial-gradient(#ffffff1f 18%, transparent 20%) 0 0 / 18px 18px;
+	transition: opacity 260ms, visibility 260ms;
+}
+.trip:not([data-stage="choose"], [data-stage="broken"]) .panel-board {
+	opacity: 0;
+	visibility: hidden;
+}
+/* Choosing again while an old site is open */
+.trip[data-stage="choose"] .old-site:not([hidden]) {
+	filter: brightness(0.2) grayscale(1);
+}
+.panel-board h2:focus {
+	outline: 0;
+}
+.panel-board h2 {
+	font-size: clamp(1.7rem, 4vw, 3.2rem);
+	text-align: center;
+}
+.panel-board ul {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 14px;
+	width: 100%;
+	max-width: 1300px;
+}
+/* The stops are wooden signs */
+.panel-board li button {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 100%;
+	height: 100%;
+	padding: 16px 16px 18px;
+	border: 4px solid #fff;
+	background: #111014;
+	color: #fff;
+	line-height: 1.35;
+	text-align: left;
+	transition: background-color 180ms, color 180ms, translate 180ms;
+}
+.panel-board li b {
+	color: #ff4438;
+	font-weight: 400;
+}
+.panel-board li strong {
+	font: 400 1.25rem/1.15 var(--display);
+}
+.panel-board li button:is(:hover, :focus-visible) {
+	background: #fff;
+	color: #111014;
+	translate: 0 -8px;
+}
+.panel-board li:last-child button {
+	border-style: dashed;
+}
+
+/* The tub during the trip */
+.flyer {
+	top: 11vh;
+	left: 50%;
+	z-index: 4;
+	width: min(400px, 60vw, 46vh);
+	margin-left: calc(min(400px, 60vw, 46vh) / -2);
+	pointer-events: none;
+}
+.trip[data-stage="choose"] .tm {
+	animation: tm-hover 2.4s ease-in-out infinite alternate;
+}
+.trip[data-stage="leave"] .tm,
+.trip[data-stage="broken"] .tm {
+	animation: tm-shake 130ms linear infinite;
+}
+.trip[data-stage="broken"] .tm {
+	filter: invert(1);
+}
+.trip:is([data-stage="leave"], [data-stage="tunnel"]) .tm-lever {
+	transform: rotate(52deg);
+}
+.trip:is([data-stage="leave"], [data-stage="tunnel"], [data-stage="broken"]) .tm-hand {
+	animation: tm-back 900ms linear infinite;
+}
+.trip:is([data-stage="leave"], [data-stage="tunnel"], [data-stage="broken"]) .tm-fast {
+	animation-duration: 260ms;
+}
+.trip[data-stage="tunnel"] .flyer {
+	animation: tm-dive 1.7s ease-in-out infinite alternate;
+	top: 30vh;
+	transition: top 700ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+.trip[data-stage="arrived"] .flyer {
+	top: auto;
+	right: 24px;
+	bottom: 22px;
+	left: auto;
+	width: clamp(90px, 11vw, 150px);
+	margin: 0;
+	animation: tm-land 760ms cubic-bezier(0.5, 0, 0.7, 1) backwards;
+}
+@keyframes tm-hover {
+	to {
+		transform: translateY(-16px) rotate(2deg);
+	}
+}
+@keyframes tm-shake {
+	25% {
+		transform: translate(4px, -3px) rotate(1.4deg);
+	}
+	50% {
+		transform: translate(-4px, 2px) rotate(-1.4deg);
+	}
+	75% {
+		transform: translate(2px, 4px) rotate(0.8deg);
+	}
+}
+@keyframes tm-back {
+	to {
+		transform: rotate(-360deg);
+	}
+}
+@keyframes tm-dive {
+	from {
+		transform: translate(-9vw, 3vh) rotate(-13deg) scale(0.72);
+	}
+	to {
+		transform: translate(9vw, -4vh) rotate(12deg) scale(0.88);
+	}
+}
+@keyframes tm-land {
+	from {
+		transform: translate(-40vw, -90vh) rotate(-30deg) scale(1.6);
+	}
+	60% {
+		transform: none;
+	}
+	78% {
+		transform: translateY(-26px) rotate(4deg);
+	}
+	to {
+		transform: none;
+	}
+}
+
+/* Clocks fly past, running backward */
+.clocks {
+	inset: 0;
+	z-index: 2;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 250ms;
+}
+.trip[data-stage="tunnel"] .clocks {
+	opacity: 1;
+}
+.clocks svg {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 90px;
+	margin: -45px;
+	fill: #fff;
+	stroke: #111014;
+	stroke-linecap: round;
+	stroke-width: 4;
+	opacity: 0;
+}
+.trip[data-stage="tunnel"] .clocks svg {
+	animation: tm-pass 1.7s calc(var(--late) * -190ms) cubic-bezier(0.6, 0, 0.9, 0.5) infinite;
+}
+.clocks svg:nth-child(1) { --late: 1; --to-x: -46vw; --to-y: -38vh; }
+.clocks svg:nth-child(2) { --late: 5; --to-x: 48vw; --to-y: -30vh; }
+.clocks svg:nth-child(3) { --late: 3; --to-x: -52vw; --to-y: 22vh; }
+.clocks svg:nth-child(4) { --late: 8; --to-x: 44vw; --to-y: 40vh; }
+.clocks svg:nth-child(5) { --late: 6; --to-x: -18vw; --to-y: 56vh; }
+.clocks svg:nth-child(6) { --late: 2; --to-x: 20vw; --to-y: -58vh; }
+.clocks svg:nth-child(7) { --late: 7; --to-x: 56vw; --to-y: 8vh; }
+.clocks svg:nth-child(8) { --late: 4; --to-x: -26vw; --to-y: -56vh; }
+.clocks svg:nth-child(9) { --late: 9; --to-x: 8vw; --to-y: 60vh; }
+@keyframes tm-pass {
+	from {
+		opacity: 0;
+		transform: scale(0.05);
+	}
+	25% {
+		opacity: 1;
+	}
+	to {
+		opacity: 1;
+		transform: translate(var(--to-x), var(--to-y)) rotate(calc(var(--spin, -1) * 200deg)) scale(2);
+	}
+}
+.clocks :is(.hour, .minute) {
+	transform-origin: 30px 30px;
+	animation: tm-back 700ms linear infinite;
+}
+.clocks .hour {
+	animation-duration: 3s;
+}
+.year {
+	inset: auto 0 9vh;
+	z-index: 5;
+	color: #fff;
+	font: clamp(3rem, 11vw, 9rem) / 1 var(--display);
+	text-align: center;
+	opacity: 0;
+	pointer-events: none;
+	-webkit-text-stroke: 12px #111014;
+	paint-order: stroke fill;
+	transition: opacity 250ms;
+}
+.trip[data-stage="tunnel"] .year {
+	opacity: 1;
+}
+
+/* Arrived: a small sign tells where, and how to get back */
+.landed {
+	bottom: 24px;
+	left: 24px;
+	z-index: 4;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	max-width: calc(100vw - 220px);
+	padding: 12px 16px;
+	border: 4px solid #111014;
+	background: #fff;
+	color: #111014;
+}
+.landed b {
+	color: #b81f1a;
+	font-weight: 400;
+}
+.landed .go {
+	margin: 0;
+	padding: 7px 12px;
+	background: #111014;
+	color: #fff;
+}
+.landed .go:hover {
+	background: #e4312b;
+}
+
+@media (max-width: 899px) {
+	.panel-board ul {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+	.panel-board {
+		gap: 14px;
+		padding-bottom: 16px;
+	}
+	.panel-board li button {
+		padding: 9px 12px;
+		border-width: 3px;
+	}
+	.panel-board li span {
+		font-size: 0.95rem;
+	}
+	.flyer {
+		top: 14px;
+		left: 14px;
+		width: 104px;
+		margin-left: 0;
+	}
+	.panel-board h2 {
+		align-self: flex-end;
+		max-width: calc(100% - 130px);
+		font-size: 1.45rem;
+		text-align: right;
+	}
+	.trip[data-stage="leave"] .flyer,
+	.trip[data-stage="tunnel"] .flyer {
+		top: 30vh;
+		left: 24vw;
+		width: 52vw;
+		transition: all 700ms cubic-bezier(0.5, 0, 0.2, 1);
+	}
+	.landed {
+		right: 12px;
+		bottom: 12px;
+		left: 12px;
+		max-width: none;
+	}
+	.trip[data-stage="arrived"] .flyer {
+		right: 12px;
+		bottom: 178px;
+	}
+	.last {
+		padding-bottom: 260px;
+	}
+	.last .tm-shed {
+		bottom: 90px;
+	}
+}

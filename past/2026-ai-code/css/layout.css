@@ -1,0 +1,93 @@
+/* The full-screen stage, the background grid and the three sliding pages. */
+
+::-webkit-scrollbar {
+	width: 0;
+	height: 0;
+}
+
+.stage {
+	position: fixed;
+	inset: 0;
+	overflow: clip; /* unlike hidden, this cannot be scrolled by accident */
+	background: var(--background);
+}
+
+.page {
+	position: absolute;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	transition: bottom 300ms;
+}
+.page.not-active {
+	bottom: -100%;
+	visibility: hidden;
+	transition:
+		bottom 300ms,
+		visibility 0s 300ms;
+}
+
+/* Large outlined words behind the content */
+.back-name {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+}
+.back-kanji {
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: var(--shade);
+	font-family: "Roboto Mono", monospace;
+	font-size: 50vw;
+	line-height: 1;
+	pointer-events: none;
+}
+@media (min-width: 780px) {
+	.back-kanji {
+		font-size: 50vh;
+	}
+}
+
+/* Grid: js/grid.js adds the squares */
+.grid {
+	--square: 50px;
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, var(--square));
+	grid-auto-rows: var(--square);
+	width: calc(100% + var(--square));
+	pointer-events: none;
+}
+.grid-square {
+	border: 1px solid var(--line);
+	opacity: 0.2;
+}
+
+/* Language button */
+.language-toggle {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	z-index: 100;
+	padding: 20px 10px;
+	color: var(--accent);
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 1;
+}
+@media (max-width: 600px) {
+	.language-toggle {
+		display: none;
+	}
+}

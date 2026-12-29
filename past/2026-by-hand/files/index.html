@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ae Files</title>
+    <link rel="stylesheet" href="filesStyle.css">
+
+    <link rel="icon" href="/past/2026-by-hand/images/me_red2_circle.jpg" type="image/x-icon">
+
+    <!-- font awesome 6.6.0 icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+    <div class="body">
+
+        <div class="filesPage">
+
+            <!-- left -->
+            <div class="table-container">
+                <div class="table">
+                    <div class="table-header">
+                        <div class="row">
+                            <div class="col file-type-col"></div>
+                            <div class="col">File Name</div>
+                            <div class="col col-date-size">Size</div>
+                            <div class="col col-date-size">Upload Date</div>
+                            <div class="col col-action">Actions</div>
+                        </div>
+                    </div>
+                    <div class="table-contents" id="tableContent">
+                        <!-- table content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- right -->
+            <div class="upload-container">
+                <div class="previewBlock upload" id="previewBlock">
+
+                    <div class="terminal" id="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-buttons">
+                                <span class="terminal-close"></span>
+                                <span class="terminal-minimize"></span>
+                                <span class="terminal-maximize"></span>
+                            </div>
+                            <div class="terminal-title">Dir_Terminal</div>
+                        </div>
+                        <div class="terminal-body" id="terminalBody">
+                            <p class="terminal-line">Welcome to the Terminal!</p>
+                            <p class="terminal-line"><span class="terminal-prompt">aekitsama/home $ </span> <span class="terminal-input" id="terminalInput"></span><span class="terminal-cursor" id="terminalCursor"></span></p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="upload" style="height: fit-content;">
+                    <div class="upload-header" id="uploadHeader">
+                        <i class="fa-solid fa-cloud-upload"></i>
+                        <p>Select File to Upload</p>
+                    </div>
+                    <div class="upload-form">
+                        <input type="file" id="fileInput" class="hide" accept="*" multiple>
+                        <label for="fileInput" class="upload-options custom-file-upload">
+                            <i class="fa-solid fa-folder-open uploadIcon"></i> <span>Choose File</span>
+                        </label>
+                        <div id="uploadBtn" class="upload-options upload-btn disabled"><i class="fa-solid fa-upload uploadIcon"></i> <span>Upload</span></div>
+                    </div>
+                    <div id="uploadStatus" class="upload-status"></div>
+                    <div id="uploadProgress" class="upload-progress"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script src="fileSys.js"></script>
+
+</html>
