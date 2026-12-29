@@ -42,12 +42,11 @@
 	padding: 20px;
 }
 
-/* The light between the icon and the text */
+/* Line between the icon and the text */
 .contact span::before {
 	position: absolute;
-	inset: 4px auto 4px 0;
-	width: 2px;
+	inset: 2px auto 2px 0;
+	width: 1px;
 	background: var(--color);
-	box-shadow: 0 0 8px var(--color);
 	content: "";
 }

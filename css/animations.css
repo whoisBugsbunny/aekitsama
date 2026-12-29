@@ -99,34 +99,27 @@ a.project-link[href]:hover i {
 }
 
 /* ---------- Contact ---------- */
-.page:not(.not-active) .contact {
-	animation: slide-from-left 600ms calc(200ms + var(--index) * 100ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.contact {
+	--slide: slide-from-left 600ms calc(200ms + var(--index) * 100ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
-.page:not(.not-active) .contact:nth-child(even) {
-	animation-name: slide-from-right;
+.contact:nth-child(even) {
+	--slide: slide-from-right 600ms calc(200ms + var(--index) * 100ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.page:not(.not-active) .contact {
+	animation: var(--slide);
+}
+/* A faulty neon tube: struggles to turn on, then flickers now and then.
+   --slide stays in the list so the bar does not slide in again when the mouse leaves. */
+.page:not(.not-active) .contact:hover {
+	animation:
+		var(--slide),
+		neon-start 1.2s step-end,
+		neon-flicker 5s 1.2s step-end infinite;
 }
 .contact:hover i {
 	animation: wiggle 400ms;
 }
 
-/* Broken neon lights. Each has its own speed and starting point, so they never blink together. */
-.contact span::before {
-	animation: faulty-light 6s -1s step-end infinite;
-}
-.contact:nth-child(2) span::before {
-	animation-duration: 9s;
-	animation-delay: -5s;
-}
-.contact:nth-child(3) span::before {
-	animation-name: dying-light;
-}
-.contact:nth-child(4) span::before {
-	animation-duration: 7.5s;
-	animation-delay: -3s;
-}
-.contact:hover span::before {
-	animation: none; /* the light works again while you point at it */
-}
 
 /* ---------- Movements ---------- */
 @keyframes draw {
@@ -157,18 +150,16 @@ a.project-link[href]:hover i {
 @keyframes blink {
 	50% { opacity: 0; }
 }
-/* Mostly on, with short bursts of flicker */
-@keyframes faulty-light {
-	0%, 9%, 13%, 52%, 55%, 59% { opacity: 1; }
-	7%, 53% { opacity: 0.15; }
-	11%, 57% { opacity: 0.4; }
+/* Keep these at three flashes a second or fewer: faster can trigger seizures. */
+@keyframes neon-start {
+	0%, 14%, 42% { background: var(--black); box-shadow: none; color: var(--text); }
+	8%, 34% { background: #9a9a9a; box-shadow: 0 0 8px var(--color); color: var(--background); }
+	70%, 100% { background: var(--text); box-shadow: 0 0 20px var(--color); color: var(--background); }
 }
-/* Nearly dead: goes out, then struggles to come back */
-@keyframes dying-light {
-	0%, 34%, 72%, 80% { opacity: 1; }
-	30%, 38%, 76% { opacity: 0.3; }
-	42%, 66% { opacity: 0.05; }
-	62% { opacity: 0.5; }
+@keyframes neon-flicker {
+	0%, 34%, 74%, 82%, 100% { background: var(--text); box-shadow: 0 0 20px var(--color); color: var(--background); }
+	32%, 80% { background: #9a9a9a; box-shadow: 0 0 8px var(--color); color: var(--background); }
+	72% { background: var(--black); box-shadow: none; color: var(--text); }
 }
 @keyframes flicker-on {
 	0%, 20%, 65% { opacity: 0; }
