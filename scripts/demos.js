@@ -1,5 +1,7 @@
 // Chapter 1: three small working models of how the projects are put together.
 
+import { write } from "./motion.js";
+
 const SVG = "http://www.w3.org/2000/svg";
 
 /** Creates an SVG element, for example draw("circle", { r: 9 }). */
@@ -31,13 +33,13 @@ export function startTTRated() {
 
 	function report() {
 		const working = banks.length - broken.size;
-		if (broken.size === 0) readout.textContent = "All six banks are read again.";
-		else if (working === 0) readout.textContent = "All six are broken. The website is still up, with every rate it already saved.";
+		if (broken.size === 0) write(readout, "All six banks are read again.");
+		else if (working === 0) write(readout, "All six are broken. The website is still up, with every rate it already saved.");
 		else {
 			const names = new Intl.ListFormat("en").format([...broken]);
 			const what = broken.size === 1 ? "changed its page, so its parser broke" : "changed their pages, so their parsers broke";
 			const others = working === 1 ? "The last one still works" : `The other ${working} still work`;
-			readout.textContent = `${names} ${what}. ${others}, and the website is up.`;
+			write(readout, `${names} ${what}. ${others}, and the website is up.`);
 		}
 	}
 
@@ -106,9 +108,9 @@ export function startEchonomy() {
 
 		const [last, distance] = [...steps].at(-1);
 		const name = industries[start][0];
-		readout.textContent = distance === 0
+		write(readout, distance === 0
 			? `${name} stops. Nothing else on this small map depends on it.`
-			: `${name} stops. ${steps.size - 1} of the others ${steps.size === 2 ? "depends" : "depend"} on it. The furthest: ${industries[last][0]}, ${distance} ${distance === 1 ? "step" : "steps"} away.`;
+			: `${name} stops. ${steps.size - 1} of the others ${steps.size === 2 ? "depends" : "depend"} on it. The furthest: ${industries[last][0]}, ${distance} ${distance === 1 ? "step" : "steps"} away.`);
 	}
 
 	for (const [id, [name, x, y]] of Object.entries(industries)) {
@@ -147,14 +149,14 @@ export function startOFA() {
 
 		visitor.getAnimations().forEach((animation) => animation.cancel());
 		const walk = visitor.animate(way, { duration: isAllowed || sneaks ? 1500 : 700, easing: "ease-in-out", fill: "forwards" });
-		readout.textContent = "...";
+		write(readout, "...");
 		walk.onfinish = () => {
 			const reason = who === "stranger" ? "Not a member of this project." : "Civilians may read, not write.";
-			if (isAllowed && sneaks) readout.textContent = "Past the API, but the database asked again. Allowed anyway, so it opened.";
-			else if (isAllowed) readout.textContent = "Both gates opened.";
+			if (isAllowed && sneaks) write(readout, "Past the API, but the database asked again. Allowed anyway, so it opened.");
+			else if (isAllowed) write(readout, "Both gates opened.");
 			else {
 				gates[sneaks ? 1 : 0].classList.add("is-closed");
-				readout.textContent = sneaks ? `Got past the API. The database has the same rules. ${reason}` : `Stopped at the first gate. ${reason}`;
+				write(readout, sneaks ? `Got past the API. The database has the same rules. ${reason}` : `Stopped at the first gate. ${reason}`);
 			}
 		};
 	}

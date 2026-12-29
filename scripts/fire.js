@@ -2,6 +2,7 @@
 
 import { config } from "./config.js";
 import { createProgram } from "./cover.js";
+import { changePage } from "./motion.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
 
@@ -37,7 +38,9 @@ void main() {
 
 const getTime = () => root.dataset.time;
 
-function drawStars() {
+/** Paints the starry paper of the night, once. */
+export function drawStars() {
+	if (root.style.getPropertyValue("--stars")) return;
 	const tile = document.createElement("canvas");
 	tile.width = tile.height = 640;
 	const pen = tile.getContext("2d");
@@ -52,19 +55,15 @@ function drawStars() {
 
 /** Switches quietly, with a shadow that slides over the page like an eclipse. */
 function eclipse(change) {
-	if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-		change();
-		return;
-	}
 	const box = button.getBoundingClientRect();
 	root.style.setProperty("--eclipse-x", `${box.left + box.width / 2}px`);
 	root.style.setProperty("--eclipse-y", `${box.top + box.height / 2}px`);
-	document.startViewTransition(change);
+	changePage("eclipse", change);
 }
 
 /** Switches between "day" and "night". */
 export function setTime(time, onChange) {
-	if (time === "night" && !root.style.getPropertyValue("--stars")) drawStars();
+	if (time === "night") drawStars();
 	root.dataset.time = time;
 	button.textContent = time === "day" ? "Night" : "Day";
 	localStorage.setItem("time", time);

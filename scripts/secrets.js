@@ -1,6 +1,7 @@
 // Keeps track of the ten secrets and stamps the card on the last page.
 
 import { config } from "./config.js";
+import { appear, write } from "./motion.js";
 import { say } from "./subtitles.js";
 
 const card = document.getElementById("stamps");
@@ -12,7 +13,7 @@ const found = new Set(JSON.parse(localStorage.getItem("secrets") ?? "[]"));
 function updateCard() {
 	for (const item of card.children) item.classList.toggle("is-found", found.has(item.dataset.secret));
 	document.getElementById("found").textContent = found.size;
-	count.hidden = found.size === 0;
+	if (found.size > 0) appear(count);
 	count.innerHTML = `<span class="wide">Secrets </span>${found.size}/${card.children.length}`;
 }
 
@@ -44,7 +45,9 @@ card.addEventListener("click", (event) => {
 	const clue = event.target.closest("button");
 	if (!clue) return;
 	const text = clue.querySelector("span");
-	[text.textContent, clue.dataset.hint] = [clue.dataset.hint, text.textContent];
+	const now = text.dataset.text ?? text.textContent;
+	write(text, clue.dataset.hint);
+	clue.dataset.hint = now;
 	clue.classList.toggle("is-hint");
 });
 

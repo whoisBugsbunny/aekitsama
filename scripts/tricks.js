@@ -1,9 +1,8 @@
-// The smaller secrets: the rabbit and something green.
+// The rabbit, and the words you can type.
 
 import { lookAt, peekingBunny, standingBunny } from "./bunny.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
-import { galvan } from "./galvan.js";
 import { config } from "./config.js";
 import { openHole } from "./hole.js";
 
@@ -85,47 +84,6 @@ export function startRabbit() {
 		else if (rabbit.classList.contains("is-up")) lookAt(rabbit.firstElementChild, event.clientX, event.clientY);
 	}, { passive: true });
 	hole.addEventListener("close", () => { escapes = 0; place = null; });
-}
-
-/* ---------- Something green and very small. He hides somewhere else after every reload. ---------- */
-
-// Free space he can stand in, in percent: [part, left from, to, top from, to]
-const HIDING_PLACES = {
-	wide: [["#chess", 1, 3.5, 12, 86], ["#chess", 94, 96.5, 12, 86], ["#chess", 6, 90, 92, 94], ["#sky", 46, 95, 10, 88], ["#sky", 46, 95, 10, 88], ["#sky", 30, 95, 8, 30]],
-	narrow: [["#chess", 5, 85, 1.5, 3], ["#chess", 5, 85, 95, 96], ["#sky", 5, 85, 7, 46], ["#sky", 5, 85, 7, 46]],
-};
-const between = (from, to) => from + Math.random() * (to - from);
-
-export function startGreen() {
-	const book = document.getElementById("book");
-	const green = document.createElement("button");
-	green.className = "green";
-	green.setAttribute("aria-label", "Someone small with green eyes");
-	green.innerHTML = galvan;
-	const places = HIDING_PLACES[innerWidth > 900 ? "wide" : "narrow"];
-	const [part, left, right, top, bottom] = places[Math.floor(Math.random() * places.length)];
-	green.style.cssText = `--size: ${config.galvanSize}px; left: ${between(left, right)}%; top: ${between(top, bottom)}%`;
-	document.querySelector(part).append(green);
-
-	// While the page is tiny he is the big one, and looks down on it
-	const giant = document.createElement("div");
-	giant.className = "giant";
-	giant.innerHTML = galvan;
-	document.body.append(giant);
-
-	function shrink() {
-		if (book.classList.contains("is-tiny")) return;
-		book.style.transformOrigin = `50% ${scrollY + innerHeight / 2}px`;
-		book.classList.add("is-tiny");
-		giant.classList.add("is-here");
-		reveal("tiny", "Who is five inches tall now?", config.galvanLaughs);
-		setTimeout(() => {
-			book.classList.remove("is-tiny");
-			giant.classList.remove("is-here");
-		}, config.galvanLaughs * 1000);
-	}
-	green.addEventListener("click", shrink);
-	return shrink;
 }
 
 /* ---------- Words you can type anywhere. ---------- */

@@ -3,6 +3,7 @@
 // Moving in time saves you.
 
 import { config } from "./config.js";
+import { isCalm } from "./motion.js";
 import { reveal } from "./secrets.js";
 import { say } from "./subtitles.js";
 
@@ -30,9 +31,14 @@ function build() {
 	stage.innerHTML = `
 		<svg class="trail"><path class="trail-edge" /><path class="trail-ink" /></svg>
 		<div class="ninja"><p class="narration" lang="ja">影真似の術</p>${NINJA}</div>
-		<div class="victim"><i></i>${POINTER}</div>`;
-	document.body.append(stage);
-	return stage;
+		`;
+	// The mouse has a shadow all the time. That is what the ninja is after.
+	const mouse = document.createElement("div");
+	mouse.className = "victim";
+	mouse.setAttribute("aria-hidden", "true");
+	mouse.innerHTML = `<i></i>${POINTER}`;
+	document.body.append(stage, mouse);
+	return [stage, mouse];
 }
 
 /** The way along the ground: first under the ninja, then in bends across the page, like spilled ink. */
@@ -50,10 +56,9 @@ function findWay([x1, y1], [x2, y2]) {
 }
 
 export function startShadow() {
-	if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-	const stage = build();
+	if (isCalm) return;
+	const [stage, victim] = build();
 	const ninja = stage.querySelector(".ninja");
-	const victim = stage.querySelector(".victim");
 	const trail = stage.querySelectorAll(".trail path");
 	let state = "waiting"; // then "creeping", then "caught", and at the end "done"
 	let timer;
@@ -80,7 +85,7 @@ export function startShadow() {
 		animations.forEach((animation) => animation.cancel());
 		animations = [];
 		root.classList.remove("is-caught");
-		stage.classList.remove("has-victim");
+		victim.classList.remove("is-hunted");
 		setTimeout(() => { if (state !== "creeping" && state !== "caught") stage.classList.remove("is-on"); }, 330);
 	}
 
@@ -92,7 +97,8 @@ export function startShadow() {
 		ninja.style.left = `${feet[0] - NINJA_WIDTH / 2}px`;
 		stage.classList.toggle("is-right", !isLeft);
 		victim.style.translate = `${x}px ${y}px`;
-		stage.classList.add("is-on", "has-victim");
+		stage.classList.add("is-on");
+		victim.classList.add("is-hunted", "is-there");
 
 		const way = findWay(feet, [x + 5, y + 27]);
 		for (const line of trail) {
@@ -146,7 +152,11 @@ export function startShadow() {
 			victim.style.translate = `${x + (dx / far) * pull}px ${y + (dy / far) * pull}px`;
 			return;
 		}
-		if (isMouse) [x, y] = [event.clientX, event.clientY];
+		if (isMouse) {
+			[x, y] = [event.clientX, event.clientY];
+			victim.style.translate = `${x}px ${y}px`;
+			victim.classList.toggle("is-there", event.pointerType === "mouse");
+		}
 		if (state === "done") return;
 		if (state === "creeping") {
 			say("Dodged. He hates that.", 2);
@@ -155,6 +165,7 @@ export function startShadow() {
 		}
 		wait();
 	}
+	root.addEventListener("pointerleave", () => victim.classList.remove("is-there"));
 	for (const type of ["pointermove", "pointerdown", "keydown", "scroll"]) addEventListener(type, move, { passive: true });
 	wait();
 }

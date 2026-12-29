@@ -2,16 +2,19 @@ import { startChess } from "./chess.js";
 import { config } from "./config.js";
 import { startCover } from "./cover.js";
 import { startEchonomy, startOFA, startTTRated } from "./demos.js";
+import { startAlien } from "./alien.js";
 import { startDictionary } from "./dictionary.js";
 import { startFire } from "./fire.js";
+import { changePage, startEntrances } from "./motion.js";
 import { isFound, reveal } from "./secrets.js";
 import { startShadow } from "./shadow.js";
 import { startSky } from "./sky.js";
 import { say, startSubtitles } from "./subtitles.js";
-import { listenForWords, startGreen, startRabbit } from "./tricks.js";
+import { listenForWords, startRabbit } from "./tricks.js";
 
 // Panels are only hidden before their entrance when the scripts work. Without them everything is simply there.
 document.documentElement.classList.add("is-ready");
+startEntrances();
 
 // Panels are inked in when you reach them, and demos only move while you can see them
 const ink = new IntersectionObserver((entries) => {
@@ -59,7 +62,7 @@ startChess({ onMate: () => reveal("mate", "Scholar's mate. Fastest way to lose a
 startRabbit();
 startSky();
 startShadow();
-const shrink = startGreen();
+const abduct = startAlien();
 
 const portrait = await startCover({
 	onHole: () => reveal("swallow", "Death by black hole. Neil wrote a whole book about this.", 5),
@@ -80,14 +83,17 @@ document.getElementById("hero-button").addEventListener("click", () => {
 	if (pokes >= config.clonePokes) multiply();
 });
 
-listenForWords({ katon: castFire, bunshin: multiply, galvan: shrink });
+listenForWords({ katon: castFire, bunshin: multiply, galvan: abduct });
 
 const directionButton = document.getElementById("direction-button");
 directionButton.addEventListener("click", () => {
-	const isRightToLeft = document.body.classList.toggle("right-to-left");
-	directionButton.textContent = isRightToLeft ? "Back to left to right" : "Read it right to left";
+	const isRightToLeft = !document.body.classList.contains("right-to-left");
+	changePage("turn", () => {
+		document.body.classList.toggle("right-to-left", isRightToLeft);
+		directionButton.textContent = isRightToLeft ? "Back to left to right" : "Read it right to left";
+		document.getElementById("work").scrollIntoView({ behavior: "instant" });
+	});
 	say(isRightToLeft ? "Now it is a real manga." : "Back to the comfortable way.");
-	document.getElementById("work").scrollIntoView();
 });
 
 console.log("%cアエキトサマ", "font-size:40px;font-weight:900;color:#e4312b");

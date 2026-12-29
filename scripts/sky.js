@@ -2,6 +2,7 @@
 // It is drawn once, and again only when you point at a star.
 
 import { lookAt, standingBunny } from "./bunny.js";
+import { write } from "./motion.js";
 import { reveal } from "./secrets.js";
 import { stars } from "./stars.js";
 
@@ -136,12 +137,13 @@ export function startSky() {
 		if (nearest === pointed) return;
 		pointed = nearest;
 		if (nearest) {
-			readout.textContent = describe(nearest);
+			let text = describe(nearest);
 			if (nearest[6]?.startsWith("Lep") && HARE.some((link) => link.split("-").includes(nearest[6].slice(4))) && hare === 0) {
 				lit.add(nearest[6]);
-				readout.textContent += lit.size < NEEDED ? ` Something is here: ${lit.size} of ${NEEDED}.` : "";
+				if (lit.size < NEEDED) text += ` Something is here: ${lit.size} of ${NEEDED}.`;
 				if (lit.size === NEEDED) drawHare();
 			}
+			write(readout, text);
 		}
 		draw();
 	};

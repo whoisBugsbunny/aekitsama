@@ -2,6 +2,7 @@
 // Wrong moves are played, mocked and taken back.
 
 import { config } from "./config.js";
+import { appear, isCalm, vanish, write } from "./motion.js";
 
 // Capital letters are White. "moves" are White's moves and the answers in turn.
 const puzzles = [
@@ -91,10 +92,44 @@ export function startChess({ onMate }) {
 		});
 	}
 
+	/** Lets the piece on a square arrive from another square. */
+	function slide(from, to, taken) {
+		if (isCalm) return;
+		const size = squares[0].offsetWidth;
+		const [x, y] = [((from % 8) - (to % 8)) * size, (Math.floor(from / 8) - Math.floor(to / 8)) * size];
+		const square = squares[to];
+		square.classList.add("is-moving");
+		const travel = square.firstElementChild.animate(
+			[{ transform: `translate(${x}px, ${y}px)` }, { transform: `translate(${x * 0.5}px, ${y * 0.5 - 10}px) scale(1.18)` }, { transform: "none" }],
+			{ duration: config.pieceMoves * 1000, easing: "ease-in-out" },
+		);
+		travel.finished.finally(() => square.classList.remove("is-moving"));
+		if (!taken) return;
+		// The piece that was there gets knocked off the board
+		taken.classList.add("is-taken");
+		square.append(taken);
+		taken.animate([{ transform: "none", opacity: 1 }, { transform: "translate(26px, -34px) rotate(110deg) scale(0.6)", opacity: 0 }], { duration: 420, delay: config.pieceMoves * 650, easing: "ease-in", fill: "both" })
+			.finished.finally(() => taken.remove());
+	}
+
 	function move(from, to) {
+		const taken = pieces[to] === "." ? null : squares[to].firstElementChild;
 		pieces[to] = pieces[from];
 		pieces[from] = ".";
 		last = to;
+		draw();
+		slide(from, to, taken);
+	}
+
+	/** Puts the pieces down one after the other, like setting up a board. */
+	function deal() {
+		board.classList.add("is-set");
+		if (isCalm) return;
+		squares.forEach((square, index) => {
+			if (pieces[index] === ".") return;
+			const order = (index % 8) + Math.floor(index / 8);
+			square.firstElementChild.animate([{ opacity: 0, transform: "translateY(-46px) scale(1.4)" }, { opacity: 1, transform: "none" }], { duration: 340, delay: order * 38, easing: "cubic-bezier(0.3, 1.4, 0.5, 1)", fill: "backwards" });
+		});
 	}
 
 	/** Can the piece on one square go to another? Checks how it moves and what stands in its way. */
@@ -156,6 +191,7 @@ export function startChess({ onMate }) {
 			squares[to].classList.remove("is-wrong");
 			undo = null;
 			draw();
+			slide(to, from);
 		};
 	}
 
@@ -163,11 +199,11 @@ export function startChess({ onMate }) {
 		isWaiting = true;
 		squares[pieces.indexOf("k")].classList.add("is-mated");
 		const count = tries === 0 ? "First try." : `Only ${tries} wrong ${tries === 1 ? "move" : "moves"} on the way.`;
-		readout.textContent = `${puzzle.win} ${count}`;
+		write(readout, `${puzzle.win} ${count}`);
 		if (number === 0) onMate();
 		const isEnd = number === puzzles.length - 1;
 		nextButton.textContent = isEnd ? "Play them again" : number === 0 ? "Too easy? Try a real one" : "One more, the hardest";
-		nextButton.hidden = false;
+		appear(nextButton, 1.1); // after the words
 	}
 
 	function playRight(from, to) {
@@ -178,12 +214,11 @@ export function startChess({ onMate }) {
 			return;
 		}
 		isWaiting = true;
-		readout.textContent = puzzle.answers[(step - 1) / 2];
+		write(readout, puzzle.answers[(step - 1) / 2]);
 		setTimeout(() => {
 			move(...puzzle.moves[step].split("-").map(toIndex));
 			step += 1;
 			isWaiting = false;
-			draw();
 		}, config.blackThinks * 1000);
 	}
 
@@ -192,16 +227,18 @@ export function startChess({ onMate }) {
 		undo?.(); // no waiting: the next click takes a wrong move back at once
 		if (isWhite(pieces[index])) {
 			picked = picked === index ? null : index;
-			readout.textContent = picked === null ? "Pick a piece, then a square." : `The ${NAMES[pieces[index].toLowerCase()]} on ${toName(index)}. Where to?`;
+			write(readout, picked === null ? "Pick a piece, then a square." : `The ${NAMES[pieces[index].toLowerCase()]} on ${toName(index)}. Where to?`);
 		} else if (picked !== null) {
 			const from = picked;
 			picked = null;
+			draw();
 			if (`${toName(from)}-${toName(index)}` === puzzle.moves[step]) playRight(from, index);
 			else {
 				const isLegal = canMove(from, index);
-				readout.textContent = mock(from, index, isLegal);
+				write(readout, mock(from, index, isLegal));
 				if (isLegal) playAndUndo(from, index);
 			}
+			return; // a move draws the board itself
 		}
 		draw();
 	}
@@ -212,11 +249,20 @@ export function startChess({ onMate }) {
 		pieces = [...puzzle.board.join("")];
 		[step, tries, picked, last, isWaiting, undo] = [0, 0, null, null, false, null];
 		squares.forEach((square) => square.classList.remove("is-mated", "is-wrong"));
-		story.textContent = puzzle.story;
-		readout.textContent = "Pick a piece, then a square.";
-		nextButton.hidden = true;
+		write(story, puzzle.story);
+		write(readout, "Pick a piece, then a square.");
 		document.querySelectorAll("#chess .narration").forEach((box, i) => { box.hidden = i !== number; });
 		draw();
+	}
+
+	async function openNext() {
+		vanish(nextButton);
+		if (!isCalm) {
+			const old = squares.map((square, index) => square.firstElementChild.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(20px) scale(0.7)" }], { duration: 200, delay: (index % 8) * 18, easing: "ease-in", fill: "forwards" }));
+			await Promise.all(old.map((animation) => animation.finished));
+		}
+		open((number + 1) % puzzles.length);
+		deal();
 	}
 
 	for (let index = 0; index < 64; index++) {
@@ -235,6 +281,11 @@ export function startChess({ onMate }) {
 		event.preventDefault();
 		squares[next].focus();
 	});
-	nextButton.addEventListener("click", () => open((number + 1) % puzzles.length));
+	nextButton.addEventListener("click", openNext);
 	open(0);
+	new IntersectionObserver(([entry], observer) => {
+		if (!entry.isIntersecting) return;
+		observer.disconnect();
+		setTimeout(deal, isCalm ? 0 : 500); // set up the first puzzle when someone arrives
+	}, { threshold: 0.4 }).observe(board);
 }

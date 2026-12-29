@@ -1,0 +1,137 @@
+/* How things come in. scripts/motion.js decides what and when. */
+
+.is-ready [data-enter] {
+	transition:
+		opacity 600ms calc(var(--order) * 70ms + 120ms),
+		translate 750ms calc(var(--order) * 70ms + 120ms) cubic-bezier(0.22, 1, 0.36, 1),
+		scale 520ms calc(var(--order) * 70ms + 120ms) cubic-bezier(0.2, 1.6, 0.4, 1),
+		clip-path 800ms calc(var(--order) * 90ms + 250ms) cubic-bezier(0.65, 0, 0.2, 1);
+}
+.is-ready [data-enter]:not(.is-seen) {
+	opacity: 0;
+}
+.is-ready [data-enter="rise"]:not(.is-seen) {
+	translate: 0 34px;
+}
+.is-ready [data-enter="slide"]:not(.is-seen) {
+	translate: -70px 0;
+}
+.is-ready [data-enter="slide"] {
+	transition-delay: 160ms; /* just after the panel is inked */
+}
+.is-ready [data-enter="stamp"]:not(.is-seen) {
+	scale: 1.45;
+}
+.is-ready [data-enter="stamp"] {
+	transform-origin: 0 100%;
+}
+/* The narrator's boxes unroll like a scroll */
+.is-ready [data-enter="unroll"]:not(.is-seen) {
+	clip-path: inset(0 0 100% 0);
+}
+.is-ready [data-enter="unroll"].is-seen {
+	clip-path: inset(0 0 0 0);
+}
+.is-ready [data-enter="open"]:not(.is-seen) {
+	clip-path: inset(48% 0 48% 0);
+}
+.is-ready [data-enter="open"].is-seen {
+	clip-path: inset(0);
+}
+.is-ready [data-enter="fade"]:not(.is-seen) {
+	scale: 0.94;
+}
+.is-ready [data-enter="shake"].is-seen {
+	animation: rattle 420ms calc(var(--order) * 160ms) 2;
+}
+@keyframes rattle {
+	25% {
+		translate: 4px -6px;
+	}
+	50% {
+		translate: -5px 3px;
+	}
+	75% {
+		translate: 3px 5px;
+	}
+}
+/* The focus lines rush in with their title */
+.is-ready .chapter-title::before {
+	transition:
+		opacity 700ms,
+		scale 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.is-ready .chapter-title:has(ruby:not(.is-seen))::before {
+	opacity: 0;
+	scale: 1.35;
+}
+/* The board is empty until the pieces are put down */
+.is-ready .board:not(.is-set) span {
+	visibility: hidden;
+}
+.said {
+	display: inline-block;
+}
+
+/* Everything you can press changes softly */
+.box,
+.go,
+.text-button,
+.links a,
+.choices span,
+.word,
+.square,
+.seal,
+.bank rect,
+.bank text {
+	transition:
+		background-color 200ms,
+		color 200ms,
+		border-color 200ms,
+		fill 200ms,
+		box-shadow 200ms,
+		translate 200ms,
+		opacity 250ms;
+}
+.go:hover {
+	translate: 0 -3px;
+}
+.go:active,
+.box:active {
+	translate: 0 1px;
+}
+.stamp-card b {
+	transition: all 450ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.bank {
+	transition: transform 250ms cubic-bezier(0.2, 1.6, 0.4, 1);
+	transform-box: fill-box;
+	transform-origin: 0 0;
+}
+.wires path {
+	transition: stroke 250ms;
+}
+.gate path {
+	transition: fill 200ms;
+}
+
+/* The pop-up dictionary comes and goes */
+.word-card {
+	opacity: 0;
+	translate: 0 10px;
+	transition:
+		opacity 160ms,
+		translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		display 220ms allow-discrete,
+		overlay 220ms allow-discrete;
+}
+.word-card:popover-open {
+	opacity: 1;
+	translate: none;
+}
+@starting-style {
+	.word-card:popover-open {
+		opacity: 0;
+		translate: 0 10px;
+	}
+}

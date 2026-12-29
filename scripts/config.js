@@ -10,9 +10,9 @@ export const config = {
 	subtitleReads: 0.8, // after this, scrolling already removes it
 
 	/* Shadow possession */
-	shadowWaits: 10, // how long someone must stand still
-	shadowCreeps: 3.2, // how long the shadow needs to reach the mouse
-	shadowHolds: 3.4, // how long the mouse has to copy the ninja
+	shadowWaits: 5, // how long someone must stand still
+	shadowCreeps: 3, // how long the shadow needs to reach the mouse
+	shadowHolds: 4, // how long the mouse has to copy the ninja
 	shadowOncePerVisit: true, // false: it comes back every time
 
 	/* Shadow clones */
@@ -27,7 +27,10 @@ export const config = {
 	holeCloses: 0.6,
 
 	/* The Galvan */
-	galvanSize: 30, // pixels
+	galvanImage: "", // your own picture instead of the drawing, for example "/art/galvan.png"
+	galvanSize: 24, // pixels
+	galvanHides: [4, 9], // when he looks around the edge: hidden for somewhere between these two
+	galvanPeeks: 2.4, // and visible for this long
 	galvanLaughs: 4.6, // how long the page stays tiny
 
 	/* The black hole */
@@ -38,4 +41,8 @@ export const config = {
 	fireBurns: 1.7,
 	wrongMoveStays: 1.1,
 	blackThinks: 0.7,
+	pieceMoves: 0.32,
+
+	/* Texts that change are written word by word */
+	wordEvery: 0.035,
 };
