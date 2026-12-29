@@ -1,8 +1,10 @@
 import { startChess } from "./chess.js";
 import { startCover } from "./cover.js";
 import { startEchonomy, startOFA, startTTRated } from "./demos.js";
+import { startDictionary } from "./dictionary.js";
 import { startFire } from "./fire.js";
 import { isFound, reveal } from "./secrets.js";
+import { startSky } from "./sky.js";
 import { say, startSubtitles } from "./subtitles.js";
 import { listenForWords, startGreen, startRabbit, startShadow } from "./tricks.js";
 
@@ -53,11 +55,14 @@ for (const id of ["work", "by-hand", "contact"]) chapters.observe(document.getEl
 startSubtitles({ onOff: () => reveal("subtitles", "No subtitles? Respect.") });
 startChess({ onMate: () => reveal("mate", "Scholar's mate. Fastest way to lose a rapid game.") });
 startRabbit();
+startSky();
 startShadow();
 const shrink = startGreen();
 
 const portrait = await startCover({ onGlasses: () => reveal("glasses", isFound("glasses") ? "" : "Just as I calculated.") });
 const castFire = startFire({ onChange: portrait.redraw });
+
+startDictionary(); // last, so it also finds the seals
 
 let pokes = 0;
 function multiply() {

@@ -10,6 +10,7 @@ const lines = {
 	chess: ["White to move. One is enough.", "सफ़ेद की चाल। एक ही काफ़ी है।"],
 	hand: ["From here on, every line was typed by hand.", "यहाँ से हर लाइन हाथ से लिखी है।"],
 	extras: ["And these are the AI's doodles.", "और ये AI की बनाई हुई हैं।"],
+	sky: ["Starlight is old light.", "तारों की रोशनी पुरानी रोशनी है।"],
 	contact: ["The next chapter needs you.", "अगले अध्याय में आपकी ज़रूरत है।"],
 };
 const languages = ["en", "hi", "off"];
@@ -38,6 +39,9 @@ function show(text, language) {
 		shownAt = performance.now();
 	}, 200);
 }
+
+/** The translation of a part, in the chosen language. With subtitles off it is English. */
+export const getLine = (part) => lines[part][root.dataset.subtitles === "hi" ? 1 : 0];
 
 function showCurrent() {
 	const language = root.dataset.subtitles;

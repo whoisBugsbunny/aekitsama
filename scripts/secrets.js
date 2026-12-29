@@ -1,4 +1,4 @@
-// Keeps track of the eight secrets and stamps the card on the last page.
+// Keeps track of the nine secrets and stamps the card on the last page.
 
 import { say } from "./subtitles.js";
 
@@ -30,7 +30,7 @@ export function reveal(secret, line, seconds) {
 	void flash.offsetWidth; // lets the animation start again
 	flash.classList.add("is-on");
 	announcer.textContent = `Secret found. ${found.size} of ${card.children.length}.`;
-	if (found.size === card.children.length) setTimeout(() => say("All eight. You are officially more curious than most recruiters.", 6), 2500);
+	if (found.size === card.children.length) setTimeout(() => say("All nine. You are officially more curious than most recruiters.", 6), 2500);
 }
 
 // The clue is a riddle. Pressing it shows a plain hint, pressing again brings the riddle back.

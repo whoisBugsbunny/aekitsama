@@ -3,7 +3,7 @@
 
 <!--
     You opened the source. Good habit.
-    There are eight secrets in here. The clues are on the last page.
+    There are nine secrets in here. The clues are on the last page.
     Boar, Horse, Tiger. In that order.
 -->
 
@@ -66,6 +66,7 @@
                 <div class="cover-title" aria-hidden="true" lang="ja"><span>ア</span><span>エ</span><span>キ</span><span>ト</span><span>サ</span><span>マ</span></div>
                 <div class="sun"></div>
                 <div class="cover-title in-sun" aria-hidden="true" lang="ja"><span>ア</span><span>エ</span><span>キ</span><span>ト</span><span>サ</span><span>マ</span></div>
+                <canvas id="black-hole" aria-hidden="true"></canvas>
                 <img class="hero" src="/art/hero.webp" width="1100" height="1100" alt="Ankit Sharma in a black hoodie and glasses, drawn in ink">
                 <canvas id="hero-canvas" aria-hidden="true"></canvas>
                 <div class="cover-text">
@@ -240,6 +241,17 @@
                     <a class="panel shot work" href="https://kanwalsagoo.netlify.app" target="_blank" rel="noopener"><div class="inner"><img src="/art/kanwal-sagoo.webp" width="960" height="540" loading="lazy" alt=""><div class="caption"><h3>Kanwal Sagoo</h3><p>A cinematic portfolio for a data analyst.</p></div></div></a>
                 </div>
             </section>
+
+            <!-- INTERLUDE: real stars, drawn by scripts/sky.js -->
+            <section class="sky" id="sky" data-line="sky">
+                <canvas id="sky-canvas" aria-hidden="true"></canvas>
+                <div class="sky-text">
+                    <h2><ruby lang="ja">宇宙<rp>(</rp><rt lang="en">Space</rt><rp>)</rp></ruby></h2>
+                    <p class="narration" lang="ja">星の光は、昔の光。</p>
+                    <p>This is the real sky around Orion. Japan and India both tell of a rabbit in the moon. There is another one here, right under Orion's feet.</p>
+                    <p id="sky-readout" class="readout" role="status">Point at a star.</p>
+                </div>
+            </section>
         </main>
 
         <!-- LAST PAGE -->
@@ -257,7 +269,7 @@
             </div>
 
             <div class="stamp-card">
-                <h3>Eight secrets. <span id="found">0</span> found.</h3>
+                <h3>Nine secrets. <span id="found">0</span> found.</h3>
                 <p>Stuck? Press a clue for a better one.</p>
                 <ol id="stamps">
                     <li data-secret="subtitles"><button data-hint="Press the subtitles button in the menu until it says off."><b lang="ja">無</b><span>He studies Japanese so that one day he will not need these.</span></button></li>
@@ -268,6 +280,7 @@
                     <li data-secret="fire"><button data-hint="The seals are at the end of chapter 1, at the end of chapter 2, and beside the credits."><b lang="ja">火</b><span>Three seals are hidden in the pages. Boar, Horse, Tiger.</span></button></li>
                     <li data-secret="shadow"><button data-hint="Do not touch anything for twenty seconds."><b lang="ja">影</b><span>Stand still for a while. What a drag.</span></button></li>
                     <li data-secret="tiny"><button data-hint="A green dot sits beside the chess board. Press it."><b lang="ja">小</b><span>Something green and five inches tall is smarter than all of us.</span></button></li>
+                    <li data-secret="hare"><button data-hint="On the space page, point at the stars below Orion until five of them are found."><b lang="ja">星</b><span>Orion has been standing on a rabbit all this time.</span></button></li>
                 </ol>
             </div>
 
@@ -276,6 +289,7 @@
                     <dt>Story and direction</dt><dd>Ankit Sharma</dd>
                     <dt>Art assistant</dt><dd>Claude, an AI</dd>
                     <dt>Printed with</dt><dd>HTML, CSS and JavaScript. No libraries.</dd>
+                    <dt>Stars</dt><dd><a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG database</a>, CC BY-SA 4.0</dd>
                 </dl>
                 <p>Stop. This is the last page, and manga starts from the other side. <button id="direction-button" class="text-button">Read it right to left</button></p>
             </div>
@@ -284,6 +298,9 @@
 
     <p id="subtitle" class="subtitle" aria-hidden="true"></p>
     <div id="stamp-flash" class="stamp-flash" aria-hidden="true" lang="ja"></div>
+    <div id="word-card" class="word-card" popover="manual" role="tooltip">
+        <b class="card-word" lang="ja"></b><i class="card-reading" lang="ja"></i><span class="card-meaning"></span><em class="card-line"></em>
+    </div>
     <p id="announcer" class="hidden-text" role="status"></p>
     <div id="shadow" class="shadow" aria-hidden="true"></div>
 

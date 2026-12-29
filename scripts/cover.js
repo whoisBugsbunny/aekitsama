@@ -1,7 +1,10 @@
 // The cover portrait. Instead of round printing dots, the ink is made of the letters of his name
 // in Japanese, Hindi and English. The picture is only redrawn when something changes.
 
+import { createBlackHole } from "./blackhole.js";
+
 const LETTERS = ["ア", "エ", "キ", "ト", "サ", "マ", "अं", "कि", "त", "श", "र्मा", "A", "E", "K", "S", "I"];
+const HOLE_MS = 50; // at most 20 pictures of the black hole per second
 const MAX_PIXEL_RATIO = 1.5; // sharper than this costs a lot and shows little
 
 const VERTEX = `attribute vec2 corner; void main() { gl_Position = vec4(corner, 0.0, 1.0); }`;
@@ -12,6 +15,7 @@ uniform vec2 size;       // canvas in CSS pixels
 uniform float ratio;     // device pixels per CSS pixel
 uniform sampler2D photo;
 uniform sampler2D letters;
+uniform sampler2D glasses; // white where the lenses are
 uniform vec3 box;        // left, top and width of the portrait
 uniform vec2 mouse;
 uniform float lens;      // 0 to 1: how strongly the letters show around the mouse
@@ -29,12 +33,6 @@ float letterAt(vec2 p, vec2 id) {
 	float pick = floor(random(id) * 16.0);
 	vec2 corner = vec2(mod(pick, 4.0), floor(pick / 4.0));
 	return texture2D(letters, (corner + fract(p / cell) * 0.96 + 0.02) / 4.0).r;
-}
-
-float lensShape(vec2 uv, vec2 center, vec2 radius) {
-	vec2 d = uv - center;
-	d = mat2(0.985, -0.174, 0.174, 0.985) * d / radius; // his head is tilted
-	return 1.0 - smoothstep(0.92, 1.0, pow(pow(abs(d.x), 3.0) + pow(abs(d.y), 3.0), 0.3333));
 }
 
 vec4 portrait(vec2 p, vec3 place) {
@@ -66,7 +64,7 @@ vec4 portrait(vec2 p, vec3 place) {
 	vec3 color = night > 0.5 ? mix(black, paper, ink) : mix(paper, black, ink);
 	color = mix(color, mix(night > 0.5 ? black : paper, red, ink), near * 0.95);
 
-	float glass = max(lensShape(uv, vec2(0.410, 0.352), vec2(0.083, 0.060)), lensShape(uv, vec2(0.572, 0.383), vec2(0.074, 0.058)));
+	float glass = smoothstep(0.35, 0.65, texture2D(glasses, uv).r);
 	float sweep = smoothstep(0.0, 0.03, glint * 0.5 - (uv.x - 0.32) - (uv.y - 0.36) * 0.6) * smoothstep(1.0, 0.75, glint);
 	color = mix(color, vec3(1.0), glass * sweep);
 	color = mix(color, red, glass * sweep * step(0.42, fract((uv.x + uv.y * 0.6) * 9.0 - glint)) * 0.16); // streaks in the glare
@@ -127,6 +125,33 @@ function drawLetters() {
 	return canvas;
 }
 
+// The outline of each lens, measured on the photo in percent of its size
+const LENSES = [
+	[[35, 29.9], [36.5, 29.6], [40, 30.1], [43.5, 31.3], [45.5, 32.6], [45.8, 33.8], [45.2, 36], [43.6, 38], [42, 38.9], [40.5, 39.1], [38.5, 38.7], [36, 37.6], [34.6, 36], [34.2, 34], [34.2, 31.5]],
+	[[51.3, 33.8], [53, 33.4], [56, 33.3], [59, 33.6], [61, 34.5], [61.9, 35.5], [61.7, 37.5], [60.7, 40], [59.3, 41.8], [57.8, 42.4], [55.5, 42.3], [53, 41.5], [51.2, 39.9], [50.3, 37.7], [50.3, 35.3]],
+];
+
+function drawGlasses() {
+	const canvas = document.createElement("canvas");
+	canvas.width = canvas.height = 1024;
+	const pen = canvas.getContext("2d");
+	pen.fillRect(0, 0, 1024, 1024);
+	pen.fillStyle = "#fff";
+	for (const lens of LENSES) {
+		pen.beginPath();
+		for (const [x, y] of lens) pen.lineTo(x * 10.24, y * 10.24);
+		pen.fill();
+	}
+	return canvas;
+}
+
+/** Is this point of the photo (0 to 1) on one of the lenses? */
+const isOnGlasses = (u, v) => LENSES.some((lens) => {
+	const xs = lens.map(([x]) => x / 100);
+	const ys = lens.map(([, y]) => y / 100);
+	return u > Math.min(...xs) && u < Math.max(...xs) && v > Math.min(...ys) && v < Math.max(...ys);
+});
+
 function compile(gl, type, source) {
 	const shader = gl.createShader(type);
 	gl.shaderSource(shader, source);
@@ -160,6 +185,8 @@ function loadTexture(gl, slot, source) {
 	gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
 }
 
+const isNight = () => document.documentElement.dataset.time === "night";
+
 /** Starts the cover. Returns the tricks the portrait can do. */
 export async function startCover({ onGlasses }) {
 	const cover = document.getElementById("cover");
@@ -170,6 +197,8 @@ export async function startCover({ onGlasses }) {
 	const now = { lens: 0, dissolve: 0, clones: 0, glint: 0, x: 0, y: 0 };
 	const goal = { ...now };
 	let draw = () => {};
+	let drawHole = null;
+	let holeDrawnAt = 0;
 	let frame = 0;
 	let isInView = true;
 
@@ -186,8 +215,16 @@ export async function startCover({ onGlasses }) {
 				isMoving = true;
 			}
 		}
-		draw();
+		drawAll(isMoving);
 		if (isMoving) wake();
+	}
+	function drawAll(isMoving = false) {
+		draw();
+		// Bending light is hard work, so while things move the hole is drawn less often
+		if (!isNight() || (isMoving && performance.now() - holeDrawnAt < HOLE_MS)) return;
+		holeDrawnAt = performance.now();
+		drawHole ??= createBlackHole(document.getElementById("black-hole"), stage);
+		if (now.dissolve < 0.9) drawHole(now.x || stage.clientWidth / 2, now.y || stage.clientHeight / 2);
 	}
 	function wake() {
 		if (!frame && isInView) frame = requestAnimationFrame(step);
@@ -206,7 +243,7 @@ export async function startCover({ onGlasses }) {
 	}).observe(cover);
 
 	const tricks = {
-		redraw: wake,
+		redraw: () => drawAll(),
 		multiply() {
 			goal.clones = 1;
 			wake();
@@ -222,8 +259,10 @@ export async function startCover({ onGlasses }) {
 		const place = createProgram(gl, FRAGMENT);
 		loadTexture(gl, 0, image);
 		loadTexture(gl, 1, drawLetters());
+		loadTexture(gl, 2, drawGlasses());
 		gl.uniform1i(place("photo"), 0);
 		gl.uniform1i(place("letters"), 1);
+		gl.uniform1i(place("glasses"), 2);
 
 		let box = [0, 0, 1];
 		const measure = () => {
@@ -243,11 +282,10 @@ export async function startCover({ onGlasses }) {
 		};
 
 		draw = () => {
-			const isNight = document.documentElement.dataset.time === "night";
 			gl.uniform2f(place("mouse"), now.x, now.y);
 			for (const name of ["lens", "dissolve", "clones", "glint"]) gl.uniform1f(place(name), now[name]);
-			gl.uniform1f(place("night"), isNight ? 1 : 0);
-			gl.uniform3f(place("red"), ...(isNight ? [1, 0.27, 0.22] : [0.894, 0.192, 0.169]));
+			gl.uniform1f(place("night"), isNight() ? 1 : 0);
+			gl.uniform3f(place("red"), ...(isNight() ? [1, 0.27, 0.22] : [0.894, 0.192, 0.169]));
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 		};
 
@@ -270,7 +308,7 @@ export async function startCover({ onGlasses }) {
 			goal.lens = 1;
 			const u = (goal.x - box[0]) / box[2];
 			const v = (goal.y - box[1]) / box[2];
-			if (u > 0.33 && u < 0.65 && v > 0.29 && v < 0.45 && goal.dissolve === 0) shine();
+			if (isOnGlasses(u, v) && goal.dissolve === 0) shine();
 			wake();
 		};
 		stage.addEventListener("pointermove", follow, { passive: true });

@@ -47,6 +47,34 @@
 	content: "";
 }
 
+/* At night a black hole takes the place of the sun */
+#black-hole {
+	position: absolute;
+	inset: 0;
+	display: none;
+	width: 100%;
+	height: 100%;
+	transform: scale(calc(1 + var(--scroll, 0) * var(--scroll, 0) * 5));
+	transform-origin: var(--sun-x) var(--sun-y);
+	opacity: calc(2.4 - var(--scroll, 0) * 3);
+	pointer-events: none;
+}
+:root[data-time="night"] #black-hole {
+	display: block;
+}
+:root[data-time="night"] :is(.sun, .cover-title.in-sun, .cover-stage::before) {
+	display: none;
+}
+:root[data-time="night"] .cover-stage {
+	background-image: var(--stars, none);
+}
+:root[data-time="night"] .cover-title {
+	opacity: calc(1 - var(--scroll, 0) * 2.4);
+}
+.sun {
+	pointer-events: none;
+}
+
 /* His name fills the page. A second copy inside the sun swaps the colours. */
 .cover-title {
 	--size: min(44svh, 30vw);

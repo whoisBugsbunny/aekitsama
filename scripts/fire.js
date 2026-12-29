@@ -49,6 +49,18 @@ function drawStars() {
 	root.style.setProperty("--stars", `url(${tile.toDataURL()})`);
 }
 
+/** Switches quietly, with a shadow that slides over the page like an eclipse. */
+function eclipse(change) {
+	if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		change();
+		return;
+	}
+	const box = button.getBoundingClientRect();
+	root.style.setProperty("--eclipse-x", `${box.left + box.width / 2}px`);
+	root.style.setProperty("--eclipse-y", `${box.top + box.height / 2}px`);
+	document.startViewTransition(change);
+}
+
 /** Switches between "day" and "night". */
 export function setTime(time, onChange) {
 	if (time === "night" && !root.style.getPropertyValue("--stars")) drawStars();
@@ -96,7 +108,7 @@ function burn(x, y, onCovered) {
 export function startFire({ onChange }) {
 	const other = () => (getTime() === "day" ? "night" : "day");
 	if (localStorage.getItem("time") === "night") setTime("night", onChange);
-	button.addEventListener("click", () => setTime(other(), onChange));
+	button.addEventListener("click", () => eclipse(() => setTime(other(), onChange)));
 
 	function cast(x, y) {
 		burn(x, y, () => setTime(other(), onChange));
