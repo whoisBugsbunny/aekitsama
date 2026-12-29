@@ -2,9 +2,9 @@
 // It is drawn once, and again only when you point at a star.
 
 import { lookAt, standingBunny } from "./bunny.js";
-import { write } from "./motion.js";
 import { reveal } from "./secrets.js";
 import { stars } from "./stars.js";
+import { write } from "./motion.js";
 
 const CENTER = { hours: 5.55, degrees: -9 };
 const DEGREES_HIGH = 47; // how much sky fits in the height of the page

@@ -544,6 +544,7 @@ ruby {
 	translate: 0 -5px;
 }
 .square span {
+	pointer-events: none; /* a piece in the air must not catch clicks for the square below */
 	transition: translate 150ms;
 }
 .square.is-picked,
